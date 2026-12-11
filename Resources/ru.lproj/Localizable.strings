@@ -737,3 +737,21 @@
 "Apri in Google Drive" = "Открыть в Google Диске";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Папка Google Диска находится в корзине или недоступна. Восстановите её или выберите другую папку.";
+
+/* Live transcription */
+"Preparazione audio…" = "Подготовка аудио…";
+"Riconoscimento delle voci…" = "Определение говорящих…";
+"Caricamento del modello…" = "Загрузка модели распознавания речи…";
+"Trascrizione del parlato" = "Расшифровка речи";
+"Caricamento audio" = "Отправка аудио";
+"Elaborazione su ElevenLabs…" = "Обработка в ElevenLabs…";
+"Salvataggio della trascrizione…" = "Сохранение расшифровки…";
+"Nessun intervento trascritto" = "Нет расшифрованных реплик";
+"%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "Звук не обнаружен";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "Запись остановится через 5 минут, если звук не появится и вы не выберете продолжение записи.";
+"Registrazione fermata per assenza di audio" = "Запись остановлена из-за отсутствия звука";
+"Continua a registrare" = "Продолжить запись";
+"Ferma registrazione" = "Остановить запись";

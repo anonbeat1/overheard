@@ -737,3 +737,21 @@
 "Apri in Google Drive" = "Abrir no Google Drive";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "A pasta do Google Drive está na lixeira ou indisponível. Restaure-a ou escolha outra pasta.";
+
+/* Live transcription */
+"Preparazione audio…" = "Preparando o áudio…";
+"Riconoscimento delle voci…" = "Identificando quem está falando…";
+"Caricamento del modello…" = "Carregando o modelo de transcrição…";
+"Trascrizione del parlato" = "Transcrevendo";
+"Caricamento audio" = "Enviando o áudio";
+"Elaborazione su ElevenLabs…" = "Processando no ElevenLabs…";
+"Salvataggio della trascrizione…" = "Salvando a transcrição…";
+"Nessun intervento trascritto" = "Nenhuma fala transcrita";
+"%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "Nenhum áudio detectado";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "A gravação será interrompida em 5 minutos se o áudio não voltar e você não optar por continuar.";
+"Registrazione fermata per assenza di audio" = "Gravação interrompida por falta de áudio";
+"Continua a registrare" = "Continuar gravando";
+"Ferma registrazione" = "Parar gravação";

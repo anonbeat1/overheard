@@ -737,3 +737,21 @@
 "Apri in Google Drive" = "Google Drive-এ খুলুন";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google Drive-এর ফোল্ডারটি ট্র্যাশে আছে বা খোলা যাচ্ছে না। ফোল্ডারটি ফিরিয়ে আনুন অথবা অন্য একটি ফোল্ডার বেছে নিন।";
+
+/* Live transcription */
+"Preparazione audio…" = "অডিও প্রস্তুত করা হচ্ছে…";
+"Riconoscimento delle voci…" = "বক্তাদের শনাক্ত করা হচ্ছে…";
+"Caricamento del modello…" = "প্রতিলিপির মডেল লোড হচ্ছে…";
+"Trascrizione del parlato" = "প্রতিলিপি তৈরি হচ্ছে";
+"Caricamento audio" = "অডিও আপলোড হচ্ছে";
+"Elaborazione su ElevenLabs…" = "ElevenLabs-এ প্রক্রিয়া চলছে…";
+"Salvataggio della trascrizione…" = "প্রতিলিপি সংরক্ষণ করা হচ্ছে…";
+"Nessun intervento trascritto" = "কোনো কথার প্রতিলিপি তৈরি হয়নি";
+"%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "কোনো অডিও পাওয়া যায়নি";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "অডিও ফিরে না এলে বা রেকর্ডিং চালিয়ে যেতে না বললে ৫ মিনিটের মধ্যে রেকর্ডিং বন্ধ হবে।";
+"Registrazione fermata per assenza di audio" = "অডিও পাওয়া যায়নি বলে রেকর্ডিং বন্ধ হয়েছে";
+"Continua a registrare" = "রেকর্ডিং চালিয়ে যান";
+"Ferma registrazione" = "রেকর্ডিং বন্ধ করুন";

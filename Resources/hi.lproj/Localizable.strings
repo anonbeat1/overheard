@@ -737,3 +737,21 @@
 "Apri in Google Drive" = "Google Drive में खोलें";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google Drive का फ़ोल्डर ट्रैश में है या उपलब्ध नहीं है। उसे वापस लाएँ या कोई दूसरा फ़ोल्डर चुनें।";
+
+/* Live transcription */
+"Preparazione audio…" = "ऑडियो तैयार किया जा रहा है…";
+"Riconoscimento delle voci…" = "वक्ताओं की पहचान की जा रही है…";
+"Caricamento del modello…" = "ट्रांसक्रिप्शन मॉडल लोड हो रहा है…";
+"Trascrizione del parlato" = "ट्रांसक्रिप्शन जारी है";
+"Caricamento audio" = "ऑडियो अपलोड हो रहा है";
+"Elaborazione su ElevenLabs…" = "ElevenLabs पर प्रोसेस हो रहा है…";
+"Salvataggio della trascrizione…" = "ट्रांसक्रिप्ट सहेजा जा रहा है…";
+"Nessun intervento trascritto" = "कोई बोली गई बात ट्रांसक्राइब नहीं हुई";
+"%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "कोई ऑडियो नहीं मिला";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "अगर ऑडियो वापस नहीं आया और आपने रिकॉर्डिंग जारी रखने का विकल्प नहीं चुना, तो रिकॉर्डिंग 5 मिनट में बंद हो जाएगी।";
+"Registrazione fermata per assenza di audio" = "ऑडियो न मिलने के कारण रिकॉर्डिंग बंद हो गई";
+"Continua a registrare" = "रिकॉर्डिंग जारी रखें";
+"Ferma registrazione" = "रिकॉर्डिंग रोकें";

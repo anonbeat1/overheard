@@ -737,3 +737,21 @@
 "Apri in Google Drive" = "在 Google 云端硬盘中打开";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google 云端硬盘文件夹在回收站中或无法访问。请恢复该文件夹或选择其他文件夹。";
+
+/* Live transcription */
+"Preparazione audio…" = "正在准备音频…";
+"Riconoscimento delle voci…" = "正在识别说话人…";
+"Caricamento del modello…" = "正在加载转录模型…";
+"Trascrizione del parlato" = "正在转录";
+"Caricamento audio" = "正在上传音频";
+"Elaborazione su ElevenLabs…" = "ElevenLabs 正在处理…";
+"Salvataggio della trascrizione…" = "正在保存转录…";
+"Nessun intervento trascritto" = "没有转录到任何发言";
+"%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "未检测到音频";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "如果音频未恢复且你未选择继续录制，录制将在 5 分钟后停止。";
+"Registrazione fermata per assenza di audio" = "因未检测到音频，录制已停止";
+"Continua a registrare" = "继续录制";
+"Ferma registrazione" = "停止录制";

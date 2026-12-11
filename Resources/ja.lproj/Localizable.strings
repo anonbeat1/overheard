@@ -737,3 +737,21 @@
 "Apri in Google Drive" = "Google ドライブで開く";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google ドライブのフォルダはゴミ箱にあるか、アクセスできません。復元するか、別のフォルダを選択してください。";
+
+/* Live transcription */
+"Preparazione audio…" = "音声を準備中…";
+"Riconoscimento delle voci…" = "話者を識別中…";
+"Caricamento del modello…" = "文字起こしモデルを読み込み中…";
+"Trascrizione del parlato" = "文字起こし中";
+"Caricamento audio" = "音声をアップロード中";
+"Elaborazione su ElevenLabs…" = "ElevenLabs で処理中…";
+"Salvataggio della trascrizione…" = "文字起こし結果を保存中…";
+"Nessun intervento trascritto" = "文字起こしされた発言はありません";
+"%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "音声が検出されませんでした";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "音声が戻るか録音の続行を選択しない限り、5分後に録音を停止します。";
+"Registrazione fermata per assenza di audio" = "音声が検出されなかったため録音を停止しました";
+"Continua a registrare" = "録音を続ける";
+"Ferma registrazione" = "録音を停止";
