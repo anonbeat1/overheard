@@ -748,3 +748,10 @@
 "Salvataggio della trascrizione…" = "Enregistrement de la transcription…";
 "Nessun intervento trascritto" = "Aucune parole transcrite";
 "%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "Aucun son détecté";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "L’enregistrement s’arrêtera dans 5 minutes si le son ne revient pas et que vous ne choisissez pas de continuer.";
+"Registrazione fermata per assenza di audio" = "Enregistrement arrêté faute de son";
+"Continua a registrare" = "Continuer à enregistrer";
+"Ferma registrazione" = "Arrêter l’enregistrement";

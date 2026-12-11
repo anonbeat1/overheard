@@ -748,3 +748,10 @@
 "Salvataggio della trascrizione…" = "Сохранение расшифровки…";
 "Nessun intervento trascritto" = "Нет расшифрованных реплик";
 "%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "Звук не обнаружен";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "Запись остановится через 5 минут, если звук не появится и вы не выберете продолжение записи.";
+"Registrazione fermata per assenza di audio" = "Запись остановлена из-за отсутствия звука";
+"Continua a registrare" = "Продолжить запись";
+"Ferma registrazione" = "Остановить запись";

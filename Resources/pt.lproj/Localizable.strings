@@ -748,3 +748,10 @@
 "Salvataggio della trascrizione…" = "Salvando a transcrição…";
 "Nessun intervento trascritto" = "Nenhuma fala transcrita";
 "%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "Nenhum áudio detectado";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "A gravação será interrompida em 5 minutos se o áudio não voltar e você não optar por continuar.";
+"Registrazione fermata per assenza di audio" = "Gravação interrompida por falta de áudio";
+"Continua a registrare" = "Continuar gravando";
+"Ferma registrazione" = "Parar gravação";

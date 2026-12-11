@@ -5,7 +5,9 @@
 // e riempiono i buchi con silenzio: i file durano sempre quanto la registrazione e restano allineati.
 // Durante la registrazione i file si chiamano *.tmp.wav: chi legge ~/Meetings sa che non sono ancora finiti.
 import AVFoundation
+import Accelerate
 import CoreAudio
+import os
 
 enum CaptureError: LocalizedError {
     case status(String, OSStatus)
@@ -19,6 +21,25 @@ private func check(_ what: String, _ s: OSStatus) throws {
     if s != noErr { throw CaptureError.status(what, s) }
 }
 
+final class CaptureActivity {
+    private let lastSound = OSAllocatedUnfairLock(initialState: ProcessInfo.processInfo.systemUptime)
+
+    var lastAudibleTime: TimeInterval { lastSound.withLock { $0 } }
+
+    func observe(_ buffer: AVAudioPCMBuffer) {
+        guard let channels = buffer.floatChannelData else { return }
+        for channel in 0..<Int(buffer.format.channelCount) {
+            var meanSquare: Float = 0
+            vDSP_measqv(channels[channel], 1, &meanSquare, vDSP_Length(buffer.frameLength))
+            // About -45 dBFS RMS. Ignore quiet background noise and digital silence.
+            if meanSquare >= 0.000032 {
+                lastSound.withLock { $0 = ProcessInfo.processInfo.systemUptime }
+                return
+            }
+        }
+    }
+}
+
 /// WAV a formato fisso: converte qualsiasi formato in ingresso e riempie con silenzio quando l'audio manca.
 /// Va usato sempre dalla stessa coda seriale.
 final class PaddedWriter {
@@ -28,8 +49,10 @@ final class PaddedWriter {
     private var framesWritten: AVAudioFramePosition = 0
     private var converter: AVAudioConverter?
     private let log: (String) -> Void
+    private let activity: CaptureActivity
 
-    init(url: URL, label: String, sampleRate: Double, channels: AVAudioChannelCount, log: @escaping (String) -> Void) throws {
+    init(url: URL, label: String, sampleRate: Double, channels: AVAudioChannelCount,
+         activity: CaptureActivity, log: @escaping (String) -> Void) throws {
         format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sampleRate, channels: channels, interleaved: false)!
         let settings: [String: Any] = [
             AVFormatIDKey: kAudioFormatLinearPCM,
@@ -40,6 +63,7 @@ final class PaddedWriter {
         ]
         file = try AVAudioFile(forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
         self.log = { log("\(label): \($0)") }
+        self.activity = activity
     }
 
     func write(_ buf: AVAudioPCMBuffer) {
@@ -60,6 +84,7 @@ final class PaddedWriter {
         }
         guard out.frameLength > 0, (try? file.write(from: out)) != nil else { return }
         framesWritten += AVAudioFramePosition(out.frameLength)
+        activity.observe(out)
     }
 
     /// Se il file è indietro di più di 0,5s rispetto al tempo reale, aggiunge silenzio.
@@ -119,9 +144,9 @@ final class SystemAudioCapture {
     private var pending: DispatchWorkItem?
     private var lastRebuild = Date.distantPast
 
-    func start(to url: URL, log: @escaping (String) -> Void) throws {
+    func start(to url: URL, activity: CaptureActivity, log: @escaping (String) -> Void) throws {
         // 48 kHz stereo 16 bit (~690 MB/h)
-        writer = try PaddedWriter(url: url, label: "audio di sistema", sampleRate: 48000, channels: 2, log: log)
+        writer = try PaddedWriter(url: url, label: "audio di sistema", sampleRate: 48000, channels: 2, activity: activity, log: log)
         self.log = log
         try queue.sync {
             lastCallback = Date()
@@ -295,8 +320,8 @@ final class MicCapture: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
         AVCaptureDevice.DiscoverySession(deviceTypes: [.microphone], mediaType: .audio, position: .unspecified).devices
     }
 
-    func start(to url: URL, deviceName: String, log: @escaping (String) -> Void) throws {
-        writer = try PaddedWriter(url: url, label: "microfono", sampleRate: 16000, channels: 1, log: log)
+    func start(to url: URL, deviceName: String, activity: CaptureActivity, log: @escaping (String) -> Void) throws {
+        writer = try PaddedWriter(url: url, label: "microfono", sampleRate: 16000, channels: 1, activity: activity, log: log)
         self.log = log
         preferredName = deviceName
         queue.sync { build() }
@@ -389,6 +414,7 @@ final class MicCapture: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
 final class MeetingCapture {
     let dir: URL
     let started = Date()
+    let activity = CaptureActivity()
     private let system = SystemAudioCapture()
     private let mic = MicCapture()
     private(set) var micOK = true
@@ -406,14 +432,14 @@ final class MeetingCapture {
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
         try setSource(source)
         do {
-            try system.start(to: dir.appendingPathComponent("recording.tmp.wav"), log: log)
+            try system.start(to: dir.appendingPathComponent("recording.tmp.wav"), activity: activity, log: log)
         } catch {
             system.stop()
             try? FileManager.default.removeItem(at: dir)
             throw error
         }
         micOK = AVCaptureDevice.authorizationStatus(for: .audio) != .denied
-        do { try mic.start(to: dir.appendingPathComponent("mic.tmp.wav"), deviceName: Self.micDevice, log: log) } catch { micOK = false }
+        do { try mic.start(to: dir.appendingPathComponent("mic.tmp.wav"), deviceName: Self.micDevice, activity: activity, log: log) } catch { micOK = false }
     }
 
     /// Eventi della cattura (ricostruzioni, silenzio aggiunto) in capture.log, per capire cosa è successo

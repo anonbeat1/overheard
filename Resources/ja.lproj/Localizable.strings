@@ -748,3 +748,10 @@
 "Salvataggio della trascrizione…" = "文字起こし結果を保存中…";
 "Nessun intervento trascritto" = "文字起こしされた発言はありません";
 "%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "音声が検出されませんでした";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "音声が戻るか録音の続行を選択しない限り、5分後に録音を停止します。";
+"Registrazione fermata per assenza di audio" = "音声が検出されなかったため録音を停止しました";
+"Continua a registrare" = "録音を続ける";
+"Ferma registrazione" = "録音を停止";

@@ -748,3 +748,10 @@
 "Salvataggio della trascrizione…" = "جارٍ حفظ النص…";
 "Nessun intervento trascritto" = "لم يُنسخ أي كلام";
 "%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "لم يُكتشف أي صوت";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "سيتوقف التسجيل خلال 5 دقائق ما لم يعد الصوت أو تختر مواصلة التسجيل.";
+"Registrazione fermata per assenza di audio" = "توقف التسجيل لعدم اكتشاف أي صوت";
+"Continua a registrare" = "مواصلة التسجيل";
+"Ferma registrazione" = "إيقاف التسجيل";

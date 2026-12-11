@@ -748,3 +748,10 @@
 "Salvataggio della trascrizione…" = "正在保存转录…";
 "Nessun intervento trascritto" = "没有转录到任何发言";
 "%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "未检测到音频";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "如果音频未恢复且你未选择继续录制，录制将在 5 分钟后停止。";
+"Registrazione fermata per assenza di audio" = "因未检测到音频，录制已停止";
+"Continua a registrare" = "继续录制";
+"Ferma registrazione" = "停止录制";
