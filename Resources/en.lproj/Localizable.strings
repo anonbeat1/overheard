@@ -143,7 +143,7 @@
 "Parlante" = "Speaker";
 "Parlante %lld" = "Speaker %lld";
 "Parole chiave" = "Key terms";
-"Parte quando Meet o Teams usano il microfono" = "Starts when Meet or Teams use the microphone";
+"Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "Starts when Meet, Teams, Slack, Webex or Zoom use the microphone";
 "Partecipanti: " = "Participants: ";
 "Per i link serve yt-dlp: nel Terminale «brew install yt-dlp»" = "Links need yt-dlp: run “brew install yt-dlp” in Terminal";
 "Permetti azioni" = "Allow actions";
@@ -253,7 +253,7 @@
 "Trascrivi le tue riunioni e fai domande a Claude sul contenuto." = "Transcribe your meetings and ask Claude about them.";
 "Scopri come funziona" = "See how it works";
 "Registra" = "Record";
-"Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call." = "Starts on its own when Meet, Teams or Slack use the microphone. No bot joins your call.";
+"Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call." = "Starts on its own when Meet, Teams, Slack, Webex or Zoom use the microphone. No bot joins your call.";
 "Trascrive" = "Transcribe";
 "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac." = "Every word, with who spoke and when. In the cloud or fully on your Mac.";
 "Riassume" = "Summarize";
@@ -279,7 +279,7 @@
 "Modelli pronti" = "Models ready";
 "Come vuoi usarlo?" = "How do you want to use it?";
 "Scegli cosa fa da solo." = "Choose what it does on its own.";
-"Quando Meet, Teams o Slack usano il microfono" = "When Meet, Teams or Slack use the microphone";
+"Quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "When Meet, Teams, Slack, Webex or Zoom use the microphone";
 "Il meeting prende titolo e invitati dall'evento" = "Meetings take their title and attendees from the event";
 "Con Claude Code o Codex dopo ogni trascrizione" = "With Claude Code or Codex after every transcription";
 "Così non perdi nessuna call" = "So you never miss a call";
@@ -745,6 +745,20 @@
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "The Google Drive folder is in the trash or unavailable. Restore it or choose another folder.";
 
-"Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp, Telegram and FaceTime calls";
+"Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp, Telegram, FaceTime and Discord calls";
 
 "Registra anche queste chiamate quando usano il microfono" = "Also record these calls when they use the microphone";
+"Disattivato" = "Off";
+"Mostra una notifica" = "Show a notification";
+"Chiamata rilevata" = "Call detected";
+"Avvia registrazione" = "Start recording";
+"Quando Overheard è chiusa" = "When Overheard is closed";
+"Rileva le chiamate nelle app e nei browser tramite l’attività audio." = "Detects calls in apps and browsers using audio activity.";
+"Apri Elementi login" = "Open Login Items";
+"Consenti le notifiche di Overheard nelle Impostazioni di Sistema." = "Allow Overheard notifications in System Settings.";
+"Notifiche bloccate" = "Notifications blocked";
+"Monitor attivo" = "Monitor active";
+"In attesa di autorizzazione macOS" = "Waiting for macOS approval";
+"Monitor non disponibile" = "Monitor unavailable";
+"Ultima rilevazione" = "Last detection";
+"Gestisci notifiche su macOS" = "Manage notifications in macOS";

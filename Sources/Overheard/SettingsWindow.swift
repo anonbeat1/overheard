@@ -2,6 +2,7 @@
 import AppKit
 import ServiceManagement
 import SwiftUI
+import UserNotifications
 
 struct SettingsView: View {
     @ObservedObject var rec = Recorder.shared
@@ -11,6 +12,55 @@ struct SettingsView: View {
     @AppStorage("label.slack") private var labelSlack = ""
     @AppStorage("label.altro") private var labelAltro = ""
     @State private var atLogin = SMAppService.mainApp.status == .enabled
+    @AppStorage(BackgroundCallMode.key) private var backgroundCalls = BackgroundCallMode.off
+    @State private var backgroundStatus = BackgroundCalls.service.status
+    @State private var backgroundError: String?
+    @State private var backgroundNotificationsBlocked = false
+    @AppStorage(BackgroundCalls.lastBundleIDKey) private var lastCallBundleID = ""
+    @AppStorage(BackgroundCalls.lastDetectionKey) private var lastCallDetection = 0.0
+
+    private var backgroundStatusLabel: LocalizedStringKey {
+        guard backgroundCalls != .off else { return "Disattivato" }
+        switch backgroundStatus {
+        case .enabled:
+            return backgroundCalls == .notify && backgroundNotificationsBlocked ? "Notifiche bloccate" : "Monitor attivo"
+        case .requiresApproval: return "In attesa di autorizzazione macOS"
+        default: return "Monitor non disponibile"
+        }
+    }
+
+    private func refreshBackgroundStatus() {
+        backgroundStatus = BackgroundCalls.service.status
+        UNUserNotificationCenter.current().getNotificationSettings { settings in
+            let blocked = settings.authorizationStatus == .denied || settings.alertSetting == .disabled
+            DispatchQueue.main.async { backgroundNotificationsBlocked = blocked }
+        }
+    }
+    private func updateBackgroundCalls(_ mode: BackgroundCallMode) {
+        let service = BackgroundCalls.service
+        backgroundError = nil
+        do {
+            if mode == .off {
+                if service.status == .enabled || service.status == .requiresApproval { try service.unregister() }
+            } else if service.status == .notRegistered || service.status == .notFound {
+                try service.register()
+            }
+        } catch {
+            if service.status != .requiresApproval { backgroundError = error.localizedDescription }
+        }
+        refreshBackgroundStatus()
+        if mode == .notify {
+            UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { granted, error in
+                DispatchQueue.main.async {
+                    guard backgroundCalls == .notify else { return }
+                    refreshBackgroundStatus()
+                    if let error { backgroundError = error.localizedDescription }
+                    else if !granted { backgroundNotificationsBlocked = true }
+                }
+            }
+        }
+    }
+
     @AppStorage("myName") private var myName = ""
     @AppStorage("micDevice") private var micDevice = ""
     @AppStorage("keyterms") private var keyterms = ""
@@ -84,9 +134,9 @@ struct SettingsView: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 Divider().overlay(Color.white.opacity(0.1))
-                row("Registra automaticamente", "Parte quando Meet o Teams usano il microfono", $rec.autoDetect)
+                row("Registra automaticamente", "Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono", $rec.autoDetect)
                 Divider().overlay(Color.white.opacity(0.1))
-                row("Chiamate WhatsApp, Telegram e FaceTime", "Registra anche queste chiamate quando usano il microfono", $rec.chatCalls)
+                row("Chiamate WhatsApp, Telegram, FaceTime e Discord", "Registra anche queste chiamate quando usano il microfono", $rec.chatCalls)
                 Divider().overlay(Color.white.opacity(0.1))
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
@@ -107,6 +157,43 @@ struct SettingsView: View {
                         try? on ? SMAppService.mainApp.register() : SMAppService.mainApp.unregister()
                         atLogin = SMAppService.mainApp.status == .enabled
                     }
+                Divider().overlay(Color.white.opacity(0.1))
+                VStack(alignment: .leading, spacing: 6) {
+                    Picker("Quando Overheard è chiusa", selection: $backgroundCalls) {
+                        ForEach(BackgroundCallMode.allCases, id: \.self) { mode in
+                            Text(mode.title).tag(mode)
+                        }
+                    }
+                    .onChange(of: backgroundCalls) { _, mode in updateBackgroundCalls(mode) }
+                    Text("Rileva le chiamate nelle app e nei browser tramite l’attività audio.")
+                        .font(.caption).foregroundStyle(.white.opacity(0.5))
+                    Text(backgroundStatusLabel).font(.caption.weight(.medium))
+                    HStack {
+                        Text("Ultima rilevazione")
+                        if lastCallDetection > 0, !lastCallBundleID.isEmpty {
+                            Text(verbatim: BackgroundCalls.appName(lastCallBundleID))
+                            Text(Date(timeIntervalSince1970: lastCallDetection), format: .dateTime.day().month().hour().minute())
+                        } else {
+                            Text("Mai")
+                        }
+                    }
+                    .font(.caption).foregroundStyle(.white.opacity(0.5))
+                    if backgroundCalls == .notify, backgroundNotificationsBlocked {
+                        Text("Consenti le notifiche di Overheard nelle Impostazioni di Sistema.")
+                            .font(.caption).foregroundStyle(.orange)
+                    }
+                    Button("Gestisci notifiche su macOS") { Permission.notifications.openSettings() }
+                    if backgroundCalls != .off, backgroundStatus == .requiresApproval {
+                        Button("Apri Elementi login") { SMAppService.openSystemSettingsLoginItems() }
+                    }
+                    if let backgroundError {
+                        Text(backgroundError).font(.caption).foregroundStyle(.orange)
+                    }
+                }
+                .onAppear { refreshBackgroundStatus() }
+                .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+                    refreshBackgroundStatus()
+                }
                 Divider().overlay(Color.white.opacity(0.1))
                 HStack {
                     Button("Rivedi l'introduzione") { Onboarding.showIfNeeded(force: true) }

@@ -143,7 +143,7 @@
 "Parlante" = "話者";
 "Parlante %lld" = "話者 %lld";
 "Parole chiave" = "重要な用語";
-"Parte quando Meet o Teams usano il microfono" = "Meet または Teams がマイクを使用すると開始します";
+"Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "Meet または Teams / Slack / Webex / Zoom がマイクを使用すると開始します";
 "Partecipanti: " = "参加者: ";
 "Per i link serve yt-dlp: nel Terminale «brew install yt-dlp»" = "リンクには yt-dlp が必要です: ターミナルで「brew install yt-dlp」を実行します";
 "Permetti azioni" = "アクションを許可する";
@@ -253,7 +253,7 @@
 "Trascrivi le tue riunioni e fai domande a Claude sul contenuto." = "ミーティングを文字に起こし、内容について Claude に質問できます。";
 "Scopri come funziona" = "仕組みを見る";
 "Registra" = "録音";
-"Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call." = "Meet、Teams、または Slack がマイクを使用すると自動的に起動します。ボットはあなたの通話に参加しません。";
+"Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call." = "Meet、Teams、または Slack / Webex / Zoom がマイクを使用すると自動的に起動します。ボットはあなたの通話に参加しません。";
 "Trascrive" = "転写する";
 "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac." = "あらゆる言葉、誰といつ話したか。クラウド上でも、完全に Mac 上でも。";
 "Riassume" = "要約する";
@@ -279,7 +279,7 @@
 "Modelli pronti" = "モデルの準備が完了しました";
 "Come vuoi usarlo?" = "どのように使いたいですか？";
 "Scegli cosa fa da solo." = "自動で実行する操作を選んでください。";
-"Quando Meet, Teams o Slack usano il microfono" = "Meet、Teams、または Slack がマイクを使用する場合";
+"Quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "Meet、Teams、または Slack / Webex / Zoom がマイクを使用する場合";
 "Il meeting prende titolo e invitati dall'evento" = "ミーティングは、イベントからタイトルと出席者を取得します。";
 "Con Claude Code o Codex dopo ogni trascrizione" = "毎回の転写後に Claude Code または Codex を使用";
 "Così non perdi nessuna call" = "電話を逃すことはありません";
@@ -738,6 +738,20 @@
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google ドライブのフォルダはゴミ箱にあるか、アクセスできません。復元するか、別のフォルダを選択してください。";
 
-"Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp・Telegram・FaceTime の通話";
+"Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp・Telegram・FaceTime / Discord の通話";
 
 "Registra anche queste chiamate quando usano il microfono" = "これらの通話がマイクを使用するときも録音します";
+"Disattivato" = "オフ";
+"Mostra una notifica" = "通知を表示";
+"Chiamata rilevata" = "通話を検出";
+"Avvia registrazione" = "録音を開始";
+"Quando Overheard è chiusa" = "Overheard の終了時";
+"Rileva le chiamate nelle app e nei browser tramite l’attività audio." = "音声の入出力から、アプリやブラウザでの通話を検出します。";
+"Apri Elementi login" = "ログイン項目を開く";
+"Consenti le notifiche di Overheard nelle Impostazioni di Sistema." = "システム設定で Overheard の通知を許可してください。";
+"Notifiche bloccate" = "通知がブロックされています";
+"Monitor attivo" = "監視中";
+"In attesa di autorizzazione macOS" = "macOS の許可を待っています";
+"Monitor non disponibile" = "監視を利用できません";
+"Ultima rilevazione" = "最後の検出";
+"Gestisci notifiche su macOS" = "macOS で通知を管理";

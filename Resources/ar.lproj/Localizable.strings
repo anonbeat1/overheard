@@ -143,7 +143,7 @@
 "Parlante" = "المتحدث";
 "Parlante %lld" = "المتحدث %lld";
 "Parole chiave" = "المصطلحات الأساسية";
-"Parte quando Meet o Teams usano il microfono" = "يبدأ عند استخدام Meet أو Teams للميكروفون";
+"Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "يبدأ عند استخدام Meet أو Teams / Slack / Webex / Zoom للميكروفون";
 "Partecipanti: " = "المشاركون: ";
 "Per i link serve yt-dlp: nel Terminale «brew install yt-dlp»" = "تحتاج الروابط إلى yt-dlp: قم بتشغيل \"brew install yt-dlp\" في الوحدة الطرفية";
 "Permetti azioni" = "السماح بالإجراءات";
@@ -253,7 +253,7 @@
 "Trascrivi le tue riunioni e fai domande a Claude sul contenuto." = "حوّل اجتماعاتك إلى نص واسأل Claude عنها.";
 "Scopri come funziona" = "انظر كيف يعمل";
 "Registra" = "تسجيل";
-"Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call." = "يبدأ من تلقاء نفسه عند استخدام Meet أو Teams أو Slack للميكروفون. لا يوجد روبوت ينضم إلى مكالمتك.";
+"Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call." = "يبدأ من تلقاء نفسه عند استخدام Meet أو Teams أو Slack / Webex / Zoom للميكروفون. لا يوجد روبوت ينضم إلى مكالمتك.";
 "Trascrive" = "نسخ";
 "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac." = "كل كلمة ومع من تكلمت ومتى. في السحابة أو بالكامل على جهاز Mac الخاص بك.";
 "Riassume" = "تلخيص";
@@ -279,7 +279,7 @@
 "Modelli pronti" = "النماذج جاهزة";
 "Come vuoi usarlo?" = "كيف تريد استخدامه؟";
 "Scegli cosa fa da solo." = "اختر المهام التي تُنفذ تلقائيًا.";
-"Quando Meet, Teams o Slack usano il microfono" = "عندما يستخدم Meet أو Teams أو Slack الميكروفون";
+"Quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "عندما يستخدم Meet أو Teams أو Slack / Webex / Zoom الميكروفون";
 "Il meeting prende titolo e invitati dall'evento" = "تأخذ الاجتماعات عنوانها والحاضرين من الحدث";
 "Con Claude Code o Codex dopo ogni trascrizione" = "مع Claude Code أو Codex بعد كل عملية نسخ";
 "Così non perdi nessuna call" = "لذلك لن تفوتك أي مكالمة أبدًا";
@@ -738,6 +738,20 @@
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "مجلد Google Drive في المهملات أو يتعذّر الوصول إليه. استعده أو اختر مجلدًا آخر.";
 
-"Chiamate WhatsApp, Telegram e FaceTime" = "مكالمات WhatsApp وTelegram وFaceTime";
+"Chiamate WhatsApp, Telegram, FaceTime e Discord" = "مكالمات WhatsApp وTelegram وFaceTime / Discord";
 
 "Registra anche queste chiamate quando usano il microfono" = "سجّل هذه المكالمات أيضًا عندما تستخدم الميكروفون";
+"Disattivato" = "إيقاف";
+"Mostra una notifica" = "إظهار إشعار";
+"Chiamata rilevata" = "تم اكتشاف مكالمة";
+"Avvia registrazione" = "بدء التسجيل";
+"Quando Overheard è chiusa" = "عند إغلاق Overheard";
+"Rileva le chiamate nelle app e nei browser tramite l’attività audio." = "يرصد المكالمات في التطبيقات والمتصفحات من خلال نشاط الصوت.";
+"Apri Elementi login" = "فتح عناصر تسجيل الدخول";
+"Consenti le notifiche di Overheard nelle Impostazioni di Sistema." = "اسمح بإشعارات Overheard في إعدادات النظام.";
+"Notifiche bloccate" = "الإشعارات محظورة";
+"Monitor attivo" = "المراقب نشط";
+"In attesa di autorizzazione macOS" = "بانتظار موافقة macOS";
+"Monitor non disponibile" = "المراقب غير متاح";
+"Ultima rilevazione" = "آخر رصد";
+"Gestisci notifiche su macOS" = "إدارة الإشعارات في macOS";

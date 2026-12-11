@@ -143,7 +143,7 @@
 "Parlante" = "说话人";
 "Parlante %lld" = "说话人 %lld";
 "Parole chiave" = "关键术语";
-"Parte quando Meet o Teams usano il microfono" = "当 Meet 或 Teams 使用麦克风时启动";
+"Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "当 Meet 或 Teams / Slack / Webex / Zoom 使用麦克风时启动";
 "Partecipanti: " = "参与者： ";
 "Per i link serve yt-dlp: nel Terminale «brew install yt-dlp»" = "链接需要yt-dlp：在终端中运行“brew install yt-dlp”";
 "Permetti azioni" = "允许操作";
@@ -253,7 +253,7 @@
 "Trascrivi le tue riunioni e fai domande a Claude sul contenuto." = "将会议转成文字，随时向 Claude 提问。";
 "Scopri come funziona" = "看看它是如何工作的";
 "Registra" = "录制";
-"Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call." = "当 Meet、Teams 或 Slack 使用麦克风时自行启动。没有机器人加入您的通话。";
+"Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call." = "当 Meet、Teams 或 Slack / Webex / Zoom 使用麦克风时自行启动。没有机器人加入您的通话。";
 "Trascrive" = "转录";
 "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac." = "每一个字，与谁、何时说。在云端或完全在您的 Mac 上。";
 "Riassume" = "总结";
@@ -279,7 +279,7 @@
 "Modelli pronti" = "模型准备好了";
 "Come vuoi usarlo?" = "您想如何使用它？";
 "Scegli cosa fa da solo." = "选择要自动执行的操作。";
-"Quando Meet, Teams o Slack usano il microfono" = "当 Meet、Teams 或 Slack 使用麦克风时";
+"Quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "当 Meet、Teams 或 Slack / Webex / Zoom 使用麦克风时";
 "Il meeting prende titolo e invitati dall'evento" = "会议的标题和与会者来自活动";
 "Con Claude Code o Codex dopo ogni trascrizione" = "每次转录后使用 Claude Code 或 Codex";
 "Così non perdi nessuna call" = "让您永远不会错过任何一个电话";
@@ -738,6 +738,20 @@
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google 云端硬盘文件夹在回收站中或无法访问。请恢复该文件夹或选择其他文件夹。";
 
-"Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp、Telegram 和 FaceTime 通话";
+"Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp、Telegram 和 FaceTime / Discord 通话";
 
 "Registra anche queste chiamate quando usano il microfono" = "当这些通话使用麦克风时也自动录制";
+"Disattivato" = "关闭";
+"Mostra una notifica" = "显示通知";
+"Chiamata rilevata" = "检测到通话";
+"Avvia registrazione" = "开始录制";
+"Quando Overheard è chiusa" = "Overheard 退出时";
+"Rileva le chiamate nelle app e nei browser tramite l’attività audio." = "通过音频活动检测应用和浏览器中的通话。";
+"Apri Elementi login" = "打开登录项";
+"Consenti le notifiche di Overheard nelle Impostazioni di Sistema." = "请在系统设置中允许 Overheard 发送通知。";
+"Notifiche bloccate" = "通知已被拦截";
+"Monitor attivo" = "监控已启用";
+"In attesa di autorizzazione macOS" = "正在等待 macOS 授权";
+"Monitor non disponibile" = "监控不可用";
+"Ultima rilevazione" = "上次检测";
+"Gestisci notifiche su macOS" = "在 macOS 中管理通知";

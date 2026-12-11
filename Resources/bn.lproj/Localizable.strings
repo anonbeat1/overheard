@@ -143,7 +143,7 @@
 "Parlante" = "বক্তা";
 "Parlante %lld" = "বক্তা %lld";
 "Parole chiave" = "মূল পদ";
-"Parte quando Meet o Teams usano il microfono" = "Meet বা Teams মাইক্রোফোন ব্যবহার করলে শুরু হয়";
+"Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "Meet বা Teams / Slack / Webex / Zoom মাইক্রোফোন ব্যবহার করলে শুরু হয়";
 "Partecipanti: " = "অংশগ্রহণকারীরা: ";
 "Per i link serve yt-dlp: nel Terminale «brew install yt-dlp»" = "লিঙ্কগুলির জন্য yt-dlp প্রয়োজন: টার্মিনালে \"brew install yt-dlp\" চালান";
 "Permetti azioni" = "কর্মের অনুমতি দিন";
@@ -253,7 +253,7 @@
 "Trascrivi le tue riunioni e fai domande a Claude sul contenuto." = "আপনার বৈঠকের লিখিত রূপ। বিষয়বস্তু নিয়ে Claude-কে প্রশ্ন করুন।";
 "Scopri come funziona" = "দেখুন এটা কিভাবে কাজ করে";
 "Registra" = "রেকর্ড করুন";
-"Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call." = "Meet, Teams বা Slack মাইক্রোফোন ব্যবহার করলে নিজেই শুরু হয়। কোন বট আপনার কল যোগদান.";
+"Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call." = "Meet, Teams বা Slack / Webex / Zoom মাইক্রোফোন ব্যবহার করলে নিজেই শুরু হয়। কোন বট আপনার কল যোগদান.";
 "Trascrive" = "প্রতিলিপি";
 "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac." = "প্রতিটি শব্দ, কে এবং কখন কথা বলেছিল। ক্লাউডে বা সম্পূর্ণরূপে আপনার ম্যাকে।";
 "Riassume" = "সারসংক্ষেপ";
@@ -279,7 +279,7 @@
 "Modelli pronti" = "মডেল প্রস্তুত";
 "Come vuoi usarlo?" = "আপনি কিভাবে এটি ব্যবহার করতে চান?";
 "Scegli cosa fa da solo." = "কোন কাজগুলো স্বয়ংক্রিয়ভাবে হবে তা বেছে নিন।";
-"Quando Meet, Teams o Slack usano il microfono" = "যখন Meet, Teams বা Slack মাইক্রোফোন ব্যবহার করে";
+"Quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "যখন Meet, Teams বা Slack / Webex / Zoom মাইক্রোফোন ব্যবহার করে";
 "Il meeting prende titolo e invitati dall'evento" = "মিটিং তাদের শিরোনাম এবং ইভেন্ট থেকে অংশগ্রহণকারীদের গ্রহণ করে";
 "Con Claude Code o Codex dopo ogni trascrizione" = "প্রতিটি ট্রান্সক্রিপশনের পরে Claude Code বা Codex সহ";
 "Così non perdi nessuna call" = "তাই আপনি কখনই একটি কল মিস করবেন না";
@@ -738,6 +738,20 @@
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google Drive-এর ফোল্ডারটি ট্র্যাশে আছে বা খোলা যাচ্ছে না। ফোল্ডারটি ফিরিয়ে আনুন অথবা অন্য একটি ফোল্ডার বেছে নিন।";
 
-"Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp, Telegram ও FaceTime কল";
+"Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp, Telegram ও FaceTime / Discord কল";
 
 "Registra anche queste chiamate quando usano il microfono" = "এই কলগুলো মাইক্রোফোন ব্যবহার করলে সেগুলোও রেকর্ড করুন";
+"Disattivato" = "বন্ধ";
+"Mostra una notifica" = "বিজ্ঞপ্তি দেখান";
+"Chiamata rilevata" = "কল শনাক্ত হয়েছে";
+"Avvia registrazione" = "রেকর্ডিং শুরু করুন";
+"Quando Overheard è chiusa" = "Overheard বন্ধ থাকলে";
+"Rileva le chiamate nelle app e nei browser tramite l’attività audio." = "অডিও কার্যকলাপের মাধ্যমে অ্যাপ ও ব্রাউজারে কল শনাক্ত করে।";
+"Apri Elementi login" = "লগইন আইটেম খুলুন";
+"Consenti le notifiche di Overheard nelle Impostazioni di Sistema." = "সিস্টেম সেটিংসে Overheard-এর বিজ্ঞপ্তি অনুমোদন করুন।";
+"Notifiche bloccate" = "বিজ্ঞপ্তি অবরুদ্ধ";
+"Monitor attivo" = "মনিটর সক্রিয়";
+"In attesa di autorizzazione macOS" = "macOS-এর অনুমোদনের অপেক্ষায়";
+"Monitor non disponibile" = "মনিটর অনুপলব্ধ";
+"Ultima rilevazione" = "শেষ শনাক্তকরণ";
+"Gestisci notifiche su macOS" = "macOS-এ বিজ্ঞপ্তি পরিচালনা করুন";

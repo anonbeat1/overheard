@@ -143,7 +143,7 @@
 "Parlante" = "Говорящий";
 "Parlante %lld" = "Говорящий %lld";
 "Parole chiave" = "Ключевые термины";
-"Parte quando Meet o Teams usano il microfono" = "Начинается, когда Meet или Teams используют микрофон.";
+"Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "Начинается, когда Meet или Teams / Slack / Webex / Zoom используют микрофон.";
 "Partecipanti: " = "Участники: ";
 "Per i link serve yt-dlp: nel Terminale «brew install yt-dlp»" = "Для ссылок требуется yt-dlp: запустите «brew install yt-dlp» в Терминале.";
 "Permetti azioni" = "Разрешить действия";
@@ -253,7 +253,7 @@
 "Trascrivi le tue riunioni e fai domande a Claude sul contenuto." = "Ваши встречи в текстовом виде. Задавайте Claude вопросы о них.";
 "Scopri come funziona" = "Посмотрите, как это работает";
 "Registra" = "Записать";
-"Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call." = "Запускается самостоятельно, когда Meet, Teams или Slack используют микрофон. Ни один бот не присоединится к вашему звонку.";
+"Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call." = "Запускается самостоятельно, когда Meet, Teams или Slack / Webex / Zoom используют микрофон. Ни один бот не присоединится к вашему звонку.";
 "Trascrive" = "Расшифровать";
 "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac." = "Каждое слово, с кем и когда говорил. В облаке или полностью на вашем Mac.";
 "Riassume" = "Подвести итог";
@@ -279,7 +279,7 @@
 "Modelli pronti" = "Модели готовы";
 "Come vuoi usarlo?" = "Как вы хотите его использовать?";
 "Scegli cosa fa da solo." = "Выберите, какие действия выполнять автоматически.";
-"Quando Meet, Teams o Slack usano il microfono" = "Когда Meet, Teams или Slack используют микрофон";
+"Quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "Когда Meet, Teams или Slack / Webex / Zoom используют микрофон";
 "Il meeting prende titolo e invitati dall'evento" = "Название и число участников зависят от события.";
 "Con Claude Code o Codex dopo ogni trascrizione" = "С Claude Code или Codex после каждой транскрипции";
 "Così non perdi nessuna call" = "Чтобы вы никогда не пропустили звонок";
@@ -738,6 +738,20 @@
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Папка Google Диска находится в корзине или недоступна. Восстановите её или выберите другую папку.";
 
-"Chiamate WhatsApp, Telegram e FaceTime" = "Звонки WhatsApp, Telegram и FaceTime";
+"Chiamate WhatsApp, Telegram, FaceTime e Discord" = "Звонки WhatsApp, Telegram и FaceTime / Discord";
 
 "Registra anche queste chiamate quando usano il microfono" = "Также записывать эти звонки, когда они используют микрофон";
+"Disattivato" = "Выкл.";
+"Mostra una notifica" = "Показывать уведомление";
+"Chiamata rilevata" = "Обнаружен звонок";
+"Avvia registrazione" = "Начать запись";
+"Quando Overheard è chiusa" = "Когда Overheard закрыт";
+"Rileva le chiamate nelle app e nei browser tramite l’attività audio." = "Распознаёт звонки в приложениях и браузерах по звуковой активности.";
+"Apri Elementi login" = "Открыть объекты входа";
+"Consenti le notifiche di Overheard nelle Impostazioni di Sistema." = "Разрешите уведомления Overheard в Системных настройках.";
+"Notifiche bloccate" = "Уведомления заблокированы";
+"Monitor attivo" = "Мониторинг активен";
+"In attesa di autorizzazione macOS" = "Ожидание разрешения macOS";
+"Monitor non disponibile" = "Мониторинг недоступен";
+"Ultima rilevazione" = "Последнее обнаружение";
+"Gestisci notifiche su macOS" = "Управлять уведомлениями в macOS";

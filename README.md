@@ -35,7 +35,7 @@
     <td width="50%"><img src="docs/transcript.jpg" alt="A transcript with speakers and timestamps"></td>
   </tr>
   <tr>
-    <td><b>1 · Record.</b> It starts when Meet, Teams or Slack grab the mic. Bookmark moments with <b>⌃⌥M</b>.</td>
+    <td><b>1 · Record.</b> It starts when Meet, Teams, Slack, Webex or Zoom grab the mic. Bookmark moments with <b>⌃⌥M</b>.</td>
     <td><b>2 · Transcribe.</b> Every word, with speakers and timestamps — in the cloud or fully on your Mac.</td>
   </tr>
   <tr>
@@ -76,7 +76,8 @@ Deleting a meeting sends its cloud copies to the service's trash (Drive Trash, D
 ## Features
 
 **Recording**
-- Starts automatically when Meet, Teams or Slack start using the microphone (or with one click, or `overheard://toggle`)
+- Starts automatically when Meet, Teams, Slack, Webex or Zoom start using the microphone (or with one click, or `overheard://toggle`)
+- In **Settings → When Overheard is closed**, enable notifications or automatic recording for calls in apps and browsers that use audio input and output together. macOS may ask you to allow Overheard under **Login Items**. Use `overheard://record` to start recording without stopping a recording already in progress.
 - Bookmark important moments while recording with **⌃⌥M** from any app
 - Your microphone is leveled to match the call, with optional echo reduction for people who use speakers
 - Calendar integration: meetings get the event title and attendees
@@ -177,7 +178,7 @@ open -g overheard://toggle
 
 **Does a bot join the meeting?** No. Overheard records the call from your Mac with Core Audio process taps, so nothing appears in the participant list.
 
-**Does it work with Zoom or Webex?** Yes, it records anything that plays audio on your Mac. It starts automatically for Meet, Teams and Slack; for other apps, start it with one click.
+**Does it work with Zoom or Webex?** Yes, it records anything that plays audio on your Mac. It starts automatically for Meet, Teams, Slack, and the Webex and Zoom Mac apps; for other apps, start it with one click.
 
 **Does it run on Intel Macs or Windows?** No. It needs an Apple Silicon Mac with macOS 14.2 or later (macOS 15 for on-device transcription).
 
