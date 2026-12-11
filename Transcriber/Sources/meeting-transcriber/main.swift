@@ -116,6 +116,7 @@ Task {
         let mic = FileManager.default.fileExists(atPath: micURL.path) ? try AudioFileLoader.load(url: micURL, targetSampleRate: 16000) : []
         log("audio: call \(Int(Float(sys.count) / 16000))s, mic \(Int(Float(mic.count) / 16000))s")
 
+        log("OVERHEARD_PHASE identifyingSpeakers")
         let diarizer = try await Community1DiarizationPipeline.fromPretrained()
         let others = try diarizer.diarize(audio: sys, sampleRate: 16000, speakerBounds: Community1SpeakerBounds())
         var segs = others.segments.map { ($0.startTime, $0.endTime, "\(speakerWord) \($0.speakerId + 1)") }
@@ -133,14 +134,28 @@ Task {
         // turni separati per traccia (mic e call si sovrappongono nel tempo), poi in ordine di tempo
         var all = (turns(segs.filter { $0.2 == me }) + turns(segs.filter { $0.2 != me })).sorted { $0.start < $1.start }
 
-        let asr = try await CohereTranscribeModel.load(CohereTranscribeVariant.int8.modelId)
-        for i in all.indices {
-            let audio = clip(all[i].speaker == me ? mic : sys, all[i])
-            guard all[i].end - all[i].start >= 0.4 else { continue } // spezzoni troppo corti: solo rumore
-            let text = asr.transcribe(audio: audio, sampleRate: 16000, language: language).trimmingCharacters(in: .whitespacesAndNewlines)
-            // Su spezzoni brevi quasi muti il modello "inventa" formule tipiche dei sottotitoli
-            if all[i].end - all[i].start < 2, hallucinations.contains(text.lowercased().trimmingCharacters(in: .punctuationCharacters)) { continue }
-            all[i].text = text
+        let eligible = all.indices.filter { all[$0].end - all[$0].start >= 0.4 }
+        let total = eligible.reduce(0.0) { $0 + Double(all[$1].end - all[$1].start) }
+        if total > 0 {
+            log("OVERHEARD_PHASE loadingModel")
+            let asr = try await CohereTranscribeModel.load(CohereTranscribeVariant.int8.modelId)
+            var processed = 0.0
+            var percent = 0
+            log("OVERHEARD_PROGRESS 0")
+            for i in eligible {
+                let audio = clip(all[i].speaker == me ? mic : sys, all[i])
+                let text = asr.transcribe(audio: audio, sampleRate: 16000, language: language).trimmingCharacters(in: .whitespacesAndNewlines)
+                let duration = all[i].end - all[i].start
+                processed += Double(duration)
+                let next = Int(processed / total * 100)
+                if next > percent {
+                    percent = next
+                    log("OVERHEARD_PROGRESS \(percent)")
+                }
+                // Su spezzoni brevi quasi muti il modello "inventa" formule tipiche dei sottotitoli
+                if duration < 2, hallucinations.contains(text.lowercased().trimmingCharacters(in: .punctuationCharacters)) { continue }
+                all[i].text = text
+            }
         }
         log(String(format: "trascritti %d interventi in %.0fs", all.count, Date().timeIntervalSince(t0)))
 

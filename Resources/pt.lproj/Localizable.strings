@@ -737,3 +737,14 @@
 "Apri in Google Drive" = "Abrir no Google Drive";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "A pasta do Google Drive está na lixeira ou indisponível. Restaure-a ou escolha outra pasta.";
+
+/* Live transcription */
+"Preparazione audio…" = "Preparando o áudio…";
+"Riconoscimento delle voci…" = "Identificando quem está falando…";
+"Caricamento del modello…" = "Carregando o modelo de transcrição…";
+"Trascrizione del parlato" = "Transcrevendo";
+"Caricamento audio" = "Enviando o áudio";
+"Elaborazione su ElevenLabs…" = "Processando no ElevenLabs…";
+"Salvataggio della trascrizione…" = "Salvando a transcrição…";
+"Nessun intervento trascritto" = "Nenhuma fala transcrita";
+"%@ · %@" = "%@ · %@";

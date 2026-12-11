@@ -102,6 +102,72 @@ enum TranscriptionError: LocalizedError {
     var errorDescription: String? { if case let .message(m) = self { return m }; return nil }
 }
 
+enum TranscriptionPhase: String {
+    case preparing, identifyingSpeakers, loadingModel, transcribing, uploading, processing, saving
+}
+
+@MainActor
+final class LiveTranscriptions: ObservableObject {
+    static let shared = LiveTranscriptions()
+
+    struct Attempt {
+        let id = UUID()
+        var phase: TranscriptionPhase = .preparing
+        var percent: Int?
+    }
+
+    @Published private(set) var attempts: [String: Attempt] = [:]
+
+    func begin(_ path: String, marker: URL) -> UUID? {
+        guard attempts[path] == nil, !FileManager.default.fileExists(atPath: marker.path) else { return nil }
+        FileManager.default.createFile(atPath: marker.path, contents: nil)
+        let attempt = Attempt()
+        attempts[path] = attempt
+        return attempt.id
+    }
+
+    func update(_ path: String, id: UUID, phase: TranscriptionPhase, percent: Int? = nil, fromUpload: Bool = false) {
+        guard var attempt = attempts[path], attempt.id == id else { return }
+        // URLSession callbacks already queued when the request completed cannot overwrite a later phase.
+        if fromUpload, attempt.phase != .uploading { return }
+        if attempt.phase == phase, let previous = attempt.percent, (percent ?? -1) <= previous { return }
+        guard attempt.phase != phase || attempt.percent != percent else { return }
+        attempt.phase = phase
+        attempt.percent = percent
+        attempts[path] = attempt
+    }
+
+    func finish(_ path: String, id: UUID, marker: URL) {
+        guard attempts[path]?.id == id else { return }
+        try? FileManager.default.removeItem(at: marker)
+        attempts[path] = nil
+    }
+}
+
+private final class TranscriptionUpload: NSObject, URLSessionTaskDelegate {
+    let path: String
+    let id: UUID
+    let bodySize: Int64
+
+    init(path: String, id: UUID, bodySize: Int) {
+        self.path = path
+        self.id = id
+        self.bodySize = Int64(bodySize)
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didSendBodyData bytesSent: Int64,
+                    totalBytesSent: Int64, totalBytesExpectedToSend: Int64) {
+        let expected = totalBytesExpectedToSend > 0 ? totalBytesExpectedToSend : bodySize
+        let complete = totalBytesSent >= expected
+        let percent = !complete && totalBytesExpectedToSend > 0
+            ? Int(Double(totalBytesSent) / Double(expected) * 100) : nil
+        Task { @MainActor in
+            LiveTranscriptions.shared.update(path, id: id, phase: complete ? .processing : .uploading,
+                                             percent: percent, fromUpload: true)
+        }
+    }
+}
+
 enum Transcriber {
     /// meeting-transcriber incluso nell'app (Resources/transcriber); in sviluppo anche ~/.local/bin
     static var localTool: String {
@@ -123,33 +189,44 @@ enum Transcriber {
     }
 
     /// Trascrive la cartella e scrive transcript.md (o transcript.error). Ritorna l'esito per la notifica.
-    static func run(dir: URL, engine: String) async -> Result<Void, Error> {
+    static func run(dir: URL, engine: String, retry: Bool = false) async -> Result<Void, Error> {
         // The audio may have been freed to the cloud after this meeting was queued. Say so, and write no
         // transcript.error: that file would stop the automatic retry once the audio is back.
         if CloudSync.hasArchivedAudio(dir) {
             return .failure(TranscriptionError.message(String(localized: "Audio archiviato nel cloud")))
         }
         let marker = dir.appendingPathComponent(".transcribing")
-        FileManager.default.createFile(atPath: marker.path, contents: nil)
-        defer { try? FileManager.default.removeItem(at: marker) }
+        let path = dir.standardizedFileURL.path
+        guard let id = await LiveTranscriptions.shared.begin(path, marker: marker) else {
+            return .failure(TranscriptionError.message(String(localized: "Trascrizione in corso…")))
+        }
+        if retry { try? FileManager.default.removeItem(at: dir.appendingPathComponent("transcript.error")) }
+        let result = await transcribe(dir: dir, engine: engine, path: path, id: id)
+        await LiveTranscriptions.shared.finish(path, id: id, marker: marker)
+        return result
+    }
+
+    private static func transcribe(dir: URL, engine: String, path: String, id: UUID) async -> Result<Void, Error> {
         do {
             let md: String
             var used = engine == "local" ? "local" : "elevenlabs"
             try? FileManager.default.removeItem(at: dir.appendingPathComponent("engine"))
             if engine == "local" {
-                md = try local(dir)
+                md = try await local(dir, path: path, id: id)
             } else if let key = Keychain.elevenLabsKey {
                 do {
-                    md = try await elevenLabs(dir, key: key)
+                    md = try await elevenLabs(dir, key: key, path: path, id: id)
                 } catch {
                     used = "fallback"
                     // rete/credito/chiave: ripiega sul Mac solo se i modelli ci sono, altrimenti l'errore vero è quello di ElevenLabs
                     guard UserDefaults.standard.bool(forKey: "localModelsReady"), FileManager.default.isExecutableFile(atPath: localTool) else { throw error }
-                    md = String(localized: "_Trascrizione locale (ElevenLabs non disponibile: \(error.localizedDescription))._\n\n") + (try local(dir))
+                    await LiveTranscriptions.shared.update(path, id: id, phase: .preparing)
+                    md = String(localized: "_Trascrizione locale (ElevenLabs non disponibile: \(error.localizedDescription))._\n\n") + (try await local(dir, path: path, id: id))
                 }
             } else {
                 throw TranscriptionError.message(String(localized: "Chiave ElevenLabs non impostata (Impostazioni)"))
             }
+            await LiveTranscriptions.shared.update(path, id: id, phase: .saving)
             var head: [String] = []
             if let title = Meeting.at(dir).title { head.append(String(localized: "Titolo: \(title)")) }
             let invited = MeetingCalendar.attendees(dir)
@@ -158,7 +235,7 @@ enum Transcriber {
             if !marks.isEmpty { head.append(String(localized: "Momenti segnati: ") + marks.map { "[\(Summarizer.stamp($0))]" }.joined(separator: ", ")) }
             let top = head.isEmpty ? "" : head.joined(separator: "\n") + "\n\n"
             try "# Transcript — \(dir.lastPathComponent)\n\n\(top)\(md)".write(to: dir.appendingPathComponent("transcript.md"), atomically: true, encoding: .utf8)
-        try? CloudProvenance.record(dir.appendingPathComponent("transcript.md"))
+            try? CloudProvenance.record(dir.appendingPathComponent("transcript.md"))
             do {
                 try (used + "\n").write(to: dir.appendingPathComponent("engine"), atomically: true, encoding: .utf8) // per il badge
                 try CloudProvenance.record(dir.appendingPathComponent("engine"))
@@ -202,7 +279,7 @@ enum Transcriber {
             + String(localized: "_Parlante N = voci della call, riconosciute automaticamente (l'etichetta non è il nome reale)._") + "\n\n"
     }
 
-    private static func local(_ dir: URL) throws -> String {
+    private static func local(_ dir: URL, path: String, id: UUID) async throws -> String {
         guard FileManager.default.isExecutableFile(atPath: localTool) else {
             throw TranscriptionError.message(String(localized: "Trascrizione sul Mac non installata (\(localTool))"))
         }
@@ -222,11 +299,25 @@ enum Transcriber {
         p.standardOutput = out
         p.standardError = err
         try p.run()
-        let data = out.fileHandleForReading.readDataToEndOfFile()
+        let stdout = Task.detached { out.fileHandleForReading.readDataToEndOfFile() }
+        var lastDiagnostic: String?
+        for try await line in err.fileHandleForReading.bytes.lines {
+            let parts = line.split(separator: " ")
+            if parts.first == "OVERHEARD_PHASE", parts.count == 2,
+               let phase = TranscriptionPhase(rawValue: String(parts[1])),
+               phase == .identifyingSpeakers || phase == .loadingModel {
+                await LiveTranscriptions.shared.update(path, id: id, phase: phase)
+            } else if parts.first == "OVERHEARD_PROGRESS", parts.count == 2,
+                      let percent = Int(parts[1]), (0...100).contains(percent) {
+                await LiveTranscriptions.shared.update(path, id: id, phase: .transcribing, percent: percent)
+            } else if !line.isEmpty {
+                lastDiagnostic = line
+            }
+        }
+        let data = await stdout.value
         p.waitUntilExit()
         guard p.terminationStatus == 0 else {
-            let msg = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
-            throw TranscriptionError.message(msg.split(separator: "\n").last.map(String.init) ?? String(localized: "meeting-transcriber fallito"))
+            throw TranscriptionError.message(lastDiagnostic ?? String(localized: "meeting-transcriber fallito"))
         }
         let md = String(decoding: data, as: UTF8.self)
         return participantsHeader(TranscriptLine.parse(md).map(\.speaker)) + md
@@ -276,7 +367,7 @@ enum Transcriber {
         }
     }
 
-    private static func elevenLabs(_ dir: URL, key: String) async throws -> String {
+    private static func elevenLabs(_ dir: URL, key: String, path: String, id: UUID) async throws -> String {
         let tmp = FileManager.default.temporaryDirectory.appendingPathComponent("mr-\(UUID().uuidString).m4a")
         defer { try? FileManager.default.removeItem(at: tmp) }
         let mic = dir.appendingPathComponent("mic.wav")
@@ -302,7 +393,9 @@ enum Transcriber {
         body.append(try Data(contentsOf: tmp))
         body.append(Data("\r\n--\(boundary)--\r\n".utf8))
 
-        let (data, resp) = try await URLSession.shared.upload(for: req, from: body)
+        await LiveTranscriptions.shared.update(path, id: id, phase: .uploading)
+        let (data, resp) = try await URLSession.shared.upload(for: req, from: body,
+                                                            delegate: TranscriptionUpload(path: path, id: id, bodySize: body.count))
         if let err = apiError(data, resp) { throw TranscriptionError.message(err) }
         struct Word: Decodable { let text: String; let type: String?; let start: Double?; let end: Double?; let speaker_id: String? }
         struct Response: Decodable { let words: [Word] }

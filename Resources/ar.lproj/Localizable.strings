@@ -737,3 +737,14 @@
 "Apri in Google Drive" = "فتح في Google Drive";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "مجلد Google Drive في المهملات أو يتعذّر الوصول إليه. استعده أو اختر مجلدًا آخر.";
+
+/* Live transcription */
+"Preparazione audio…" = "جارٍ تجهيز الصوت…";
+"Riconoscimento delle voci…" = "جارٍ التعرّف على المتحدثين…";
+"Caricamento del modello…" = "جارٍ تحميل نموذج النسخ…";
+"Trascrizione del parlato" = "جارٍ نسخ الكلام";
+"Caricamento audio" = "جارٍ رفع الصوت";
+"Elaborazione su ElevenLabs…" = "جارٍ المعالجة على ElevenLabs…";
+"Salvataggio della trascrizione…" = "جارٍ حفظ النص…";
+"Nessun intervento trascritto" = "لم يُنسخ أي كلام";
+"%@ · %@" = "%@ · %@";

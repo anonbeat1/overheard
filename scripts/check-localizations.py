@@ -25,6 +25,7 @@ SAME_AS_ENGLISH = {
     'pt': {'%lld min', '%lld s', '%lld GB'},
 }
 SHARED_LABELS = {
+    '%@ · %@',
     'ElevenLabs HTTP %lld: %@', 'Dropbox', 'Google Drive', 'OneDrive',
     'iCloud Drive', 'Koofr', 'kDrive (Infomaniak)', 'pCloud',
     'pCloud, Koofr, kDrive, Nextcloud',

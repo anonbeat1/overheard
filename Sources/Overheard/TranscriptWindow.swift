@@ -130,6 +130,7 @@ struct TranscriptView: View {
     @StateObject private var player: MeetingPlayer
     @State private var lines: [TranscriptLine] = []
     @State private var status = ""
+    @ObservedObject private var transcriptions = LiveTranscriptions.shared
     @State private var loadingCloudText = false
     @State private var cloudTextError: String?
     @State private var query = ""
@@ -156,6 +157,10 @@ struct TranscriptView: View {
         self.meeting = meeting
         self.highlight = highlight
         _player = StateObject(wrappedValue: MeetingPlayer(dir: meeting.url))
+    }
+
+    private var transcription: LiveTranscriptions.Attempt? {
+        transcriptions.attempts[meeting.url.standardizedFileURL.path]
     }
 
     private var shown: [TranscriptLine] {
@@ -185,7 +190,7 @@ struct TranscriptView: View {
                     Text(meeting.app).font(.system(size: 18, weight: .bold))
                     HStack(spacing: 8) {
                         Text(meeting.when).font(.callout).foregroundStyle(.white.opacity(0.5))
-                        EngineBadge(meeting: meeting)
+                        EngineBadge(meeting: meeting, transcription: transcription)
                     }
                 }
                 Spacer()
@@ -239,10 +244,10 @@ struct TranscriptView: View {
 
             if lines.isEmpty && summary.isEmpty {
                 Spacer()
-                if !loadingCloudText {
+                if !loadingCloudText, transcription == nil {
                     Text(status).font(.callout).foregroundStyle(.white.opacity(0.6)).frame(maxWidth: .infinity)
                 }
-                if FileManager.default.fileExists(atPath: meeting.url.appendingPathComponent("transcript.error").path) {
+                if transcription == nil, FileManager.default.fileExists(atPath: meeting.url.appendingPathComponent("transcript.error").path) {
                     Button("Riprova") { retry() }.frame(maxWidth: .infinity).padding(.top, 6)
                 }
                 Spacer()
@@ -301,6 +306,9 @@ struct TranscriptView: View {
         }
         .task(id: cloud.enabled) { await loadCloudText() }
         .onReceive(NotificationCenter.default.publisher(for: .meetingsChanged)) { _ in load() }
+        .onChange(of: transcription?.id) { _, id in
+            if id == nil { load() }
+        }
         .onDisappear { player.pause() }
         .alert("Rinomina \(renaming ?? "")", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
             TextField("Nome", text: $newName)
@@ -470,6 +478,7 @@ struct TranscriptView: View {
         lines = []
         if let md = try? String(contentsOf: dir.appendingPathComponent("transcript.md"), encoding: .utf8) {
             lines = TranscriptLine.parse(md)
+            status = lines.isEmpty ? String(localized: "Nessun intervento trascritto") : ""
         } else if let err = try? String(contentsOf: dir.appendingPathComponent("transcript.error"), encoding: .utf8) {
             status = String(localized: "Trascrizione fallita: \(err.trimmingCharacters(in: .whitespacesAndNewlines))")
         } else if CloudSync.hasArchivedContent(dir) {
@@ -526,9 +535,8 @@ struct TranscriptView: View {
             }
             CloudAudioUse.begin(dir)
             defer { CloudAudioUse.end(dir) }
-            try? FileManager.default.removeItem(at: dir.appendingPathComponent("transcript.error"))
             status = String(localized: "Trascrizione in corso…")
-            _ = await Task.detached { await Transcriber.run(dir: dir, engine: engine) }.value
+            _ = await Task.detached { await Transcriber.run(dir: dir, engine: engine, retry: true) }.value
             load()
         }
     }
@@ -724,8 +732,27 @@ struct TranscriptView: View {
 /// Con cosa è stato trascritto il meeting e com'è andata (file "engine", transcript.error, .transcribing)
 struct EngineBadge: View {
     let meeting: Meeting
+    let transcription: LiveTranscriptions.Attempt?
+
+    private var phaseLabel: String? {
+        guard let transcription else { return nil }
+        let label: String
+        switch transcription.phase {
+        case .preparing: label = String(localized: "Preparazione audio…")
+        case .identifyingSpeakers: label = String(localized: "Riconoscimento delle voci…")
+        case .loadingModel: label = String(localized: "Caricamento del modello…")
+        case .transcribing: label = String(localized: "Trascrizione del parlato")
+        case .uploading: label = String(localized: "Caricamento audio")
+        case .processing: label = String(localized: "Elaborazione su ElevenLabs…")
+        case .saving: label = String(localized: "Salvataggio della trascrizione…")
+        }
+        guard let percent = transcription.percent else { return label }
+        let percentage = (Double(percent) / 100).formatted(.percent.precision(.fractionLength(0)))
+        return String(localized: "\(label) · \(percentage)")
+    }
 
     private var info: (String, Color)? {
+        if let phaseLabel { return (phaseLabel, .gray) }
         let fm = FileManager.default
         func has(_ f: String) -> Bool { fm.fileExists(atPath: meeting.url.appendingPathComponent(f).path) }
         if has(".transcribing") { return (String(localized: "In corso"), .gray) }
@@ -743,14 +770,18 @@ struct EngineBadge: View {
     var body: some View {
         if let (label, color) = info {
             HStack(spacing: 4) {
-                Circle().fill(color).frame(width: 6, height: 6)
+                if let transcription, transcription.percent == nil {
+                    ProgressView().progressViewStyle(.circular).controlSize(.mini).accessibilityHidden(true)
+                } else {
+                    Circle().fill(color).frame(width: 6, height: 6).accessibilityHidden(true)
+                }
                 Text(label)
             }
             .font(.caption2.weight(.semibold))
             .foregroundStyle(color == .gray ? .white.opacity(0.6) : color)
             .padding(.horizontal, 7).padding(.vertical, 2)
             .background(color.opacity(0.15), in: Capsule())
-            .lineLimit(1).fixedSize()
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 }

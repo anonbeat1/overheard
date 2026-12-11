@@ -737,3 +737,14 @@
 "Apri in Google Drive" = "In Google Drive öffnen";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Der Google-Drive-Ordner liegt im Papierkorb oder ist nicht verfügbar. Stelle ihn wieder her oder wähle einen anderen Ordner.";
+
+/* Live transcription */
+"Preparazione audio…" = "Audio wird vorbereitet…";
+"Riconoscimento delle voci…" = "Sprechende werden erkannt…";
+"Caricamento del modello…" = "Transkriptionsmodell wird geladen…";
+"Trascrizione del parlato" = "Transkription läuft";
+"Caricamento audio" = "Audio wird hochgeladen";
+"Elaborazione su ElevenLabs…" = "Verarbeitung bei ElevenLabs…";
+"Salvataggio della trascrizione…" = "Transkript wird gespeichert…";
+"Nessun intervento trascritto" = "Keine Sprache transkribiert";
+"%@ · %@" = "%@ · %@";
