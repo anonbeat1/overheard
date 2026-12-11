@@ -27,7 +27,7 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is Overheard really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Overheard is MIT licensed with no account and no subscription. ElevenLabs bills you for cloud transcription if you choose it; summaries and chat use the Claude Code or Codex subscription you already have. On-device transcription costs nothing."}},
 {"@type":"Question","name":"Do I need Claude to use Overheard?","acceptedAnswer":{"@type":"Answer","text":"No. Recording and transcription work on their own. Summaries and chat need Claude Code, Codex or Apple Intelligence; the MCP server is for asking from Claude Code, Claude Desktop or Codex."}},
-{"@type":"Question","name":"Does Overheard work with Zoom, Webex or other apps?","acceptedAnswer":{"@type":"Answer","text":"It records anything that plays audio on your Mac. It starts automatically for Google Meet, Microsoft Teams and Slack; for other apps, start it with one click or overheard://toggle."}},
+{"@type":"Question","name":"Does Overheard work with Zoom, Webex or other apps?","acceptedAnswer":{"@type":"Answer","text":"It records anything that plays audio on your Mac. It starts automatically for Google Meet, Microsoft Teams, Slack, and the Webex and Zoom Mac apps; for other apps, start it with one click or overheard://toggle."}},
 {"@type":"Question","name":"Does Overheard run on Intel Macs?","acceptedAnswer":{"@type":"Answer","text":"No. Overheard needs an Apple Silicon Mac with macOS 14.2 or later. On-device transcription needs macOS 15."}},
 {"@type":"Question","name":"Does a bot join the meeting?","acceptedAnswer":{"@type":"Answer","text":"No. Overheard records the call from your Mac using Core Audio process taps, with your microphone on a separate track, so nothing joins the meeting. Recording people may require their consent, so tell participants."}},
 {"@type":"Question","name":"Where does Overheard store my meetings?","acceptedAnswer":{"@type":"Answer","text":"Everything lives in ~/Meetings, one folder per meeting, as plain WAV and Markdown files. Delete a folder and it's gone; old meetings can also move to the Trash automatically after 7–365 days."}},
@@ -568,7 +568,7 @@ footer nav { display: flex; gap: 22px; }
       <h2 class="d">Who invited <span class="coral">the bot?</span></h2>
       <p class="lead">Nobody. Overheard records the call right from your Mac — system audio through Core Audio process taps, your voice on its own track. No virtual audio driver, no awkward notetaker in the grid.</p>
       <ul class="ticks">
-        <li><span><b>Starts on its own</b> when Meet, Teams or Slack grab the microphone — one click for anything else.</span></li>
+        <li><span><b>Starts on its own</b> when Meet, Teams, Slack, Webex or Zoom grab the microphone — one click for anything else.</span></li>
         <li><span><b>Bookmark moments</b> from any app with ⌃⌥M.</span></li>
         <li><span><b>Survives AirPods</b> connecting mid-call and sample-rate switches.</span></li>
       </ul>
@@ -790,7 +790,7 @@ footer nav { display: flex; gap: 22px; }
     <div class="rv d1">
       <details open><summary>Is it really free?</summary><p>Yes — Overheard is MIT licensed with no account and no subscription. ElevenLabs bills you for cloud transcription if you choose it; summaries and chat use the Claude Code or Codex subscription you already have. On-device transcription costs nothing at all.</p></details>
       <details><summary>Do I need Claude?</summary><p>No. Recording and transcription work on their own. Summaries and chat need Claude Code, Codex or Apple Intelligence; the MCP server is for asking from Claude Code, Claude Desktop or Codex.</p></details>
-      <details><summary>Does it work with Zoom, Webex or other apps?</summary><p>It records anything that plays audio on your Mac. It starts automatically for Meet, Teams and Slack; for other apps, start it with one click or <code>overheard://toggle</code>.</p></details>
+      <details><summary>Does it work with Zoom, Webex or other apps?</summary><p>It records anything that plays audio on your Mac. It starts automatically for Meet, Teams, Slack, and the Webex and Zoom Mac apps; for other apps, start it with one click or <code>overheard://toggle</code>.</p></details>
       <details><summary>Does it run on Intel Macs?</summary><p>No — Overheard needs an Apple Silicon Mac with macOS 14.2 or later. On-device transcription needs macOS 15.</p></details>
       <details><summary>Will people know I'm recording?</summary><p>No bot joins, so they won't see it — tell them. Recording people may require their consent depending on where you and they are, and you're responsible for following the laws that apply to you.</p></details>
       <details><summary>Where is my data, and can I delete it?</summary><p>Everything lives in <code>~/Meetings</code>, one folder per meeting, as plain WAV and Markdown files. Delete a folder and it's gone; old meetings can also move to the Trash automatically after 7–365 days.</p></details>

@@ -143,7 +143,7 @@
 "Parlante" = "वक्ता";
 "Parlante %lld" = "वक्ता %lld";
 "Parole chiave" = "मुख्य शब्द";
-"Parte quando Meet o Teams usano il microfono" = "तब प्रारंभ होता है जब Meet या Teams माइक्रोफ़ोन का उपयोग करते हैं";
+"Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "तब प्रारंभ होता है जब Meet या Teams / Slack / Webex / Zoom माइक्रोफ़ोन का उपयोग करते हैं";
 "Partecipanti: " = "प्रतिभागी: ";
 "Per i link serve yt-dlp: nel Terminale «brew install yt-dlp»" = "लिंक के लिए yt-dlp की आवश्यकता है: टर्मिनल में \"brew install yt-dlp\" चलाएं";
 "Permetti azioni" = "कार्रवाई की अनुमति दें";
@@ -253,7 +253,7 @@
 "Trascrivi le tue riunioni e fai domande a Claude sul contenuto." = "अपनी बैठकों को टेक्स्ट में बदलें और उनके बारे में Claude से पूछें।";
 "Scopri come funziona" = "देखें यह कैसे काम करता है";
 "Registra" = "रिकॉर्ड करें";
-"Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call." = "जब Meet, Teams या Slack माइक्रोफ़ोन का उपयोग करते हैं तो यह अपने आप प्रारंभ हो जाता है। कोई भी बॉट आपके कॉल में शामिल नहीं होता है.";
+"Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call." = "जब Meet, Teams या Slack / Webex / Zoom माइक्रोफ़ोन का उपयोग करते हैं तो यह अपने आप प्रारंभ हो जाता है। कोई भी बॉट आपके कॉल में शामिल नहीं होता है.";
 "Trascrive" = "प्रतिलेखित करें";
 "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac." = "हर शब्द, किसने और कब बात की। क्लाउड में या पूरी तरह से आपके Mac पर।";
 "Riassume" = "संक्षेप में बताएं";
@@ -279,7 +279,7 @@
 "Modelli pronti" = "मॉडल तैयार हैं";
 "Come vuoi usarlo?" = "आप इसका उपयोग कैसे करना चाहते हैं?";
 "Scegli cosa fa da solo." = "चुनें कि कौन से काम अपने आप हों।";
-"Quando Meet, Teams o Slack usano il microfono" = "जब Meet, Teams या Slack माइक्रोफ़ोन का उपयोग करते हैं";
+"Quando Meet, Teams, Slack, Webex o Zoom usano il microfono" = "जब Meet, Teams या Slack / Webex / Zoom माइक्रोफ़ोन का उपयोग करते हैं";
 "Il meeting prende titolo e invitati dall'evento" = "बैठकें अपना शीर्षक और कार्यक्रम में उपस्थित लोगों को लेती हैं";
 "Con Claude Code o Codex dopo ogni trascrizione" = "प्रत्येक प्रतिलेखन के बाद Claude Code या Codex के साथ";
 "Così non perdi nessuna call" = "ताकि आप कभी भी कोई कॉल न चूकें";
@@ -737,3 +737,21 @@
 "Apri in Google Drive" = "Google Drive में खोलें";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google Drive का फ़ोल्डर ट्रैश में है या उपलब्ध नहीं है। उसे वापस लाएँ या कोई दूसरा फ़ोल्डर चुनें।";
+
+"Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp, Telegram और FaceTime / Discord कॉल";
+
+"Registra anche queste chiamate quando usano il microfono" = "जब ये कॉल माइक्रोफ़ोन का उपयोग करें तो इन्हें भी रिकॉर्ड करें";
+"Disattivato" = "बंद";
+"Mostra una notifica" = "सूचना दिखाएँ";
+"Chiamata rilevata" = "कॉल का पता चला";
+"Avvia registrazione" = "रिकॉर्डिंग शुरू करें";
+"Quando Overheard è chiusa" = "जब Overheard बंद हो";
+"Rileva le chiamate nelle app e nei browser tramite l’attività audio." = "ऑडियो गतिविधि से ऐप और ब्राउज़र में कॉल का पता लगाता है।";
+"Apri Elementi login" = "लॉगिन आइटम खोलें";
+"Consenti le notifiche di Overheard nelle Impostazioni di Sistema." = "सिस्टम सेटिंग्स में Overheard की सूचनाओं की अनुमति दें।";
+"Notifiche bloccate" = "सूचनाएँ अवरुद्ध हैं";
+"Monitor attivo" = "मॉनिटर चालू है";
+"In attesa di autorizzazione macOS" = "macOS की अनुमति का इंतज़ार है";
+"Monitor non disponibile" = "मॉनिटर उपलब्ध नहीं है";
+"Ultima rilevazione" = "पिछली पहचान";
+"Gestisci notifiche su macOS" = "macOS में सूचनाएँ प्रबंधित करें";

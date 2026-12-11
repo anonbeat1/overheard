@@ -18,23 +18,54 @@ func prop<T>(_ obj: AudioObjectID, _ sel: AudioObjectPropertySelector, _ initial
     return AudioObjectGetPropertyData(obj, &addr, 0, nil, &size, &value) == noErr ? value : nil
 }
 
-func micUsers() -> [String] {
+/// Bundle ID dei processi con il microfono attivo; `duplex`: solo quelli che in più stanno riproducendo audio.
+/// Una chiamata ha ingresso e uscita insieme, un messaggio vocale registrato o riascoltato ne ha uno solo.
+func micUsers(duplex: Bool = false) -> [String] {
+    audioUsers(input: true, output: duplex)
+}
+
+func audioUsers(input: Bool, output: Bool) -> [String] {
     var addr = AudioObjectPropertyAddress(mSelector: kAudioHardwarePropertyProcessObjectList, mScope: kAudioObjectPropertyScopeGlobal, mElement: kAudioObjectPropertyElementMain)
     var size: UInt32 = 0
     AudioObjectGetPropertyDataSize(AudioObjectID(kAudioObjectSystemObject), &addr, 0, nil, &size)
     var ids = [AudioObjectID](repeating: 0, count: Int(size) / MemoryLayout<AudioObjectID>.size)
     AudioObjectGetPropertyData(AudioObjectID(kAudioObjectSystemObject), &addr, 0, nil, &size, &ids)
     return ids.compactMap { id in
-        guard prop(id, kAudioProcessPropertyIsRunningInput, UInt32(0)) == 1 else { return nil }
+        if input, prop(id, kAudioProcessPropertyIsRunningInput, UInt32(0)) != 1 { return nil }
+        if output, prop(id, kAudioProcessPropertyIsRunningOutput, UInt32(0)) != 1 { return nil }
         return prop(id, kAudioProcessPropertyBundleID, "" as CFString) as String?
     }
 }
 
-/// ponytail: Teams nel browser risulta "meet".
-func meetingSource() -> String? {
-    let users = micUsers().filter { $0 != "com.apple.replayd" }.joined(separator: "\n").lowercased()
+private let desktopMeetingApps = [
+    (source: "webex", bundleIDs: ["Cisco-Systems.Spark", "com.webex.meetingmanager"]),
+    (source: "zoom", bundleIDs: ["us.zoom.xos"]),
+]
+private let discordBundleID = "com.hnc.Discord"
+
+func desktopMeetingSources(bundleIDs: [String]) -> [String] {
+    let ids = Set(bundleIDs.map { $0.lowercased() })
+    return desktopMeetingApps.filter { app in
+        app.bundleIDs.contains { ids.contains($0.lowercased()) }
+    }.map(\.source)
+}
+
+/// Le riunioni nel browser sono etichettate come Meet.
+func meetingSource(bundleIDs activeBundleIDs: [String] = micUsers(), duplexBundleIDs: [String]? = nil) -> String? {
+    let bundleIDs = activeBundleIDs.map { $0.lowercased() }.filter { $0 != "com.apple.replayd" }
+    let users = bundleIDs.joined(separator: "\n")
     if users.contains("teams") { return "teams" }
     if users.contains("slack") { return "slack" } // huddle (com.tinyspeck.slackmacgap)
+    if let source = desktopMeetingSources(bundleIDs: bundleIDs).first { return source }
+    // Chiamate di chat (solo con ingresso e uscita audio insieme, così i messaggi vocali non contano):
+    // net.whatsapp.WhatsApp, ru.keepcoder.Telegram / org.telegram.desktop, com.apple.FaceTime (anche le chiamate dell'iPhone).
+    // Si riconoscono sempre (per l'etichetta e lo stop); l'avvio automatico dipende da "chatCalls".
+    let callBundleIDs = (duplexBundleIDs ?? micUsers(duplex: true)).map { $0.lowercased() }.filter { $0 != "com.apple.replayd" }
+    if callBundleIDs.contains(discordBundleID.lowercased()) { return "discord" }
+    let calls = callBundleIDs.joined(separator: "\n")
+    if calls.contains("whatsapp") { return "whatsapp" }
+    if calls.contains("telegram") || calls.contains("keepcoder") { return "telegram" }
+    if calls.contains("com.apple.facetime") || calls.contains("avconferenced") { return "facetime" }
     if ["chrome", "safari", "arc", "brave", "firefox", "edgemac", "vivaldi", "opera"].contains(where: users.contains) { return "meet" }
     return nil
 }
@@ -54,6 +85,11 @@ final class Recorder: ObservableObject {
     @Published var autoDetect = UserDefaults.standard.object(forKey: "autoDetect") as? Bool ?? true {
         didSet { UserDefaults.standard.set(autoDetect, forKey: "autoDetect") }
     }
+    /// Registra in automatico anche le chiamate WhatsApp, Telegram, FaceTime e Discord (spenta di default: sono chiamate private)
+    @Published var chatCalls = UserDefaults.standard.bool(forKey: "autoDetect.chatCalls") {
+        didSet { UserDefaults.standard.set(chatCalls, forKey: "autoDetect.chatCalls") }
+    }
+    static let chatSources: Set<String> = ["whatsapp", "telegram", "facetime", "discord"]
     /// Motore di trascrizione: "elevenlabs" o "local"
     @Published var engine = Recorder.defaultEngine {
         didSet { UserDefaults.standard.set(engine, forKey: "engine") }
@@ -101,6 +137,68 @@ final class Recorder: ObservableObject {
     private var handled = false // call già gestita (registrata o scartata): non ripartire finché non lascia il mic
     private var sawMeeting = false // la call è stata vista durante la registrazione
     private var goneSince: Date?
+    private var chatStreak = 0
+    private var pendingCall: (bundleID: String, notificationID: String)?
+    private var backgroundRecordingBundleID: String?
+    private var pendingCallMisses = 0
+
+    func startRecording() {
+        guard capture == nil, !busy else { return }
+        handled = meetingSource() != nil
+        toggle()
+    }
+
+    func handleBackgroundCall(_ bundleID: String) {
+        guard BackgroundCalls.hasCallAudio(bundleID) else { return }
+        let source = meetingSource(bundleIDs: [bundleID], duplexBundleIDs: [bundleID]) ?? "altro"
+        meeting = source
+        switch BackgroundCallMode.current {
+        case .off:
+            handled = true
+        case .record:
+            handled = true
+            guard capture == nil, !busy else { return }
+            startBackgroundRecording(bundleID: bundleID, source: source)
+        case .notify:
+            handled = true
+            let notificationID = UUID().uuidString
+            pendingCall = (bundleID, notificationID)
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "Chiamata rilevata")
+            let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID)
+            content.body = appURL.map { FileManager.default.displayName(atPath: $0.path) } ?? sourceLabel(source).0
+            content.categoryIdentifier = "START_CALL"
+            UNUserNotificationCenter.current().add(
+                UNNotificationRequest(identifier: notificationID, content: content, trigger: nil)
+            )
+        }
+    }
+
+    func acceptBackgroundCall(notificationID: String) {
+        guard let call = pendingCall, call.notificationID == notificationID else { return }
+        clearBackgroundCall()
+        guard BackgroundCalls.hasCallAudio(call.bundleID) else { return }
+        let source = meetingSource(bundleIDs: [call.bundleID], duplexBundleIDs: [call.bundleID]) ?? "altro"
+        startBackgroundRecording(bundleID: call.bundleID, source: source, announce: false)
+    }
+
+    private func startBackgroundRecording(bundleID: String, source: String, announce: Bool = true) {
+        guard capture == nil, !busy else { return }
+        handled = true
+        toggle(auto: announce ? source : nil, sourceOverride: source)
+        if capture != nil {
+            backgroundRecordingBundleID = bundleID
+            sawMeeting = true
+        }
+    }
+
+    private func clearBackgroundCall() {
+        guard let call = pendingCall else { return }
+        pendingCall = nil
+        pendingCallMisses = 0
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [call.notificationID])
+        UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [call.notificationID])
+    }
 
     init() {
         // pulizia dei meeting vecchi all'avvio e poi ogni ora
@@ -116,12 +214,26 @@ final class Recorder: ObservableObject {
     }
 
     func tick() {
-        meeting = meetingSource()
+        let bundleIDs = micUsers()
+        meeting = meetingSource(bundleIDs: bundleIDs)
+        let desktopSources = desktopMeetingSources(bundleIDs: bundleIDs)
+        if let call = pendingCall {
+            pendingCallMisses = BackgroundCalls.hasCallAudio(call.bundleID, inputBundleIDs: bundleIDs) ? 0 : pendingCallMisses + 1
+            if pendingCallMisses >= 2 { clearBackgroundCall() }
+            else if capture == nil { return }
+        }
         if let capture {
             // Se allo start la call non era ancora partita, aggiorna la sorgente appena la vede
-            if let m = meeting, capture.source == "altro" { try? capture.setSource(m); source = m }
+            if let m = meeting, capture.source == "altro", backgroundRecordingBundleID == nil { try? capture.setSource(m); source = m }
             // Stop automatico quando la call rilascia il microfono (attesa nelle Impostazioni, 30s di default)
-            if meeting != nil {
+            let isDesktopMeeting = desktopMeetingApps.contains { $0.source == capture.source }
+            let meetingIsActive: Bool
+            if let bundleID = backgroundRecordingBundleID {
+                meetingIsActive = BackgroundCalls.hasCallAudio(bundleID, inputBundleIDs: bundleIDs)
+            } else {
+                meetingIsActive = isDesktopMeeting ? desktopSources.contains(capture.source) : meeting != nil
+            }
+            if meetingIsActive {
                 sawMeeting = true
                 goneSince = nil
             } else if sawMeeting {
@@ -130,12 +242,16 @@ final class Recorder: ObservableObject {
                 if let g = goneSince, Date().timeIntervalSince(g) >= wait, !busy { toggle(reason: "Riunione terminata") }
             }
         } else if let m = meeting {
-            if !handled && autoDetect {
+            let isChat = Self.chatSources.contains(m)
+            chatStreak = isChat ? chatStreak + 1 : 0
+            // Le chiamate di chat partono solo se confermate da due controlli di fila (~6 s)
+            if !handled && autoDetect && (isChat ? chatCalls && chatStreak >= 2 : true) {
                 handled = true
                 toggle(auto: m)
             }
         } else {
             handled = false
+            chatStreak = 0
         }
     }
 
@@ -151,12 +267,13 @@ final class Recorder: ObservableObject {
         notify(String(localized: "⭐ Momento segnato"), String(localized: "al minuto \(Summarizer.stamp(t)) · lo trovi nel transcript e nel riassunto"))
     }
 
-    func toggle(reason: String? = nil, auto: String? = nil, discard: Bool = false) {
+    func toggle(reason: String? = nil, auto: String? = nil, discard: Bool = false, sourceOverride: String? = nil) {
         guard !busy else { return }
         if let capture {
             busy = true
             capture.stop { [self] in
                 self.capture = nil
+                backgroundRecordingBundleID = nil
                 busy = false
                 recording = false
                 since = nil
@@ -178,7 +295,8 @@ final class Recorder: ObservableObject {
                 source = ""
             }
         } else {
-            let src = meetingSource() ?? "altro"
+            clearBackgroundCall()
+            let src = sourceOverride ?? auto ?? meetingSource() ?? "altro"
             do {
                 let c = try MeetingCapture(source: src)
                 capture = c
@@ -188,7 +306,7 @@ final class Recorder: ObservableObject {
                 let dir = c.dir, started = c.started
                 Task.detached { MeetingCalendar.annotate(dir, at: started) }
                 source = src
-                sawMeeting = meeting != nil
+                sawMeeting = src != "altro"
                 goneSince = nil
                 if let auto { notifyAutoStart(auto) }
                 if !c.micOK { notify(String(localized: "Registrazione avviata senza microfono"), String(localized: "Controlla il permesso Microfono per Overheard")) }
@@ -291,7 +409,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         let discard = UNNotificationAction(identifier: "DISCARD", title: String(localized: "Non registrare"), options: [.destructive])
-        center.setNotificationCategories([UNNotificationCategory(identifier: "AUTOREC", actions: [discard], intentIdentifiers: [])])
+        let start = UNNotificationAction(identifier: "START_RECORDING", title: String(localized: "Avvia registrazione"))
+        center.setNotificationCategories([
+            UNNotificationCategory(identifier: "AUTOREC", actions: [discard], intentIdentifiers: []),
+            UNNotificationCategory(identifier: "START_CALL", actions: [start], intentIdentifiers: []),
+        ])
         // i nuovi utenti la concedono nell'introduzione, non al primo avvio insieme a tutto il resto
         if UserDefaults.standard.bool(forKey: "onboarding.done") { center.requestAuthorization(options: [.alert, .sound]) { _, _ in } }
         Self.applyDock()
@@ -301,6 +423,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             PanelController.shared.setup()
             _ = Updates.controller
             Onboarding.showIfNeeded()
+            let args = CommandLine.arguments
+            if let index = args.firstIndex(of: BackgroundCalls.launchArgument), index + 1 < args.count {
+                Recorder.shared.handleBackgroundCall(args[index + 1])
+            }
         }
     }
 
@@ -343,15 +469,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
-        guard response.actionIdentifier == "DISCARD" else { return }
+        let action = response.actionIdentifier
+        let requestID = response.notification.request.identifier
         await MainActor.run {
-            if Recorder.shared.recording { Recorder.shared.toggle(discard: true) }
+            if action == "START_RECORDING" { Recorder.shared.acceptBackgroundCall(notificationID: requestID) }
+            if action == "DISCARD", Recorder.shared.recording { Recorder.shared.toggle(discard: true) }
         }
     }
 
     /// overheard://toggle (usato da Raycast)
     func application(_ application: NSApplication, open urls: [URL]) {
         if urls.contains(where: { $0.host == "toggle" }) { MainActor.assumeIsolated { Recorder.shared.toggle() } }
+        if urls.contains(where: { $0.host == "record" }) { MainActor.assumeIsolated { Recorder.shared.startRecording() } }
         if urls.contains(where: { $0.host == "bookmark" }) { MainActor.assumeIsolated { Recorder.shared.bookmark() } }
         if urls.contains(where: { $0.host == "meetings" }) { MainActor.assumeIsolated { TranscriptWindow.show(nil) } }
         // overheard://settings (the page shown in the browser after connecting a cloud account)
@@ -422,6 +551,12 @@ struct Meeting: Identifiable {
         case "meet": "Google Meet"
         case "teams": "Microsoft Teams"
         case "slack": "Slack"
+        case "webex": "Webex"
+        case "zoom": "Zoom"
+        case "discord": "Discord"
+        case "whatsapp": "WhatsApp"
+        case "telegram": "Telegram"
+        case "facetime": "FaceTime"
         default: String(localized: "Altro")
         }
         let label = Prefs.label(source)
@@ -429,7 +564,7 @@ struct Meeting: Identifiable {
     }
 }
 
-/// Icona di Teams o Slack (dall'app installata), altrimenti un simbolo.
+/// Icona dall’app installata, altrimenti un simbolo.
 struct SourceIcon: View {
     let source: String
     var body: some View {
@@ -452,6 +587,19 @@ struct SourceIcon: View {
             return url.map { ws.icon(forFile: $0.path) }
         case "slack":
             return ws.urlForApplication(withBundleIdentifier: "com.tinyspeck.slackmacgap").map { ws.icon(forFile: $0.path) }
+        case "webex", "zoom":
+            let bundleIDs = desktopMeetingApps.first { $0.source == source }?.bundleIDs ?? []
+            let url = bundleIDs.lazy.compactMap { ws.urlForApplication(withBundleIdentifier: $0) }.first
+            return url.map { ws.icon(forFile: $0.path) }
+        case "discord":
+            return ws.urlForApplication(withBundleIdentifier: discordBundleID).map { ws.icon(forFile: $0.path) }
+        case "whatsapp":
+            return ws.urlForApplication(withBundleIdentifier: "net.whatsapp.WhatsApp").map { ws.icon(forFile: $0.path) }
+        case "telegram":
+            let url = ["ru.keepcoder.Telegram", "org.telegram.desktop"].lazy.compactMap { ws.urlForApplication(withBundleIdentifier: $0) }.first
+            return url.map { ws.icon(forFile: $0.path) }
+        case "facetime":
+            return ws.urlForApplication(withBundleIdentifier: "com.apple.FaceTime").map { ws.icon(forFile: $0.path) }
         default:
             return nil
         }
@@ -464,6 +612,12 @@ func sourceLabel(_ s: String) -> (String, Color) {
     case "teams": ("Teams", .indigo)
     case "meet": ("Meet", .teal)
     case "slack": ("Slack", .purple)
+    case "webex": ("Webex", .teal)
+    case "zoom": ("Zoom", .blue)
+    case "discord": ("Discord", .indigo)
+    case "whatsapp": ("WhatsApp", .green)
+    case "telegram": ("Telegram", .blue)
+    case "facetime": ("FaceTime", .mint)
     case "import": (String(localized: "Importato"), .blue)
     default: (String(localized: "Altro"), .gray)
     }
@@ -840,6 +994,7 @@ enum OverheardMain {
     static let delegate = AppDelegate()
 
     static func main() {
+        if CommandLine.arguments.contains(BackgroundCalls.agentArgument) { BackgroundCalls.runAgent(); return }
         migrateFromMeetingRecorder()
         if CommandLine.arguments.contains("--mcp") { MCPServer.run() } // server MCP per Claude & co., niente interfaccia
         let app = NSApplication.shared
