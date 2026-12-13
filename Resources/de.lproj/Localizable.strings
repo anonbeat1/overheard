@@ -737,3 +737,16 @@
 "Apri in Google Drive" = "In Google Drive öffnen";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Der Google-Drive-Ordner liegt im Papierkorb oder ist nicht verfügbar. Stelle ihn wieder her oder wähle einen anderen Ordner.";
+"Invia segnalazione…" = "Bericht senden…";
+"Segnalazione errore" = "Fehlerbericht";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "Enthält nur technische Daten: Version, Fehler und Audioformat. Nie Audio, Transkripte, Titel oder Namen.";
+"Apri su GitHub" = "Auf GitHub öffnen";
+"Copia" = "Kopieren";
+"Invia" = "Senden";
+"Invia automaticamente gli errori" = "Fehler automatisch senden";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "Wenn etwas fehlschlägt, wird ein technischer Bericht an den Support gesendet: nie Audio, Transkripte, Titel oder Namen.";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "Kein Berichtsserver konfiguriert: Fehler bleiben auf diesem Mac, du kannst sie über „Bericht senden…“ schicken.";
+"Apri cartella segnalazioni" = "Berichtsordner öffnen";
+"Segnalazione inviata" = "Bericht gesendet";
+"Invio non riuscito" = "Senden fehlgeschlagen";
+"Riprova o usa «Apri su GitHub»." = "Versuche es erneut oder nutze „Auf GitHub öffnen“.";

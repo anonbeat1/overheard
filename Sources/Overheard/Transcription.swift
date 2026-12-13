@@ -99,7 +99,14 @@ extension String {
 
 enum TranscriptionError: LocalizedError {
     case message(String)
-    var errorDescription: String? { if case let .message(m) = self { return m }; return nil }
+    /// Un tool esterno è fallito: messaggio per l'utente e stderr completo per la segnalazione.
+    case tool(message: String, stderr: String)
+    var errorDescription: String? {
+        switch self {
+        case let .message(m): return m
+        case let .tool(m, _): return m
+        }
+    }
 }
 
 enum Transcriber {
@@ -167,6 +174,7 @@ enum Transcriber {
             Task.detached { await Summarizer.runIfEnabled(dir) } // riassunto e cose da fare, poi riesporta la nota
             return .success(())
         } catch {
+            ErrorReports.record(kind: "transcription", error: error, folder: dir, engine: engine)
             do {
                 try (error.localizedDescription + "\n").write(to: dir.appendingPathComponent("transcript.error"), atomically: true, encoding: .utf8)
                 try CloudProvenance.record(dir.appendingPathComponent("transcript.error"))
@@ -226,7 +234,7 @@ enum Transcriber {
         p.waitUntilExit()
         guard p.terminationStatus == 0 else {
             let msg = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
-            throw TranscriptionError.message(msg.split(separator: "\n").last.map(String.init) ?? String(localized: "meeting-transcriber fallito"))
+            throw TranscriptionError.tool(message: msg.split(separator: "\n").last.map(String.init) ?? String(localized: "meeting-transcriber fallito"), stderr: msg)
         }
         let md = String(decoding: data, as: UTF8.self)
         return participantsHeader(TranscriptLine.parse(md).map(\.speaker)) + md

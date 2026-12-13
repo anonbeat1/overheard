@@ -737,3 +737,16 @@
 "Apri in Google Drive" = "Google Drive में खोलें";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google Drive का फ़ोल्डर ट्रैश में है या उपलब्ध नहीं है। उसे वापस लाएँ या कोई दूसरा फ़ोल्डर चुनें।";
+"Invia segnalazione…" = "रिपोर्ट भेजें…";
+"Segnalazione errore" = "त्रुटि रिपोर्ट";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "इसमें केवल तकनीकी डेटा है: संस्करण, त्रुटि और ऑडियो फ़ॉर्मेट। कभी ऑडियो, ट्रांसक्रिप्ट, शीर्षक या नाम नहीं।";
+"Apri su GitHub" = "GitHub पर खोलें";
+"Copia" = "कॉपी करें";
+"Invia" = "भेजें";
+"Invia automaticamente gli errori" = "त्रुटियाँ अपने-आप भेजें";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "कुछ विफल होने पर सपोर्ट को तकनीकी रिपोर्ट भेजी जाती है: कभी ऑडियो, ट्रांसक्रिप्ट, शीर्षक या नाम नहीं।";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "कोई रिपोर्ट सर्वर कॉन्फ़िगर नहीं है: त्रुटियाँ इसी Mac पर रहती हैं और आप उन्हें «रिपोर्ट भेजें…» से भेज सकते हैं।";
+"Apri cartella segnalazioni" = "रिपोर्ट फ़ोल्डर खोलें";
+"Segnalazione inviata" = "रिपोर्ट भेजी गई";
+"Invio non riuscito" = "भेजना विफल रहा";
+"Riprova o usa «Apri su GitHub»." = "फिर कोशिश करें या «GitHub पर खोलें» का उपयोग करें।";

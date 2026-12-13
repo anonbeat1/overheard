@@ -243,7 +243,10 @@ struct TranscriptView: View {
                     Text(status).font(.callout).foregroundStyle(.white.opacity(0.6)).frame(maxWidth: .infinity)
                 }
                 if FileManager.default.fileExists(atPath: meeting.url.appendingPathComponent("transcript.error").path) {
-                    Button("Riprova") { retry() }.frame(maxWidth: .infinity).padding(.top, 6)
+                    HStack {
+                        Button("Riprova") { retry() }
+                        Button("Invia segnalazione…") { ErrorReportPrompt.present(ErrorReports.report(forFailedMeeting: meeting.url)) }
+                    }.frame(maxWidth: .infinity).padding(.top, 6)
                 }
                 Spacer()
             } else {

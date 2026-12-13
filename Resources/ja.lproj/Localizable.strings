@@ -737,3 +737,16 @@
 "Apri in Google Drive" = "Google ドライブで開く";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google ドライブのフォルダはゴミ箱にあるか、アクセスできません。復元するか、別のフォルダを選択してください。";
+"Invia segnalazione…" = "レポートを送信…";
+"Segnalazione errore" = "エラーレポート";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "技術情報のみを含みます：バージョン、エラー、音声フォーマット。音声、文字起こし、タイトル、名前は含みません。";
+"Apri su GitHub" = "GitHubで開く";
+"Copia" = "コピー";
+"Invia" = "送信";
+"Invia automaticamente gli errori" = "エラーを自動送信";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "問題が起きたときに技術レポートをサポートへ送信します。音声、文字起こし、タイトル、名前は送りません。";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "レポートサーバーが設定されていません。エラーはこのMacに残り、「レポートを送信…」から送れます。";
+"Apri cartella segnalazioni" = "レポートのフォルダを開く";
+"Segnalazione inviata" = "レポートを送信しました";
+"Invio non riuscito" = "送信できませんでした";
+"Riprova o usa «Apri su GitHub»." = "もう一度試すか、「GitHubで開く」を使ってください。";
