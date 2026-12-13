@@ -744,3 +744,16 @@
 "Nessun parlato rilevato: la registrazione è silenziosa." = "কোনো কথা শনাক্ত হয়নি: রেকর্ডিংটি নীরব।";
 "_Nessun parlato rilevato tra: %@._" = "_এই সময়গুলোর মধ্যে কোনো কথা শনাক্ত হয়নি: %@।_";
 "Silenzio" = "নীরবতা";
+"Invia segnalazione…" = "রিপোর্ট পাঠান…";
+"Segnalazione errore" = "ত্রুটির রিপোর্ট";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "এতে শুধু প্রযুক্তিগত তথ্য আছে: সংস্করণ, ত্রুটি ও অডিও ফরম্যাট। কখনও অডিও, ট্রান্সক্রিপ্ট, শিরোনাম বা নাম নয়।";
+"Apri su GitHub" = "GitHub-এ খুলুন";
+"Copia" = "কপি করুন";
+"Invia" = "পাঠান";
+"Invia automaticamente gli errori" = "ত্রুটি স্বয়ংক্রিয়ভাবে পাঠান";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "কিছু ব্যর্থ হলে সাপোর্টে একটি প্রযুক্তিগত রিপোর্ট যায়: কখনও অডিও, ট্রান্সক্রিপ্ট, শিরোনাম বা নাম নয়।";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "কোনো রিপোর্ট সার্ভার কনফিগার করা নেই: ত্রুটিগুলো এই Mac-এই থাকে এবং «রিপোর্ট পাঠান…» থেকে পাঠানো যায়।";
+"Apri cartella segnalazioni" = "রিপোর্ট ফোল্ডার খুলুন";
+"Segnalazione inviata" = "রিপোর্ট পাঠানো হয়েছে";
+"Invio non riuscito" = "পাঠানো ব্যর্থ হয়েছে";
+"Riprova o usa «Apri su GitHub»." = "আবার চেষ্টা করুন বা «GitHub-এ খুলুন» ব্যবহার করুন।";

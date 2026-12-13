@@ -99,7 +99,14 @@ extension String {
 
 enum TranscriptionError: LocalizedError {
     case message(String)
-    var errorDescription: String? { if case let .message(m) = self { return m }; return nil }
+    /// Un tool esterno è fallito: messaggio per l'utente e stderr completo per la segnalazione.
+    case tool(message: String, stderr: String)
+    var errorDescription: String? {
+        switch self {
+        case let .message(m): return m
+        case let .tool(m, _): return m
+        }
+    }
 }
 
 enum Transcriber {
@@ -167,6 +174,7 @@ enum Transcriber {
             Task.detached { await Summarizer.runIfEnabled(dir) } // riassunto e cose da fare, poi riesporta la nota
             return .success(())
         } catch {
+            ErrorReports.record(kind: "transcription", error: error, folder: dir, engine: engine)
             do {
                 try (error.localizedDescription + "\n").write(to: dir.appendingPathComponent("transcript.error"), atomically: true, encoding: .utf8)
                 try CloudProvenance.record(dir.appendingPathComponent("transcript.error"))
@@ -321,7 +329,7 @@ enum Transcriber {
             let lines = msg.split(separator: "\n").map(String.init)
             // la riga che dice cosa è successo, non l'ultima (spesso una parentesi dello stack)
             let key = lines.first { $0.contains("libc++abi") || $0.contains("Terminating app") || $0.contains("fatal error") } ?? lines.last
-            throw TranscriptionError.message(friendlyToolError(key ?? String(localized: "meeting-transcriber fallito")))
+            throw TranscriptionError.tool(message: friendlyToolError(key ?? String(localized: "meeting-transcriber fallito")), stderr: msg)
         }
         return String(decoding: data, as: UTF8.self)
     }

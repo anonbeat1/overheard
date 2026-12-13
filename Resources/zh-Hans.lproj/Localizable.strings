@@ -744,3 +744,16 @@
 "Nessun parlato rilevato: la registrazione è silenziosa." = "未检测到语音：录音为静音。";
 "_Nessun parlato rilevato tra: %@._" = "_以下时间段未检测到语音：%@。_";
 "Silenzio" = "静音";
+"Invia segnalazione…" = "发送报告…";
+"Segnalazione errore" = "错误报告";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "仅包含技术数据：版本、错误和音频格式。绝不包含音频、转录、标题或姓名。";
+"Apri su GitHub" = "在 GitHub 上打开";
+"Copia" = "拷贝";
+"Invia" = "发送";
+"Invia automaticamente gli errori" = "自动发送错误";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "出现故障时向支持团队发送技术报告：绝不包含音频、转录、标题或姓名。";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "未配置报告服务器：错误保留在此 Mac 上，你可以通过“发送报告…”发送。";
+"Apri cartella segnalazioni" = "打开报告文件夹";
+"Segnalazione inviata" = "报告已发送";
+"Invio non riuscito" = "发送失败";
+"Riprova o usa «Apri su GitHub»." = "请重试，或使用“在 GitHub 上打开”。";

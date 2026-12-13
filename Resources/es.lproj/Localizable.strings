@@ -744,3 +744,16 @@
 "Nessun parlato rilevato: la registrazione è silenziosa." = "No se detectó voz: la grabación está en silencio.";
 "_Nessun parlato rilevato tra: %@._" = "_No se detectó voz entre: %@._";
 "Silenzio" = "Silencio";
+"Invia segnalazione…" = "Enviar informe…";
+"Segnalazione errore" = "Informe de error";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "Contiene solo datos técnicos: versión, error y formato del audio. Nunca audio, transcripciones, títulos ni nombres.";
+"Apri su GitHub" = "Abrir en GitHub";
+"Copia" = "Copiar";
+"Invia" = "Enviar";
+"Invia automaticamente gli errori" = "Enviar errores automáticamente";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "Cuando algo falla, envía un informe técnico al soporte: nunca audio, transcripciones, títulos ni nombres.";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "No hay servidor de informes configurado: los errores se quedan en este Mac y puedes enviarlos desde «Enviar informe…».";
+"Apri cartella segnalazioni" = "Abrir carpeta de informes";
+"Segnalazione inviata" = "Informe enviado";
+"Invio non riuscito" = "Error al enviar";
+"Riprova o usa «Apri su GitHub»." = "Inténtalo de nuevo o usa «Abrir en GitHub».";

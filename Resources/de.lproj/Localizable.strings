@@ -744,3 +744,16 @@
 "Nessun parlato rilevato: la registrazione è silenziosa." = "Keine Sprache erkannt: Die Aufnahme ist stumm.";
 "_Nessun parlato rilevato tra: %@._" = "_Keine Sprache erkannt zwischen: %@._";
 "Silenzio" = "Stille";
+"Invia segnalazione…" = "Bericht senden…";
+"Segnalazione errore" = "Fehlerbericht";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "Enthält nur technische Daten: Version, Fehler und Audioformat. Nie Audio, Transkripte, Titel oder Namen.";
+"Apri su GitHub" = "Auf GitHub öffnen";
+"Copia" = "Kopieren";
+"Invia" = "Senden";
+"Invia automaticamente gli errori" = "Fehler automatisch senden";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "Wenn etwas fehlschlägt, wird ein technischer Bericht an den Support gesendet: nie Audio, Transkripte, Titel oder Namen.";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "Kein Berichtsserver konfiguriert: Fehler bleiben auf diesem Mac, du kannst sie über „Bericht senden…“ schicken.";
+"Apri cartella segnalazioni" = "Berichtsordner öffnen";
+"Segnalazione inviata" = "Bericht gesendet";
+"Invio non riuscito" = "Senden fehlgeschlagen";
+"Riprova o usa «Apri su GitHub»." = "Versuche es erneut oder nutze „Auf GitHub öffnen“.";

@@ -15,7 +15,8 @@ cp Info.plist "$APP/Contents/"
 # sono un clic. Senza, le Impostazioni chiedono le credenziali dell'utente. Vedi docs/cloud-sync.md.
 for pair in "OverheardDropboxAppKey=${OVERHEARD_DROPBOX_APP_KEY:-}" "OverheardGoogleClientID=${OVERHEARD_GOOGLE_CLIENT_ID:-}" \
             "OverheardGoogleClientSecret=${OVERHEARD_GOOGLE_CLIENT_SECRET:-}" \
-            "OverheardOneDriveClientID=${OVERHEARD_ONEDRIVE_CLIENT_ID:-}"; do
+            "OverheardOneDriveClientID=${OVERHEARD_ONEDRIVE_CLIENT_ID:-}" \
+            "OverheardReportEndpoint=${OVERHEARD_REPORT_ENDPOINT:-}"; do
   if [[ -n "${pair#*=}" ]]; then /usr/libexec/PlistBuddy -c "Add :${pair%%=*} string ${pair#*=}" "$APP/Contents/Info.plist"; fi
 done
 mkdir -p "$APP/Contents/Resources" && cp -R Resources/* "$APP/Contents/Resources/"

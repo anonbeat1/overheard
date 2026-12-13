@@ -744,3 +744,16 @@
 "Nessun parlato rilevato: la registrazione è silenziosa." = "لم يتم اكتشاف أي كلام: التسجيل صامت.";
 "_Nessun parlato rilevato tra: %@._" = "_لم يتم اكتشاف كلام بين: %@._";
 "Silenzio" = "صمت";
+"Invia segnalazione…" = "إرسال تقرير…";
+"Segnalazione errore" = "تقرير الخطأ";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "يحتوي على بيانات تقنية فقط: الإصدار والخطأ وتنسيق الصوت. لا صوت ولا نصوص مفرّغة ولا عناوين ولا أسماء.";
+"Apri su GitHub" = "فتح على GitHub";
+"Copia" = "نسخ";
+"Invia" = "إرسال";
+"Invia automaticamente gli errori" = "إرسال الأخطاء تلقائيًا";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "عند حدوث خطأ يُرسل تقرير تقني إلى الدعم: لا صوت ولا نصوص مفرّغة ولا عناوين ولا أسماء.";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "لم يتم إعداد خادم للتقارير: تبقى الأخطاء على هذا الـ Mac ويمكنك إرسالها من «إرسال تقرير…».";
+"Apri cartella segnalazioni" = "فتح مجلد التقارير";
+"Segnalazione inviata" = "تم إرسال التقرير";
+"Invio non riuscito" = "فشل الإرسال";
+"Riprova o usa «Apri su GitHub»." = "حاول مرة أخرى أو استخدم «فتح على GitHub».";

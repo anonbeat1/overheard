@@ -751,3 +751,16 @@
 "Nessun parlato rilevato: la registrazione è silenziosa." = "No speech detected: the recording is silent.";
 "_Nessun parlato rilevato tra: %@._" = "_No speech detected between: %@._";
 "Silenzio" = "Silence";
+"Invia segnalazione…" = "Send report…";
+"Segnalazione errore" = "Error report";
+"Contiene solo dati tecnici: versione, errore e formato dell'audio. Mai audio, trascrizioni, titoli o nomi." = "Contains technical data only: version, error and audio format. Never audio, transcripts, titles or names.";
+"Apri su GitHub" = "Open on GitHub";
+"Copia" = "Copy";
+"Invia" = "Send";
+"Invia automaticamente gli errori" = "Send errors automatically";
+"Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi." = "When something fails, send a technical report to support: never audio, transcripts, titles or names.";
+"Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…»." = "No report server configured: errors stay on this Mac and you can send them from “Send report…”.";
+"Apri cartella segnalazioni" = "Open reports folder";
+"Segnalazione inviata" = "Report sent";
+"Invio non riuscito" = "Sending failed";
+"Riprova o usa «Apri su GitHub»." = "Try again or use “Open on GitHub”.";
