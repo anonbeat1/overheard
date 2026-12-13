@@ -737,3 +737,10 @@
 "Apri in Google Drive" = "在 Google 云端硬盘中打开";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google 云端硬盘文件夹在回收站中或无法访问。请恢复该文件夹或选择其他文件夹。";
+"Registrazione in corso da %lld ore" = "已录音 %lld 小时";
+"Se la riunione è finita, fermala: le registrazioni molto lunghe sono più lente e difficili da trascrivere." = "如果会议已结束，请停止录音：过长的录音转录更慢、更困难。";
+"Il trascrittore sul Mac si è interrotto (registrazione troppo lunga?). Riprova o usa ElevenLabs nelle Impostazioni." = "Mac 上的转录程序意外中止（录音过长？）。请重试，或在设置中使用 ElevenLabs。";
+"_Registrazione lunga o con lunghe pause: trascritta a blocchi, saltando i silenzi. Le etichette dei parlanti possono cambiare da un blocco all'altro._" = "_录音较长或含有长时间停顿：已跳过静音并分块转录。发言人标签可能在不同块之间发生变化。_";
+"Nessun parlato rilevato: la registrazione è silenziosa." = "未检测到语音：录音为静音。";
+"_Nessun parlato rilevato tra: %@._" = "_以下时间段未检测到语音：%@。_";
+"Silenzio" = "静音";

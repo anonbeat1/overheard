@@ -737,3 +737,10 @@
 "Apri in Google Drive" = "Google ドライブで開く";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google ドライブのフォルダはゴミ箱にあるか、アクセスできません。復元するか、別のフォルダを選択してください。";
+"Registrazione in corso da %lld ore" = "%lld時間録音しています";
+"Se la riunione è finita, fermala: le registrazioni molto lunghe sono più lente e difficili da trascrivere." = "会議が終わっていれば停止してください。非常に長い録音は文字起こしに時間がかかり、精度も下がります。";
+"Il trascrittore sul Mac si è interrotto (registrazione troppo lunga?). Riprova o usa ElevenLabs nelle Impostazioni." = "Macの文字起こしが予期せず終了しました（録音が長すぎる？）。再試行するか、設定でElevenLabsを使ってください。";
+"_Registrazione lunga o con lunghe pause: trascritta a blocchi, saltando i silenzi. Le etichette dei parlanti possono cambiare da un blocco all'altro._" = "_長い録音、または長い無音のある録音：無音部分を飛ばしてブロックごとに文字起こししました。話者ラベルはブロックごとに変わることがあります。_";
+"Nessun parlato rilevato: la registrazione è silenziosa." = "音声が検出されませんでした。録音は無音です。";
+"_Nessun parlato rilevato tra: %@._" = "_音声が検出されなかった区間：%@。_";
+"Silenzio" = "無音";

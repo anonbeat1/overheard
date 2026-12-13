@@ -737,3 +737,10 @@
 "Apri in Google Drive" = "Google Drive में खोलें";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Google Drive का फ़ोल्डर ट्रैश में है या उपलब्ध नहीं है। उसे वापस लाएँ या कोई दूसरा फ़ोल्डर चुनें।";
+"Registrazione in corso da %lld ore" = "%lld घंटे से रिकॉर्डिंग जारी है";
+"Se la riunione è finita, fermala: le registrazioni molto lunghe sono più lente e difficili da trascrivere." = "अगर मीटिंग खत्म हो गई है तो रिकॉर्डिंग रोक दें: बहुत लंबी रिकॉर्डिंग धीमी और ट्रांसक्राइब करने में कठिन होती हैं।";
+"Il trascrittore sul Mac si è interrotto (registrazione troppo lunga?). Riprova o usa ElevenLabs nelle Impostazioni." = "Mac पर ट्रांसक्रिप्शन अचानक रुक गया (रिकॉर्डिंग बहुत लंबी?)। दोबारा कोशिश करें या सेटिंग्स में ElevenLabs का उपयोग करें।";
+"_Registrazione lunga o con lunghe pause: trascritta a blocchi, saltando i silenzi. Le etichette dei parlanti possono cambiare da un blocco all'altro._" = "_लंबी रिकॉर्डिंग या लंबे विराम वाली रिकॉर्डिंग: चुप्पी छोड़कर ब्लॉक में ट्रांसक्राइब की गई। वक्ता लेबल एक ब्लॉक से दूसरे में बदल सकते हैं।_";
+"Nessun parlato rilevato: la registrazione è silenziosa." = "कोई आवाज़ नहीं मिली: रिकॉर्डिंग शांत है।";
+"_Nessun parlato rilevato tra: %@._" = "_इन समयों के बीच कोई आवाज़ नहीं मिली: %@।_";
+"Silenzio" = "चुप्पी";

@@ -737,3 +737,10 @@
 "Apri in Google Drive" = "In Google Drive öffnen";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Der Google-Drive-Ordner liegt im Papierkorb oder ist nicht verfügbar. Stelle ihn wieder her oder wähle einen anderen Ordner.";
+"Registrazione in corso da %lld ore" = "Aufnahme läuft seit %lld Stunden";
+"Se la riunione è finita, fermala: le registrazioni molto lunghe sono più lente e difficili da trascrivere." = "Ist das Meeting vorbei, beende sie: Sehr lange Aufnahmen sind langsamer und schwerer zu transkribieren.";
+"Il trascrittore sul Mac si è interrotto (registrazione troppo lunga?). Riprova o usa ElevenLabs nelle Impostazioni." = "Der Transkribierer auf dem Mac wurde unerwartet beendet (Aufnahme zu lang?). Versuche es erneut oder nutze ElevenLabs in den Einstellungen.";
+"_Registrazione lunga o con lunghe pause: trascritta a blocchi, saltando i silenzi. Le etichette dei parlanti possono cambiare da un blocco all'altro._" = "_Lange Aufnahme oder Aufnahme mit langen Pausen: blockweise transkribiert, Stille übersprungen. Sprecherbezeichnungen können sich von Block zu Block ändern._";
+"Nessun parlato rilevato: la registrazione è silenziosa." = "Keine Sprache erkannt: Die Aufnahme ist stumm.";
+"_Nessun parlato rilevato tra: %@._" = "_Keine Sprache erkannt zwischen: %@._";
+"Silenzio" = "Stille";

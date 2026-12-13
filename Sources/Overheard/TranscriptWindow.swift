@@ -62,6 +62,10 @@ func duration(_ s: Double) -> String {
 final class MeetingPlayer: ObservableObject {
     @Published var playing = false
     @Published var time: TimeInterval = 0
+    /// Volume in dBFS lungo la registrazione (vuoto finché non è calcolato)
+    @Published var levels: [Float] = []
+    static let levelBuckets = 1200
+    private var levelTask: Task<Void, Never>?
     private var players: [AVAudioPlayer] = []
     private let directory: URL
     private var loadedNames: Set<String> = []
@@ -80,6 +84,20 @@ final class MeetingPlayer: ObservableObject {
         loadedNames = names
         players.forEach { $0.prepareToPlay() }
         objectWillChange.send()
+        computeLevels()
+    }
+
+    private func computeLevels() {
+        levelTask?.cancel()
+        levels = []
+        let urls = loadedNames.sorted().map { directory.appendingPathComponent($0) }
+        guard !urls.isEmpty else { return }
+        let buckets = Self.levelBuckets
+        levelTask = Task { [weak self] in
+            let l = await Task.detached(priority: .utility) { Loudness.cachedProfile(urls: urls, buckets: buckets) }.value
+            guard !Task.isCancelled else { return }
+            self?.levels = l
+        }
     }
 
     var available: Bool { !players.isEmpty }
@@ -411,8 +429,8 @@ struct TranscriptView: View {
         HStack(spacing: 12) {
             RoundButton(icon: player.playing ? "pause.fill" : "play.fill") { player.toggle() }
             Text(stamp(player.time)).font(.caption.monospacedDigit()).foregroundStyle(.white.opacity(0.6))
-            Slider(value: Binding(get: { player.time }, set: { player.seek($0) }), in: 0...max(player.duration, 1))
-                .tint(.orange)
+            ScrubBar(duration: player.duration, time: player.time, levels: player.levels,
+                     gaps: Transcriber.silentGaps(lines, total: player.duration)) { player.seek($0) }
             Text(stamp(player.duration)).font(.caption.monospacedDigit()).foregroundStyle(.white.opacity(0.6))
         }
         .padding(10)

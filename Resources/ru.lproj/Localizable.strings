@@ -737,3 +737,10 @@
 "Apri in Google Drive" = "Открыть в Google Диске";
 
 "Cartella Google Drive nel Cestino o non accessibile. Ripristinala o scegli un'altra cartella." = "Папка Google Диска находится в корзине или недоступна. Восстановите её или выберите другую папку.";
+"Registrazione in corso da %lld ore" = "Запись идёт уже %lld ч";
+"Se la riunione è finita, fermala: le registrazioni molto lunghe sono più lente e difficili da trascrivere." = "Если встреча закончилась, остановите запись: очень длинные записи расшифровываются медленнее и хуже.";
+"Il trascrittore sul Mac si è interrotto (registrazione troppo lunga?). Riprova o usa ElevenLabs nelle Impostazioni." = "Расшифровщик на Mac неожиданно остановился (слишком длинная запись?). Повторите или используйте ElevenLabs в настройках.";
+"_Registrazione lunga o con lunghe pause: trascritta a blocchi, saltando i silenzi. Le etichette dei parlanti possono cambiare da un blocco all'altro._" = "_Длинная запись или запись с долгими паузами: расшифрована блоками, тишина пропущена. Метки говорящих могут меняться от блока к блоку._";
+"Nessun parlato rilevato: la registrazione è silenziosa." = "Речь не обнаружена: запись беззвучна.";
+"_Nessun parlato rilevato tra: %@._" = "_Речь не обнаружена в промежутках: %@._";
+"Silenzio" = "Тишина";

@@ -98,6 +98,8 @@ final class Recorder: ObservableObject {
     /// Cartella in registrazione? Per nome: lo stesso percorso può arrivare con o senza "/" finale
     func isRecording(_ dir: URL) -> Bool { capture?.dir.lastPathComponent == dir.lastPathComponent }
     var captureForQuit: MeetingCapture? { capture }
+    static let longRecordingNotice: TimeInterval = 3 * 3600
+    private var longNoticeSent = false
     private var handled = false // call già gestita (registrata o scartata): non ripartire finché non lascia il mic
     private var sawMeeting = false // la call è stata vista durante la registrazione
     private var goneSince: Date?
@@ -117,6 +119,11 @@ final class Recorder: ObservableObject {
 
     func tick() {
         meeting = meetingSource()
+        if capture != nil, let since, !longNoticeSent, Date().timeIntervalSince(since) >= Recorder.longRecordingNotice {
+            longNoticeSent = true
+            notify(String(localized: "Registrazione in corso da \(Int(Recorder.longRecordingNotice / 3600)) ore"),
+                   String(localized: "Se la riunione è finita, fermala: le registrazioni molto lunghe sono più lente e difficili da trascrivere."))
+        }
         if let capture {
             // Se allo start la call non era ancora partita, aggiorna la sorgente appena la vede
             if let m = meeting, capture.source == "altro" { try? capture.setSource(m); source = m }
@@ -184,6 +191,7 @@ final class Recorder: ObservableObject {
                 capture = c
                 recording = true
                 since = c.started
+                longNoticeSent = false
                 bookmarks = 0
                 let dir = c.dir, started = c.started
                 Task.detached { MeetingCalendar.annotate(dir, at: started) }
