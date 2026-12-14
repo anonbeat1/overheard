@@ -20,6 +20,32 @@ struct Turn {
 
 func log(_ s: String) { FileHandle.standardError.write(Data((s + "\n").utf8)) }
 
+enum TrackError: LocalizedError {
+    case unreadable(String, Error)
+    case empty
+
+    var errorDescription: String? {
+        switch self {
+        case let .unreadable(name, error): return "\(name): \(error.localizedDescription)"
+        case .empty: return "The recording contains no audio samples."
+        }
+    }
+}
+
+// Decode in small buffers so a long recording cannot overflow AVAudioPCMBuffer's byte capacity.
+func loadTrack(_ url: URL) throws -> [Float] {
+    do {
+        let reader = try AudioFileChunkReader(url: url, options: .init(targetSampleRate: 16_000))
+        var samples: [Float] = []
+        while let chunk = try reader.readChunk() {
+            samples.append(contentsOf: chunk.samples)
+        }
+        return samples
+    } catch {
+        throw TrackError.unreadable(url.lastPathComponent, error)
+    }
+}
+
 // Il modello ha bisogno di contesto: spezzoni troppo brevi danno frasi senza senso.
 let maxTurn: Float = 30 // lunghezza massima di un intervento trascritto in un colpo
 let mergeGap: Float = 2.0 // pause più corte = stesso intervento
@@ -29,8 +55,13 @@ let hallucinations: Set<String> = ["grazie", "grazie a tutti", "grazie mille", "
 
 /// Segmenti di una traccia → interventi: i frammenti brevi passano al parlante precedente (la diarizzazione
 /// li sbaglia spesso), poi si uniscono i segmenti vicini dello stesso parlante, max `maxTurn` secondi.
-func turns(_ segs: [(Float, Float, String)]) -> [Turn] {
-    var sorted = segs.sorted { $0.0 < $1.0 }
+func turns(_ segs: [(Float, Float, String)], sampleCount: Int) -> [Turn] {
+    let duration = Float(sampleCount) / 16_000
+    var sorted = segs.compactMap { start, end, speaker -> (Float, Float, String)? in
+        guard start.isFinite, end.isFinite else { return nil }
+        let lower = max(0, start), upper = min(duration, end)
+        return lower < upper ? (lower, upper, speaker) : nil
+    }.sorted { $0.0 < $1.0 }
     for i in sorted.indices.dropFirst() where sorted[i].1 - sorted[i].0 < minPiece && sorted[i].0 - sorted[i - 1].1 < mergeGap {
         sorted[i].2 = sorted[i - 1].2
     }
@@ -112,42 +143,65 @@ var exitCode: Int32 = 0
 Task {
     do {
         let t0 = Date()
-        let sys = try AudioFileLoader.load(url: sysURL, targetSampleRate: 16000)
-        let mic = FileManager.default.fileExists(atPath: micURL.path) ? try AudioFileLoader.load(url: micURL, targetSampleRate: 16000) : []
+        let sys = try loadTrack(sysURL)
+        let mic = FileManager.default.fileExists(atPath: micURL.path) ? try loadTrack(micURL) : []
+        guard !sys.isEmpty || !mic.isEmpty else { throw TrackError.empty }
         log("audio: call \(Int(Float(sys.count) / 16000))s, mic \(Int(Float(mic.count) / 16000))s")
 
-        let diarizer = try await Community1DiarizationPipeline.fromPretrained()
-        let others = try diarizer.diarize(audio: sys, sampleRate: 16000, speakerBounds: Community1SpeakerBounds())
-        var segs = others.segments.map { ($0.startTime, $0.endTime, "\(speakerWord) \($0.speakerId + 1)") }
-        log("diarizzazione: \(others.numSpeakers) parlanti, \(others.segments.count) segmenti")
+        log("OVERHEARD_PHASE identifyingSpeakers")
+        var systemTurns: [Turn] = []
+        if !sys.isEmpty {
+            let diarizer = try await Community1DiarizationPipeline.fromPretrained()
+            let others = try diarizer.diarize(audio: sys, sampleRate: 16000, speakerBounds: Community1SpeakerBounds())
+            systemTurns = turns(others.segments.map { ($0.startTime, $0.endTime, "\(speakerWord) \($0.speakerId + 1)") },
+                                sampleCount: sys.count)
+            log("diarizzazione: \(others.numSpeakers) parlanti, \(others.segments.count) segmenti")
+        }
 
+        var micTurns: [Turn] = []
         if !mic.isEmpty {
             let vad = try await PyannoteVADModel.fromPretrained()
             let speech = vad.detectSpeech(audio: mic, sampleRate: 16000)
-            segs += speech.map { ($0.startTime, $0.endTime, me) }
+            micTurns = turns(speech.map { ($0.startTime, $0.endTime, me) }, sampleCount: mic.count)
             log("microfono: \(speech.count) segmenti di parlato")
         }
         // ponytail: se usi gli altoparlanti (non le cuffie) il mic sente anche gli altri e alcune frasi
         // possono comparire due volte; servirebbe una cancellazione dell'eco sul mic.
 
         // turni separati per traccia (mic e call si sovrappongono nel tempo), poi in ordine di tempo
-        var all = (turns(segs.filter { $0.2 == me }) + turns(segs.filter { $0.2 != me })).sorted { $0.start < $1.start }
+        var all = (micTurns.map { (turn: $0, isMic: true) } + systemTurns.map { (turn: $0, isMic: false) })
+            .sorted { $0.turn.start < $1.turn.start }
 
-        let asr = try await CohereTranscribeModel.load(CohereTranscribeVariant.int8.modelId)
-        for i in all.indices {
-            let audio = clip(all[i].speaker == me ? mic : sys, all[i])
-            guard all[i].end - all[i].start >= 0.4 else { continue } // spezzoni troppo corti: solo rumore
-            let text = asr.transcribe(audio: audio, sampleRate: 16000, language: language).trimmingCharacters(in: .whitespacesAndNewlines)
-            // Su spezzoni brevi quasi muti il modello "inventa" formule tipiche dei sottotitoli
-            if all[i].end - all[i].start < 2, hallucinations.contains(text.lowercased().trimmingCharacters(in: .punctuationCharacters)) { continue }
-            all[i].text = text
+        let eligible = all.indices.filter { all[$0].turn.end - all[$0].turn.start >= 0.4 }
+        let total = eligible.reduce(0.0) { $0 + Double(all[$1].turn.end - all[$1].turn.start) }
+        if total > 0 {
+            log("OVERHEARD_PHASE loadingModel")
+            let asr = try await CohereTranscribeModel.load(CohereTranscribeVariant.int8.modelId)
+            var processed = 0.0
+            var percent = 0
+            log("OVERHEARD_PROGRESS 0")
+            for i in eligible {
+                let turn = all[i].turn
+                let audio = clip(all[i].isMic ? mic : sys, turn)
+                let text = asr.transcribe(audio: audio, sampleRate: 16000, language: language).trimmingCharacters(in: .whitespacesAndNewlines)
+                let duration = turn.end - turn.start
+                processed += Double(duration)
+                let next = Int(processed / total * 100)
+                if next > percent {
+                    percent = next
+                    log("OVERHEARD_PROGRESS \(percent)")
+                }
+                // Su spezzoni brevi quasi muti il modello "inventa" formule tipiche dei sottotitoli
+                if duration < 2, hallucinations.contains(text.lowercased().trimmingCharacters(in: .punctuationCharacters)) { continue }
+                all[i].turn.text = text
+            }
         }
         log(String(format: "trascritti %d interventi in %.0fs", all.count, Date().timeIntervalSince(t0)))
 
         // stampa, unendo interventi consecutivi dello stesso parlante (l'intestazione con i partecipanti la scrive l'app)
         var md = ""
         var current: Turn?
-        for t in all where !t.text.isEmpty && t.text.contains(where: \.isLetter) {
+        for (t, _) in all where !t.text.isEmpty && t.text.contains(where: \.isLetter) {
             if current?.speaker == t.speaker {
                 current!.text += " " + t.text
             } else {
@@ -158,7 +212,7 @@ Task {
         if let c = current { md += "**[\(stamp(c.start))] \(c.speaker):** \(c.text)\n" }
         print(md, terminator: "")
     } catch {
-        log("errore: \(error)")
+        log("errore: \(error.localizedDescription)")
         exitCode = 1
     }
     done.signal()

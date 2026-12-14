@@ -72,6 +72,37 @@ func meetingSource(bundleIDs activeBundleIDs: [String] = micUsers(), duplexBundl
 
 // MARK: - Stato e azioni
 
+struct RecordingSilence {
+    enum Action: Equatable {
+        case warn(String), dismiss(String), stop
+    }
+
+    private(set) var warningID: String?
+    private var warnedAt: TimeInterval = 0
+    private var keptAt: TimeInterval?
+
+    mutating func poll(now: TimeInterval, lastSound: TimeInterval) -> Action? {
+        if let warningID {
+            if lastSound > warnedAt {
+                self.warningID = nil
+                return .dismiss(warningID)
+            }
+            return now - warnedAt >= 300 ? .stop : nil
+        }
+        if let keptAt, lastSound <= keptAt { return nil }
+        guard now - lastSound >= 120 else { return nil }
+        let id = UUID().uuidString
+        warningID = id
+        warnedAt = now
+        return .warn(id)
+    }
+
+    mutating func keepRecording(now: TimeInterval) {
+        keptAt = now
+        warningID = nil
+    }
+}
+
 @MainActor
 final class Recorder: ObservableObject {
     static let shared = Recorder()
@@ -137,6 +168,7 @@ final class Recorder: ObservableObject {
     private var handled = false // call già gestita (registrata o scartata): non ripartire finché non lascia il mic
     private var sawMeeting = false // la call è stata vista durante la registrazione
     private var goneSince: Date?
+    private var silence = RecordingSilence()
     private var chatStreak = 0
     private var pendingCall: (bundleID: String, notificationID: String)?
     private var backgroundRecordingBundleID: String?
@@ -239,8 +271,12 @@ final class Recorder: ObservableObject {
             } else if sawMeeting {
                 if goneSince == nil { goneSince = .now }
                 let wait = UserDefaults.standard.object(forKey: "autoStop.seconds") as? Double ?? 30
-                if let g = goneSince, Date().timeIntervalSince(g) >= wait, !busy { toggle(reason: "Riunione terminata") }
+                if let g = goneSince, Date().timeIntervalSince(g) >= wait, !busy {
+                    toggle(reason: "Riunione terminata")
+                    return
+                }
             }
+            if !busy { checkSilence(capture) }
         } else if let m = meeting {
             let isChat = Self.chatSources.contains(m)
             chatStreak = isChat ? chatStreak + 1 : 0
@@ -252,6 +288,46 @@ final class Recorder: ObservableObject {
         } else {
             handled = false
             chatStreak = 0
+        }
+    }
+
+    private func checkSilence(_ capture: MeetingCapture) {
+        switch silence.poll(now: ProcessInfo.processInfo.systemUptime, lastSound: capture.activity.lastAudibleTime) {
+        case let .warn(id):
+            let content = UNMutableNotificationContent()
+            content.title = String(localized: "Nessun audio rilevato")
+            content.body = String(localized: "La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare.")
+            content.categoryIdentifier = "RECORDING_SILENCE"
+            UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: id, content: content, trigger: nil))
+        case let .dismiss(id): dismissSilenceWarning(id)
+        case .stop: stopForSilence()
+        case nil: break
+        }
+    }
+
+    private func dismissSilenceWarning(_ id: String) {
+        let center = UNUserNotificationCenter.current()
+        center.removePendingNotificationRequests(withIdentifiers: [id])
+        center.removeDeliveredNotifications(withIdentifiers: [id])
+    }
+
+    func clearSilenceWarning() {
+        if let id = silence.warningID { dismissSilenceWarning(id) }
+        silence = RecordingSilence()
+    }
+
+    private func stopForSilence() {
+        if meeting != nil { handled = true }
+        toggle(reason: String(localized: "Registrazione fermata per assenza di audio"))
+    }
+
+    func respondToSilenceWarning(_ id: String, keepRecording: Bool) {
+        guard capture != nil, !busy, silence.warningID == id else { return }
+        if keepRecording {
+            silence.keepRecording(now: ProcessInfo.processInfo.systemUptime)
+            dismissSilenceWarning(id)
+        } else {
+            stopForSilence()
         }
     }
 
@@ -279,6 +355,7 @@ final class Recorder: ObservableObject {
         guard !busy else { return }
         if let capture {
             busy = true
+            clearSilenceWarning()
             capture.stop { [self] in
                 self.capture = nil
                 backgroundRecordingBundleID = nil
@@ -399,6 +476,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         MainActor.assumeIsolated {
             guard let capture = Recorder.shared.captureForQuit else { return .terminateNow }
+            Recorder.shared.clearSilenceWarning()
             capture.stop { NSApp.reply(toApplicationShouldTerminate: true) }
             return .terminateLater
         }
@@ -418,9 +496,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         center.delegate = self
         let discard = UNNotificationAction(identifier: "DISCARD", title: String(localized: "Non registrare"), options: [.destructive])
         let start = UNNotificationAction(identifier: "START_RECORDING", title: String(localized: "Avvia registrazione"))
+        let keep = UNNotificationAction(identifier: "KEEP_RECORDING", title: String(localized: "Continua a registrare"))
+        let stop = UNNotificationAction(identifier: "STOP_RECORDING", title: String(localized: "Ferma registrazione"))
         center.setNotificationCategories([
             UNNotificationCategory(identifier: "AUTOREC", actions: [discard], intentIdentifiers: []),
             UNNotificationCategory(identifier: "START_CALL", actions: [start], intentIdentifiers: []),
+            UNNotificationCategory(identifier: "RECORDING_SILENCE", actions: [keep, stop], intentIdentifiers: []),
         ])
         // i nuovi utenti la concedono nell'introduzione, non al primo avvio insieme a tutto il resto
         if UserDefaults.standard.bool(forKey: "onboarding.done") { center.requestAuthorization(options: [.alert, .sound]) { _, _ in } }
@@ -473,15 +554,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions {
-        [.banner, .sound]
+        notification.request.content.categoryIdentifier == "RECORDING_SILENCE" ? [.banner] : [.banner, .sound]
     }
 
     func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {
         let action = response.actionIdentifier
-        let requestID = response.notification.request.identifier
+        let id = response.notification.request.identifier
         await MainActor.run {
-            if action == "START_RECORDING" { Recorder.shared.acceptBackgroundCall(notificationID: requestID) }
-            if action == "DISCARD", Recorder.shared.recording { Recorder.shared.toggle(discard: true) }
+            switch action {
+            case "START_RECORDING":
+                Recorder.shared.acceptBackgroundCall(notificationID: id)
+            case "DISCARD":
+                if Recorder.shared.recording { Recorder.shared.toggle(discard: true) }
+            case "KEEP_RECORDING", "STOP_RECORDING":
+                Recorder.shared.respondToSilenceWarning(id, keepRecording: action == "KEEP_RECORDING")
+            default: break
+            }
         }
     }
 

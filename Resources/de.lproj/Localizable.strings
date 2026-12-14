@@ -781,3 +781,20 @@
 "Monitor non disponibile" = "Überwachung nicht verfügbar";
 "Ultima rilevazione" = "Zuletzt erkannt";
 "Gestisci notifiche su macOS" = "Mitteilungen in macOS verwalten";
+/* Live transcription */
+"Preparazione audio…" = "Audio wird vorbereitet…";
+"Riconoscimento delle voci…" = "Sprechende werden erkannt…";
+"Caricamento del modello…" = "Transkriptionsmodell wird geladen…";
+"Trascrizione del parlato" = "Transkription läuft";
+"Caricamento audio" = "Audio wird hochgeladen";
+"Elaborazione su ElevenLabs…" = "Verarbeitung bei ElevenLabs…";
+"Salvataggio della trascrizione…" = "Transkript wird gespeichert…";
+"Nessun intervento trascritto" = "Keine Sprache transkribiert";
+"%@ · %@" = "%@ · %@";
+
+/* Recording silence */
+"Nessun audio rilevato" = "Kein Audio erkannt";
+"La registrazione si fermerà tra 5 minuti se non riprende l’audio e non scegli di continuare." = "Die Aufnahme endet in 5 Minuten, wenn kein Audio zurückkehrt und du die Aufnahme nicht fortsetzt.";
+"Registrazione fermata per assenza di audio" = "Aufnahme beendet, da kein Audio erkannt wurde";
+"Continua a registrare" = "Weiter aufnehmen";
+"Ferma registrazione" = "Aufnahme beenden";
