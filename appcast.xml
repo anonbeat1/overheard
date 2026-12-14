@@ -3,6 +3,18 @@
     <channel>
         <title>Overheard</title>
         <item>
+            <title>0.5.1</title>
+            <pubDate>Mon, 14 Dec 2026 23:32:48 +0100</pubDate>
+            <link>https://github.com/anonbeat1/overheard</link>
+            <sparkle:version>11</sparkle:version>
+            <sparkle:shortVersionString>0.5.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- **When Overheard is closed** works: in 0.5 it showed "Monitor unavailable" and could not start. If you had turned it on, it starts by itself after this update.
+]]></description>
+            <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.5.1/Overheard-0.5.1.dmg" length="53852675" type="application/octet-stream" sparkle:edSignature="+8VCzARgJAr4hI7ATo93T804BZXKIWyxjp6S5jS/xbvHuzd7psQA3ve4MZ3VukC+WV+II/41k5ycyHtccWfzDA=="/>
+        </item>
+        <item>
             <title>0.5</title>
             <pubDate>Mon, 14 Dec 2026 23:25:27 +0100</pubDate>
             <link>https://github.com/anonbeat1/overheard</link>
@@ -39,19 +51,6 @@
 - Settings content no longer scrolls under the window buttons.
 ]]></description>
             <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.4/Overheard-0.4.dmg" length="53108661" type="application/octet-stream" sparkle:edSignature="JJHYpevl9Eo2k1P+sBXeoFHxz8L4r2XlyLTBfHtmfu/t1wYyyV/2tlMI28kYzzTjPMZOhBkuNb5TrLpM3EJ7CA=="/>
-        </item>
-        <item>
-            <title>0.3.2</title>
-            <pubDate>Thu, 22 Oct 2026 18:23:14 +0200</pubDate>
-            <link>https://github.com/anonbeat1/overheard</link>
-            <sparkle:version>8</sparkle:version>
-            <sparkle:shortVersionString>0.3.2</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- Select several meetings in the library (checklist button or ⌘-click) and move them to the Trash with one confirmation. Thanks @VitoSaulle!
-- **Tell participants** while recording: copies a short message to paste in the call chat, saying you are recording and that they can ask you to stop.
-]]></description>
-            <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.3.2/Overheard-0.3.2.dmg" length="51372242" type="application/octet-stream" sparkle:edSignature="sLEdo3GfZaIjKY8RuSfvws8Jux2g6NS+VJ98rH6Si5TS3Z+/Kpd9pfru9DbrF8PyzNQjfpOdetQQgXtpNOIqBg=="/>
         </item>
     </channel>
 </rss>
