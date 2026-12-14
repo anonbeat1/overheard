@@ -832,6 +832,12 @@ final class CloudSyncTests: XCTestCase {
     func testAutomaticCleanupUsesRecordingDateNotOnlyFolderCreation() async throws {
         let cloud = MemoryCloud()
         // Folder recreated long ago is not enough: this meeting was recorded today.
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd_HHmmss"
+        let today = root.appendingPathComponent(f.string(from: Date()))
+        try FileManager.default.moveItem(at: meeting, to: today)
+        meeting = today
         try FileManager.default.setAttributes([.creationDate: Date().addingTimeInterval(-10 * 86400)], ofItemAtPath: meeting.path)
         await run(.sync, cloud, options: CloudOptions(cleanupDays: 7))
         XCTAssertTrue(exists("recording.wav"))
