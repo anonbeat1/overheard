@@ -3,6 +3,10 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## 0.5.1
+
+- **When Overheard is closed** works: in 0.5 it showed "Monitor unavailable" and could not start. If you had turned it on, it starts by itself after this update.
+
 ## 0.5
 
 - **On-device transcription with Cohere Transcribe 2**: it misses fewer words than before, at the same speed, recognizes the language by itself and places each word with the right speaker. Pick **2B** (most accurate, ~2.5 GB) or **Nano** (~700 MB, good for Macs with 8 GB of memory) in Settings. If you already transcribe on your Mac, the new model downloads in the background once.
