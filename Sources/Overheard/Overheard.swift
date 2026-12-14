@@ -518,6 +518,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         _ = Recorder.shared
         MainActor.assumeIsolated {
             _ = LocalModels.shared // controlla (e se serve scarica) i modelli per la trascrizione sul Mac
+            // "Quando Overheard è chiusa" attivo ma monitor non registrato (es. la 0.5 non lo trovava): riprova all'avvio
+            let calls = BackgroundCalls.service
+            if BackgroundCallMode.current != .off, calls.status == .notRegistered || calls.status == .notFound { try? calls.register() }
             PanelController.shared.setup()
             _ = Updates.controller
             Onboarding.showIfNeeded()
