@@ -746,3 +746,13 @@
 "%lld aggiunte a Promemoria" = "%lld adicionadas aos Lembretes";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "Acesso negado: Ajustes do Sistema → Privacidade e Segurança → Lembretes → Overheard";
 "Nessun account Promemoria su questo Mac" = "Nenhuma conta de Lembretes neste Mac";
+"Serie · %lld riunioni" = "Série · %lld reuniões";
+"Le altre riunioni di questa serie e le cose da fare ancora aperte" = "As outras reuniões desta série e as tarefas ainda em aberto";
+"%lld riunioni" = "%lld reuniões";
+"aperta ora" = "aberta agora";
+"senza riassunto" = "sem resumo";
+"Cose da fare ancora aperte" = "Tarefas ainda em aberto";
+"Nessuna: tutto spuntato." = "Nenhuma: tudo concluído.";
+"Apri la riunione" = "Abrir a reunião";
+"Confronta le riunioni della serie «%@» (cartelle: %@): cosa è cambiato da una all'altra, quali temi tornano e quali cose da fare restano aperte?" = "Compare as reuniões da série «%@» (pastas: %@): o que mudou de uma para outra, quais temas se repetem e quais tarefas continuam em aberto?";
+"Cosa è cambiato?" = "O que mudou?";

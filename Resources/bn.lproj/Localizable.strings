@@ -746,3 +746,13 @@
 "%lld aggiunte a Promemoria" = "%lldটি রিমাইন্ডারে যোগ হয়েছে";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "অ্যাক্সেস নেই: সিস্টেম সেটিংস → গোপনীয়তা ও নিরাপত্তা → রিমাইন্ডার → Overheard";
 "Nessun account Promemoria su questo Mac" = "এই Mac-এ কোনো রিমাইন্ডার অ্যাকাউন্ট নেই";
+"Serie · %lld riunioni" = "সিরিজ · %lldটি মিটিং";
+"Le altre riunioni di questa serie e le cose da fare ancora aperte" = "এই সিরিজের অন্য মিটিং এবং এখনও খোলা করণীয়";
+"%lld riunioni" = "%lldটি মিটিং";
+"aperta ora" = "এখন খোলা";
+"senza riassunto" = "সারাংশ নেই";
+"Cose da fare ancora aperte" = "এখনও খোলা করণীয়";
+"Nessuna: tutto spuntato." = "কিছু নেই: সব টিক দেওয়া হয়েছে।";
+"Apri la riunione" = "মিটিং খুলুন";
+"Confronta le riunioni della serie «%@» (cartelle: %@): cosa è cambiato da una all'altra, quali temi tornano e quali cose da fare restano aperte?" = "«%@» সিরিজের মিটিংগুলো তুলনা করুন (ফোল্ডার: %@): একটি থেকে অন্যটিতে কী বদলেছে, কোন বিষয় বারবার আসে এবং কোন করণীয় এখনও খোলা?";
+"Cosa è cambiato?" = "কী বদলেছে?";
