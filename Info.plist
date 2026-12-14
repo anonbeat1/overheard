@@ -58,6 +58,8 @@
 	<string>Records your voice during meetings.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>
 	<string>Adds the action items of a meeting summary to Reminders, when you ask.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Listens for the words you chose during a call, on your Mac, to alert you. What it hears is not saved.</string>
 	<key>SUEnableAutomaticChecks</key>
 	<true/>
 	<key>SUFeedURL</key>

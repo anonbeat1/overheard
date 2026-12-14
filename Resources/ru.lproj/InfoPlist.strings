@@ -4,3 +4,4 @@
 "NSCalendarsUsageDescription" = "Добавляет к записанным встречам название и участников события из календаря.";
 "NSMicrophoneUsageDescription" = "Записывает Ваш голос во время встреч.";
 "NSRemindersFullAccessUsageDescription" = "Добавляет задачи из сводки встречи в Напоминания, когда вы попросите.";
+"NSSpeechRecognitionUsageDescription" = "Во время звонка слушает на вашем Mac выбранные вами слова, чтобы предупредить вас. Услышанное не сохраняется.";

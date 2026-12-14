@@ -756,3 +756,11 @@
 "Apri la riunione" = "Открыть встречу";
 "Confronta le riunioni della serie «%@» (cartelle: %@): cosa è cambiato da una all'altra, quali temi tornano e quali cose da fare restano aperte?" = "Сравни встречи серии «%@» (папки: %@): что изменилось от встречи к встрече, какие темы повторяются и какие задачи ещё открыты?";
 "Cosa è cambiato?" = "Что изменилось?";
+"🔔 Hanno detto «%@»" = "🔔 Кто-то сказал «%@»";
+"al minuto %@ · segnato nel transcript e nel riassunto" = "на минуте %@ · отмечено в расшифровке и сводке";
+"Avvisami quando qualcuno dice…" = "Сообщать, когда кто-то говорит…";
+"Durante la call ascolta gli altri sul Mac e, quando dicono una di queste parole, manda una notifica e segna il momento. Il testo ascoltato non viene salvato." = "Во время звонка слушает других участников на вашем Mac и, когда они произносят одно из этих слов, присылает уведомление и отмечает момент. Услышанное не сохраняется.";
+"il tuo nome, scadenza, budget" = "ваше имя, срок, бюджет";
+"Separate da virgola. Vale dalla prossima registrazione." = "Через запятую. Действует со следующей записи.";
+"Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Riconoscimento vocale → Overheard" = "Нет доступа: Системные настройки → Конфиденциальность и безопасность → Распознавание речи → Overheard";
+"La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "Язык встреч нельзя распознавать на этом Mac: выберите другой в разделе «Расшифровка» или добавьте его в Системных настройках → Клавиатура → Диктовка.";

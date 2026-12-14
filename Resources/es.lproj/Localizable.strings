@@ -756,3 +756,11 @@
 "Apri la riunione" = "Abrir la reunión";
 "Confronta le riunioni della serie «%@» (cartelle: %@): cosa è cambiato da una all'altra, quali temi tornano e quali cose da fare restano aperte?" = "Compara las reuniones de la serie «%@» (carpetas: %@): qué cambió de una a otra, qué temas se repiten y qué tareas siguen pendientes.";
 "Cosa è cambiato?" = "¿Qué ha cambiado?";
+"🔔 Hanno detto «%@»" = "🔔 Alguien ha dicho «%@»";
+"al minuto %@ · segnato nel transcript e nel riassunto" = "en el minuto %@ · marcado en la transcripción y el resumen";
+"Avvisami quando qualcuno dice…" = "Avisarme cuando alguien diga…";
+"Durante la call ascolta gli altri sul Mac e, quando dicono una di queste parole, manda una notifica e segna il momento. Il testo ascoltato non viene salvato." = "Durante la llamada escucha a los demás en tu Mac y, cuando dicen una de estas palabras, envía una notificación y marca el momento. Lo que escucha no se guarda.";
+"il tuo nome, scadenza, budget" = "tu nombre, plazo, presupuesto";
+"Separate da virgola. Vale dalla prossima registrazione." = "Separadas por comas. Se aplica desde la próxima grabación.";
+"Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Riconoscimento vocale → Overheard" = "Acceso denegado: Ajustes del Sistema → Privacidad y seguridad → Reconocimiento de voz → Overheard";
+"La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "El idioma de las reuniones no se puede reconocer en este Mac: elige otro en Transcripción o añádelo en Ajustes del Sistema → Teclado → Dictado.";

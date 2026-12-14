@@ -4,3 +4,4 @@
 "NSCalendarsUsageDescription" = "Usa el título y los invitados del evento del calendario para identificar las reuniones grabadas.";
 "NSMicrophoneUsageDescription" = "Graba tu voz durante las reuniones.";
 "NSRemindersFullAccessUsageDescription" = "Añade a Recordatorios las tareas del resumen de una reunión, cuando lo pidas.";
+"NSSpeechRecognitionUsageDescription" = "Durante la llamada escucha en tu Mac las palabras que elegiste para avisarte. Lo que escucha no se guarda.";
