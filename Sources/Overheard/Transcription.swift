@@ -1,5 +1,5 @@
 // Trascrizione nell'app, dopo lo stop: ElevenLabs Scribe v2 (chiave nel Portachiavi) oppure, se scelto
-// "Sul Mac", ~/.local/bin/meeting-transcriber (Cohere) se installato. Scrive transcript.md nel formato
+// "Sul Mac", ~/.local/bin/meeting-transcriber (Cohere Transcribe 2 / Nano) se installato. Scrive transcript.md nel formato
 // "**[mm:ss] Parlante:** testo" letto da TranscriptWindow, dai riassunti e dal server MCP.
 // Mentre lavora tiene un file .transcribing, così altri strumenti che leggono ~/Meetings non lo trascrivono in parallelo.
 import AVFoundation
@@ -22,8 +22,17 @@ enum Prefs {
     /// Riduzione dell'eco sul microfono (per chi usa gli altoparlanti); di default attiva
     static var echoReduction: Bool { UserDefaults.standard.object(forKey: "echoReduction") as? Bool ?? true }
 
-    /// Lingua delle riunioni ("it", "en"…); vuota = automatica (ElevenLabs la riconosce, sul Mac si usa quella dell'interfaccia)
+    /// Lingua delle riunioni ("it", "en"…); vuota = automatica (riconosciuta sia da ElevenLabs sia da Cohere Transcribe 2)
     static var language: String { UserDefaults.standard.string(forKey: "language") ?? "" }
+
+    /// Variante di Cohere Transcribe 2 sul Mac: "2b" (default, massima precisione) oppure "nano" (450M, leggero e veloce)
+    static var localModel: String {
+        let m = UserDefaults.standard.string(forKey: "local.model") ?? "2b"
+        return m == "nano" ? "nano" : "2b"
+    }
+
+    /// Stile di trascrizione: false = clean (rimuove intercalari ed esitazioni, default), true = verbatim (parola per parola)
+    static var verbatim: Bool { UserDefaults.standard.bool(forKey: "transcript.verbatim") }
 
     /// Lingua dell'interfaccia e il suo nome in inglese, per dire all'AI in che lingua scrivere
     static var uiLanguage: String { Bundle.main.preferredLocalizations.first ?? "en" }
@@ -226,7 +235,7 @@ enum Transcriber {
                 } catch {
                     used = "fallback"
                     // rete/credito/chiave: ripiega sul Mac solo se i modelli ci sono, altrimenti l'errore vero è quello di ElevenLabs
-                    guard UserDefaults.standard.bool(forKey: "localModelsReady"), FileManager.default.isExecutableFile(atPath: localTool) else { throw error }
+                    guard LocalModels.isReady(), FileManager.default.isExecutableFile(atPath: localTool) else { throw error }
                     await LiveTranscriptions.shared.update(path, id: id, phase: .preparing)
                     md = String(localized: "_Trascrizione locale (ElevenLabs non disponibile: \(error.localizedDescription))._\n\n") + (try await local(dir, path: path, id: id))
                 }
@@ -385,9 +394,10 @@ enum Transcriber {
             : raw
     }
 
-    private static func toolArguments(_ dir: URL) -> [String] {
-        [dir.path, "--me", Prefs.myName, "--speaker", String(localized: "Parlante"),
-         "--language", Prefs.language.isEmpty ? Prefs.uiLanguage : Prefs.language]
+    /// `language`: quella scelta nelle Impostazioni, "auto" per file e link importati o se automatica (la riconosce Cohere Transcribe 2)
+    private static func toolArguments(_ dir: URL, language: String) -> [String] {
+        [dir.path, "--me", Prefs.myName, "--speaker", String(localized: "Parlante"), "--language", language,
+         "--model", Prefs.localModel, "--mode", Prefs.verbatim ? "verbatim" : "clean"]
     }
 
     /// Lancia meeting-transcriber e ritorna il markdown dei turni (senza intestazione partecipanti).
@@ -437,12 +447,13 @@ enum Transcriber {
         var mic = FileManager.default.fileExists(atPath: micURL.path) ? try read16kMono(micURL) : []
         if Prefs.echoReduction, !mic.isEmpty, !sys.isEmpty { mic = EchoGate.clean(mic: mic, sys: sys).out }
         let total = Double(max(sys.count, mic.count)) / 16000
+        let language = (Meeting.at(dir).source == "import" || Prefs.language.isEmpty) ? "auto" : Prefs.language
 
         let segments = speechSegments(sys: sys, mic: mic)
         guard !segments.isEmpty else { throw TranscriptionError.message(String(localized: "Nessun parlato rilevato: la registrazione è silenziosa.")) }
         let whole = segments.count == 1 && segments[0].start < 2 && total - segments[0].end < 2
         if whole && total <= chunkThreshold {
-            var arguments = toolArguments(dir)
+            var arguments = toolArguments(dir, language: language)
             let clean = FileManager.default.temporaryDirectory.appendingPathComponent("overheard-mic-\(UUID().uuidString).wav")
             defer { try? FileManager.default.removeItem(at: clean) }
             if Prefs.echoReduction, !mic.isEmpty {
@@ -454,15 +465,15 @@ enum Transcriber {
             } catch {
                 // Crash del tool su un file che non pensavamo troppo lungo: un ultimo tentativo a blocchi corti
                 guard total > retryChunkLength * 2, error.localizedDescription == friendlyToolError("libc++abi") else { throw error }
-                return try await localChunked(sys: sys, mic: mic, segments: segments, length: retryChunkLength, total: total, path: path, id: id)
+                return try await localChunked(sys: sys, mic: mic, segments: segments, length: retryChunkLength, total: total, language: language, path: path, id: id)
             }
         }
-        return try await localChunked(sys: sys, mic: mic, segments: segments, length: chunkLength, total: total, path: path, id: id)
+        return try await localChunked(sys: sys, mic: mic, segments: segments, length: chunkLength, total: total, language: language, path: path, id: id)
     }
 
     /// Trascrive solo i tratti con audio, a blocchi (cartelle temporanee con call e mic tagliati), e riunisce il testo con i tempi originali.
     private static func localChunked(sys: [Float], mic: [Float], segments: [(start: Double, end: Double)], length: Double, total: Double,
-                                     path: String, id: UUID) async throws -> String {
+                                     language: String, path: String, id: UUID) async throws -> String {
         let rate = 16000
         let work = FileManager.default.temporaryDirectory.appendingPathComponent("overheard-chunks-\(UUID().uuidString)")
         defer { try? FileManager.default.removeItem(at: work) }
@@ -476,7 +487,7 @@ enum Transcriber {
             try FileManager.default.createDirectory(at: sub, withIntermediateDirectories: true)
             try writeWav(s.isEmpty ? [Float](repeating: 0, count: m.count) : s, to: sub.appendingPathComponent("recording.wav"))
             if !m.isEmpty { try writeWav(m, to: sub.appendingPathComponent("mic.wav")) }
-            let md = try await runTool(toolArguments(sub), path: path, id: id, block: (index, blocks.count))
+            let md = try await runTool(toolArguments(sub, language: language), path: path, id: id, block: (index, blocks.count))
             try? FileManager.default.removeItem(at: sub)
             parts.append(shiftStamps(md.trimmingCharacters(in: .whitespacesAndNewlines), by: start))
         }
@@ -542,7 +553,8 @@ enum Transcriber {
         let boundary = "mr-\(UUID().uuidString)"
         req.setValue("multipart/form-data; boundary=\(boundary)", forHTTPHeaderField: "Content-Type")
         var fields: [(String, String)] = [("model_id", "scribe_v2"), ("diarize", "true"),
-                                          ("timestamps_granularity", "word"), ("tag_audio_events", "false"), ("no_verbatim", "true")]
+                                          ("timestamps_granularity", "word"), ("tag_audio_events", "false"),
+                                          ("no_verbatim", Prefs.verbatim ? "false" : "true")]
         // lingua scelta nelle Impostazioni; per file e link importati (o se automatica) la riconosce ElevenLabs
         if Meeting.at(dir).source != "import", !Prefs.language.isEmpty { fields.append(("language_code", Prefs.language)) }
         fields += Prefs.keyterms.map { ("keyterms", $0) }
@@ -669,28 +681,81 @@ enum Transcriber {
 
 // MARK: - Modelli per la trascrizione sul Mac
 
-/// Scarica i modelli di Cohere Transcribe + diarizzazione (~2,5 GB, una volta sola) con `meeting-transcriber --prepare`.
+/// Scarica i modelli di Cohere Transcribe 2 (2B o Nano) + diarizzazione con `meeting-transcriber --prepare --model <variante>`.
 @MainActor
 final class LocalModels: ObservableObject {
     static let shared = LocalModels()
 
-    @Published var ready = UserDefaults.standard.bool(forKey: "localModelsReady")
+    nonisolated static func readyKey(_ variant: String) -> String { "localModelsReady.v2.\(variant == "nano" ? "nano" : "2b")" }
+    nonisolated static func isReady(_ variant: String = Prefs.localModel) -> Bool {
+        UserDefaults.standard.bool(forKey: readyKey(variant))
+    }
+
+    @Published var ready = LocalModels.isReady()
     @Published var progress: Double?
     @Published var phase = ""
     @Published var error: String?
+    private var downloadingVariant: String?
 
     /// La libreria speech-swift richiede macOS 15
     static var supported: Bool { ProcessInfo.processInfo.isOperatingSystemAtLeast(OperatingSystemVersion(majorVersion: 15, minorVersion: 0, patchVersion: 0)) }
 
-    func download() {
+    /// Chi trascrive sul Mac, o aveva già i modelli della versione precedente (per ripiegare se ElevenLabs non risponde),
+    /// riceve i nuovi in background all'avvio: altrimenti la prima trascrizione li scaricherebbe senza mostrare l'avanzamento.
+    init() {
+        let d = UserDefaults.standard
+        refresh(autoDownload: d.string(forKey: "engine") == "local" || d.bool(forKey: "localModelsReady"))
+    }
+
+    /// Aggiorna lo stato per la variante scelta (controllando anche la cache locale se il flag non è ancora salvato).
+    func select(_ variant: String, autoDownload: Bool = false) {
+        let v = variant == "nano" ? "nano" : "2b"
+        error = nil
+        ready = Self.isReady(v)
+        if ready { return }
+        refresh(for: v, autoDownload: autoDownload)
+    }
+
+    func refresh(for variant: String = Prefs.localModel, autoDownload: Bool = false) {
+        let v = variant == "nano" ? "nano" : "2b"
+        if Self.isReady(v) {
+            if v == Prefs.localModel { ready = true }
+            return
+        }
+        let tool = Transcriber.localTool
+        guard Self.supported, FileManager.default.isExecutableFile(atPath: tool) else {
+            if v == Prefs.localModel { ready = false }
+            return
+        }
+        Task.detached {
+            let p = Process()
+            p.executableURL = URL(fileURLWithPath: tool)
+            p.arguments = ["--check", "--model", v]
+            let cached = (try? p.run()) != nil && { p.waitUntilExit(); return p.terminationStatus == 0 }()
+            await MainActor.run {
+                if cached {
+                    UserDefaults.standard.set(true, forKey: Self.readyKey(v))
+                }
+                if v == Prefs.localModel {
+                    LocalModels.shared.ready = cached
+                    if !cached && autoDownload { LocalModels.shared.download(variant: v) }
+                }
+            }
+        }
+    }
+
+    func download(variant: String = Prefs.localModel) {
         guard progress == nil else { return }
+        let v = variant == "nano" ? "nano" : "2b"
+        downloadingVariant = v
         progress = 0
+        phase = ""
         error = nil
         let tool = Transcriber.localTool
         Task.detached {
             let p = Process()
             p.executableURL = URL(fileURLWithPath: tool)
-            p.arguments = ["--prepare"]
+            p.arguments = ["--prepare", "--model", v]
             let out = Pipe(), err = Pipe()
             p.standardOutput = out
             p.standardError = err
@@ -705,17 +770,18 @@ final class LocalModels: ObservableObject {
                 p.waitUntilExit()
                 let ok = p.terminationStatus == 0
                 let msg = String(decoding: err.fileHandleForReading.readDataToEndOfFile(), as: UTF8.self)
-                await MainActor.run { LocalModels.shared.finish(ok, msg) }
+                await MainActor.run { LocalModels.shared.finish(ok, msg, variant: v) }
             } catch {
-                await MainActor.run { LocalModels.shared.finish(false, error.localizedDescription) }
+                await MainActor.run { LocalModels.shared.finish(false, error.localizedDescription, variant: v) }
             }
         }
     }
 
-    private func finish(_ ok: Bool, _ msg: String) {
+    private func finish(_ ok: Bool, _ msg: String, variant: String) {
         progress = nil
-        ready = ok
-        UserDefaults.standard.set(ok, forKey: "localModelsReady")
+        downloadingVariant = nil
+        UserDefaults.standard.set(ok, forKey: Self.readyKey(variant))
+        ready = Self.isReady()
         if !ok { error = msg.split(separator: "\n").last.map(String.init) ?? String(localized: "download non riuscito") }
     }
 }

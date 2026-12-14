@@ -818,3 +818,10 @@
 "Segnalazione inviata" = "تم إرسال التقرير";
 "Invio non riuscito" = "فشل الإرسال";
 "Riprova o usa «Apri su GitHub»." = "حاول مرة أخرى أو استخدم «فتح على GitHub».";
+"%lld%% di ~700 MB" = "%lld%% من ~700 ميجابايت";
+"Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola." = "أعلى دقة (2B معلمة، ~2.5 جيجابايت)، مع طوابع زمنية لكل كلمة.";
+"Modello sul Mac" = "النموذج على Mac";
+"Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola" = "يزيل كلمات الحشو والتردد؛ أوقفه للنسخ الحرفي كلمة بكلمة";
+"Servono i modelli di trascrizione (~700 MB, una volta sola)" = "نماذج النسخ مطلوبة (~700 ميجابايت، مرة واحدة)";
+"Testo pulito" = "نص منقّح";
+"Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "سريع وخفيف (450M معلمة، ~700 ميجابايت). مثالي لذاكرة 8 جيجابايت.";

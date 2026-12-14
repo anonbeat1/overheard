@@ -818,3 +818,10 @@
 "Segnalazione inviata" = "রিপোর্ট পাঠানো হয়েছে";
 "Invio non riuscito" = "পাঠানো ব্যর্থ হয়েছে";
 "Riprova o usa «Apri su GitHub»." = "আবার চেষ্টা করুন বা «GitHub-এ খুলুন» ব্যবহার করুন।";
+"%lld%% di ~700 MB" = "~700 MB এর %lld%%";
+"Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola." = "সর্বোচ্চ নির্ভুলতা (2B প্যারামিটার, ~2.5 GB), শব্দ-স্তরের টাইমস্ট্যাম্পসহ।";
+"Modello sul Mac" = "ম্যাকে মডেল";
+"Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola" = "বাড়তি শব্দ ও দ্বিধা সরিয়ে দেয়; হুবহু ট্রান্সক্রিপশনের জন্য বন্ধ করুন";
+"Servono i modelli di trascrizione (~700 MB, una volta sola)" = "ট্রান্সক্রিপশন মডেল প্রয়োজন (~700 MB, একবারই)";
+"Testo pulito" = "পরিষ্কার টেক্সট";
+"Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "দ্রুত ও হালকা (450M প্যারামিটার, ~700 MB)। 8 GB RAM-এর জন্য আদর্শ।";

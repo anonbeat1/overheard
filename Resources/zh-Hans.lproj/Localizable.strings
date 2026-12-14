@@ -818,3 +818,10 @@
 "Segnalazione inviata" = "报告已发送";
 "Invio non riuscito" = "发送失败";
 "Riprova o usa «Apri su GitHub»." = "请重试，或使用“在 GitHub 上打开”。";
+"%lld%% di ~700 MB" = "~700 MB 中的 %lld%%";
+"Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola." = "最高精度（2B 参数，~2.5 GB），支持逐词时间戳。";
+"Modello sul Mac" = "Mac 本地模型";
+"Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola" = "去除口头禅和停顿犹豫；关闭后将进行逐字原样转录";
+"Servono i modelli di trascrizione (~700 MB, una volta sola)" = "需要下载转录模型（~700 MB，仅需一次）";
+"Testo pulito" = "纯净文本";
+"Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "快速轻量（450M 参数，~700 MB），适合 8 GB 内存设备。";

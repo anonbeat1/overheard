@@ -818,3 +818,10 @@
 "Segnalazione inviata" = "Отчёт отправлен";
 "Invio non riuscito" = "Не удалось отправить";
 "Riprova o usa «Apri su GitHub»." = "Повторите или используйте «Открыть на GitHub».";
+"%lld%% di ~700 MB" = "%lld%% из ~700 МБ";
+"Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola." = "Максимальная точность (2B параметров, ~2,5 ГБ), с таймкодами для каждого слова.";
+"Modello sul Mac" = "Модель на Mac";
+"Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola" = "Удаляет слова-паразиты и заминки; отключите для дословной расшифровки";
+"Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Требуются модели распознавания (~700 МБ, один раз)";
+"Testo pulito" = "Чистый текст";
+"Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Быстрая и лёгкая (450M параметров, ~700 МБ). Идеально для 8 ГБ ОЗУ.";

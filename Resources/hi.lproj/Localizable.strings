@@ -818,3 +818,10 @@
 "Segnalazione inviata" = "रिपोर्ट भेजी गई";
 "Invio non riuscito" = "भेजना विफल रहा";
 "Riprova o usa «Apri su GitHub»." = "फिर कोशिश करें या «GitHub पर खोलें» का उपयोग करें।";
+"%lld%% di ~700 MB" = "~700 MB का %lld%%";
+"Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola." = "उच्चतम सटीकता (2B पैरामीटर, ~2.5 GB), शब्द-दर-शब्द टाइमस्टैम्प के साथ।";
+"Modello sul Mac" = "Mac पर मॉडल";
+"Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola" = "फ़िलर शब्द और हिचकिचाहट हटाता है; शब्दशः ट्रांसक्रिप्शन के लिए बंद करें";
+"Servono i modelli di trascrizione (~700 MB, una volta sola)" = "ट्रांसक्रिप्शन मॉडल आवश्यक हैं (~700 MB, केवल एक बार)";
+"Testo pulito" = "साफ़ टेक्स्ट";
+"Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "तेज़ और हल्का (450M पैरामीटर, ~700 MB)। 8 GB RAM के लिए आदर्श।";

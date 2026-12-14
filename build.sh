@@ -6,6 +6,12 @@ cd "$(dirname "$0")"
 if [[ -f .env.local ]]; then set -a; source .env.local; set +a; fi
 swift build -c release
 APP=build/Overheard.app
+T=Transcriber/.build/release
+if [[ ! -f "$T/mlx.metallib" ]]; then
+  for prev in "$APP/Contents/Resources/transcriber/mlx.metallib" "Transcriber/.build/out/Products/Release/mlx.metallib" "$HOME/.local/share/meeting-transcriber/mlx.metallib"; do
+    [[ -f "$prev" ]] && mkdir -p "$T" && cp "$prev" "$T/mlx.metallib" && break
+  done
+fi
 rm -rf "$APP" && mkdir -p "$APP/Contents/MacOS"
 cp .build/release/Overheard "$APP/Contents/MacOS/"
 # Aggiornamenti automatici (Sparkle)
@@ -35,8 +41,8 @@ fi
 # I modelli (~2,5 GB) non sono inclusi: l'app li scarica quando si sceglie "Sul Mac" nelle Impostazioni.
 T=Transcriber/.build/release
 # Se il toolchain Metal di Xcode non c'è (capita dopo un aggiornamento: xcodebuild -downloadComponent MetalToolchain)
-# riusa il trascrittore già compilato, purché i sorgenti non siano più nuovi del binario.
-if ! (cd Transcriber && swift build -c release --disable-sandbox && BUILD_DIR="$PWD/.build" .build/checkouts/speech-swift/scripts/build_mlx_metallib.sh release); then
+# riusa mlx.metallib già compilato insieme al nuovo binario meeting-transcriber.
+if ! (cd Transcriber && swift build -c release --build-system native --disable-sandbox && { BUILD_DIR="$PWD/.build" .build/checkouts/speech-swift/scripts/build_mlx_metallib.sh release || [[ -f .build/release/mlx.metallib ]]; }); then
   [[ -f "$T/meeting-transcriber" && -f "$T/mlx.metallib" && -z "$(find Transcriber/Sources Transcriber/Package.swift -newer "$T/meeting-transcriber")" ]] \
     || { echo "Build del trascrittore fallita e nessun binario valido da riusare"; exit 1; }
   echo "ATTENZIONE: build del trascrittore fallita (toolchain Metal?), riuso quello già compilato"

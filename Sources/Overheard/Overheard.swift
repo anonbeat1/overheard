@@ -517,6 +517,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         HotKey.register()
         _ = Recorder.shared
         MainActor.assumeIsolated {
+            _ = LocalModels.shared // controlla (e se serve scarica) i modelli per la trascrizione sul Mac
             PanelController.shared.setup()
             _ = Updates.controller
             Onboarding.showIfNeeded()

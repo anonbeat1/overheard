@@ -825,3 +825,10 @@
 "Segnalazione inviata" = "Report sent";
 "Invio non riuscito" = "Sending failed";
 "Riprova o usa «Apri su GitHub»." = "Try again or use “Open on GitHub”.";
+"%lld%% di ~700 MB" = "%lld%% of ~700 MB";
+"Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola." = "Highest accuracy (2B parameters, ~2.5 GB), with word-level timestamps.";
+"Modello sul Mac" = "On-device model";
+"Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola" = "Removes filler words and hesitations; turn off for verbatim transcription";
+"Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Transcription models needed (~700 MB, one time)";
+"Testo pulito" = "Clean transcript";
+"Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Fast and lightweight (450M parameters, ~700 MB). Ideal for 8 GB of RAM.";

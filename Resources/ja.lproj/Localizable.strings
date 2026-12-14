@@ -818,3 +818,10 @@
 "Segnalazione inviata" = "レポートを送信しました";
 "Invio non riuscito" = "送信できませんでした";
 "Riprova o usa «Apri su GitHub»." = "もう一度試すか、「GitHubで開く」を使ってください。";
+"%lld%% di ~700 MB" = "~700 MB 中 %lld%%";
+"Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola." = "最高精度（2B パラメータ、約 2.5 GB）、単語レベルのタイムスタンプ対応。";
+"Modello sul Mac" = "Mac 上のモデル";
+"Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola" = "フィラーや言い淀みを除去します。オフにすると一語一句そのまま文字起こしします";
+"Servono i modelli di trascrizione (~700 MB, una volta sola)" = "文字起こしモデルが必要です（約 700 MB、初回のみ）";
+"Testo pulito" = "クリーンテキスト";
+"Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "高速・軽量（450M パラメータ、約 700 MB）。8 GB RAM の Mac に最適です。";

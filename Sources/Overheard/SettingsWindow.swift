@@ -69,6 +69,8 @@ struct SettingsView: View {
     @State private var keywordsDenied = false
     @AppStorage("echoReduction") private var echoReduction = true
     @AppStorage("language") private var language = ""
+    @AppStorage("local.model") private var localModel = "2b"
+    @AppStorage("transcript.verbatim") private var verbatim = false
     @State private var appLanguage = AppLanguage.selected
     @State private var restartWhenIdle = AppRestart.waiting
     @AppStorage("calendar.enabled") private var calendarOn = false
@@ -365,7 +367,7 @@ struct SettingsView: View {
 
             Card {
                 Text("Trascrizione")
-                Picker("", selection: $rec.engine.onSet { if $0 == "local", !models.ready, LocalModels.supported { models.download() } }) {
+                Picker("", selection: $rec.engine.onSet { if $0 == "local", !models.ready, LocalModels.supported { models.download(variant: localModel) } }) {
                     Text("ElevenLabs").tag("elevenlabs")
                     Text("Sul Mac (Cohere)").tag("local")
                 }
@@ -373,11 +375,18 @@ struct SettingsView: View {
                 .labelsHidden()
                 Picker("Lingua delle riunioni", selection: $language) {
                     Text("Automatica").tag("")
-                    ForEach([("it", "Italiano"), ("en", "English"), ("es", "Español"), ("fr", "Français"), ("de", "Deutsch"), ("pt", "Português")], id: \.0) {
+                    ForEach([
+                        ("it", "Italiano"), ("en", "English"), ("es", "Español"), ("fr", "Français"),
+                        ("de", "Deutsch"), ("pt", "Português"), ("nl", "Nederlands"), ("pl", "Polski"),
+                        ("el", "Ελληνικά"), ("ar", "العربية"), ("ja", "日本語"), ("zh", "中文"),
+                        ("ko", "한국어"), ("vi", "Tiếng Việt"),
+                    ], id: \.0) {
                         Text(verbatim: $0.1).tag($0.0)
                     }
                 }
                 row("Riduci l'eco", "Se usi le casse invece delle cuffie: toglie dal microfono la voce degli altri", $echoReduction)
+                row("Testo pulito", "Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola",
+                    Binding(get: { !verbatim }, set: { verbatim = !$0 }))
                 Text(rec.engine == "elevenlabs"
                      ? "Più precisa, riconosce bene nomi e dialetto. L'audio viene inviato a ElevenLabs (cloud); se non risponde si usa Cohere sul Mac."
                      : "Privata: l'audio non esce dal Mac. Meno precisa su nomi propri e parlato veloce.")
@@ -386,20 +395,35 @@ struct SettingsView: View {
 
                 if rec.engine == "local" {
                     Divider().overlay(Color.white.opacity(0.1))
+                    Picker("Modello sul Mac", selection: $localModel.onSet { models.select($0, autoDownload: false) }) {
+                        Text(verbatim: "Cohere Transcribe 2 (2B)").tag("2b")
+                        Text(verbatim: "Cohere Transcribe 2 Nano").tag("nano")
+                    }
+                    Text(localModel == "nano"
+                         ? "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM."
+                         : "Massima precisione (2B parametri, ~2,5 GB), con timestamp parola per parola.")
+                        .font(.caption).foregroundStyle(.white.opacity(0.5))
+                        .fixedSize(horizontal: false, vertical: true)
                     if !LocalModels.supported {
                         Label("Richiede macOS 15 o successivo", systemImage: "exclamationmark.triangle.fill")
                             .font(.caption).foregroundStyle(.orange)
                     } else if let p = models.progress {
                         ProgressView(value: p) { Text("Download modelli · \(models.phase)").font(.caption) }
-                            currentValueLabel: { Text("\(Int(p * 100))% di ~2,5 GB").font(.caption).foregroundStyle(.white.opacity(0.5)) }
+                            currentValueLabel: {
+                                Text(localModel == "nano" ? "\(Int(p * 100))% di ~700 MB" : "\(Int(p * 100))% di ~2,5 GB")
+                                    .font(.caption).foregroundStyle(.white.opacity(0.5))
+                            }
                     } else if models.ready {
                         Label("Modelli scaricati, pronta all'uso", systemImage: "checkmark.circle.fill")
                             .font(.caption).foregroundStyle(.green)
                     } else {
                         HStack {
-                            Text("Servono i modelli di trascrizione (~2,5 GB, una volta sola)").font(.caption).foregroundStyle(.white.opacity(0.6))
+                            Text(localModel == "nano"
+                                 ? "Servono i modelli di trascrizione (~700 MB, una volta sola)"
+                                 : "Servono i modelli di trascrizione (~2,5 GB, una volta sola)")
+                                .font(.caption).foregroundStyle(.white.opacity(0.6))
                             Spacer()
-                            Button("Scarica") { models.download() }
+                            Button("Scarica") { models.download(variant: localModel) }
                         }
                         if let e = models.error { Text("Errore: \(e)").font(.caption).foregroundStyle(.red) }
                     }

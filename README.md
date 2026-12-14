@@ -54,7 +54,7 @@
 - **Your meetings, inside Claude.** Overheard ships an MCP server: ask Claude Code, Claude Desktop or Codex *"what did we decide in yesterday's standup?"* or *"draft the follow-up email for the Acme call"* and it reads your transcripts.
 - **No extra API keys for the AI.** Summaries and chat use the Claude Code or Codex CLI you already have, with your existing subscription.
 - **Records the call, not the meeting.** System audio is captured with Core Audio process taps (macOS 14.2+), your voice from the microphone on a separate track. Works with Google Meet, Microsoft Teams, Slack huddles, and anything else that plays audio.
-- **Cloud or fully local transcription.** ElevenLabs Scribe for the best accuracy, or Cohere Transcribe running on your Mac's GPU if audio must never leave the machine.
+- **Cloud or fully local transcription.** ElevenLabs Scribe for cloud transcription, or Cohere Transcribe 2 (2B and Nano 450M) running locally on your Mac's GPU with automatic language detection, clean/verbatim modes, and word-level timestamps if audio must never leave the machine.
 - **Keep every meeting, free up your Mac.** Optional backup to your own Dropbox or Google Drive in one click. Audio leaves your Mac only after the upload is verified, and comes back with one click. [How it works](https://getoverheard.dev/cloud-storage/).
 
 ## Cloud storage
@@ -119,7 +119,7 @@ Requires an **Apple Silicon** Mac with **macOS 14.2** or later (on-device transc
 
 1. Download the latest `.dmg` from [Releases](../../releases/latest) and drag **Overheard** to Applications — or `brew install --cask anonbeat1/tap/overheard`. It is signed and notarized by Apple, so it opens with a double click.
 2. Open it: the icon appears in the menu bar. Grant microphone and audio recording access on the first recording.
-3. Transcription runs *On this Mac* by default on macOS 15 (downloads ~2.5 GB of models once, no account). For the best accuracy, switch to ElevenLabs in **Settings → Transcription** and paste an API key with the *Speech to Text* permission.
+3. Transcription runs *On this Mac* by default on macOS 15 using Cohere Transcribe 2 (~2.5 GB for 2B, or ~700 MB for the lightweight Nano model, no account). You can also switch to ElevenLabs in **Settings → Transcription** and paste an API key with the *Speech to Text* permission.
 4. Optional: install [Claude Code](https://claude.com/claude-code) or Codex for summaries and chat, then click **Connect to Claude** in Settings to enable the MCP server.
 
 ### Claude Code plugin
@@ -194,7 +194,7 @@ Recording people may require their consent, depending on where you and they are.
 ## Credits
 
 - [speech-swift](https://github.com/soniqo/speech-swift) (Apache 2.0) for on-device inference
-- [Cohere Transcribe](https://huggingface.co/CohereLabs/cohere-transcribe-03-2026) (Apache 2.0), MLX conversion by [aufklarer](https://huggingface.co/aufklarer/Cohere-Transcribe-2B-MLX-8bit)
+- [Cohere Transcribe 2](https://huggingface.co/CohereLabs/cohere-transcribe-2.0) and [Cohere Transcribe 2 Nano](https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano) (Apache 2.0), MLX conversions by aufklarer ([2B](https://huggingface.co/aufklarer/Cohere-Transcribe-2-2B-MLX-8bit), [Nano](https://huggingface.co/aufklarer/Cohere-Transcribe-2-Nano-MLX-8bit))
 - [pyannote speaker-diarization-community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) (CC-BY-4.0) and [segmentation-3.0](https://huggingface.co/pyannote/segmentation-3.0) (MIT) by pyannote, Core ML / MLX conversions by aufklarer
 - [ElevenLabs Scribe](https://elevenlabs.io/speech-to-text) for cloud transcription
 
