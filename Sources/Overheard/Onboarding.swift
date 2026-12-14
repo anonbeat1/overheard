@@ -145,7 +145,7 @@ private struct Features: View {
     @State private var shown = 0
     @State private var ai: [String]?
     private let items: [(String, LocalizedStringKey, LocalizedStringKey, [Permission])] = [
-        ("record.circle", "Registra", "Parte da solo quando Meet, Teams o Slack usano il microfono. Nessun bot entra nella call.",
+        ("record.circle", "Registra", "Parte da solo quando Meet, Teams, Slack, Webex o Zoom usano il microfono. Nessun bot entra nella call.",
          [.microphone, .systemAudio, .notifications]),
         ("text.quote", "Trascrive", "Ogni parola, con chi parla e quando. Nel cloud o tutto sul tuo Mac.", []),
         ("checklist", "Riassume", "Decisioni e cose da fare da spuntare, appena finisce la call. Titoli e invitati dal calendario.", [.calendar]),
@@ -304,8 +304,8 @@ private struct SetupPrefs: View {
         VStack(alignment: .leading, spacing: 18) {
             Heading(title: "Come vuoi usarlo?", subtitle: "Scegli cosa fa da solo.")
             Card {
-                toggle("record.circle", "Registra automaticamente", "Quando Meet, Teams o Slack usano il microfono", $rec.autoDetect)
-                toggle("phone.bubble", "Chiamate WhatsApp, Telegram e FaceTime", "Registra anche queste chiamate quando usano il microfono", $rec.chatCalls)
+                toggle("record.circle", "Registra automaticamente", "Quando Meet, Teams, Slack, Webex o Zoom usano il microfono", $rec.autoDetect)
+                toggle("phone.bubble", "Chiamate WhatsApp, Telegram, FaceTime e Discord", "Registra anche queste chiamate quando usano il microfono", $rec.chatCalls)
                 toggle("calendar", "Titoli dal calendario", "Il meeting prende titolo e invitati dall'evento", $calendarOn.onSet { on in
                     guard on, !MeetingCalendar.authorized else { return }
                     Task { @MainActor in calendarOn = await MeetingCalendar.requestAccess() }

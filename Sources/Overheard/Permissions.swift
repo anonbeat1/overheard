@@ -67,7 +67,8 @@ enum Permission: CaseIterable {
         let pane = switch self {
         case .microphone: "com.apple.preference.security?Privacy_Microphone"
         case .systemAudio: "com.apple.preference.security?Privacy_AudioCapture"
-        case .notifications: "com.apple.Notifications-Settings.extension"
+        case .notifications:
+            "com.apple.Notifications-Settings.extension" + (Bundle.main.bundleIdentifier.map { "?id=\($0)" } ?? "")
         case .calendar: "com.apple.preference.security?Privacy_Calendars"
         }
         NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:\(pane)")!)

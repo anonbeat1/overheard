@@ -32,6 +32,19 @@ enum MeetingCalendar {
             .min { abs($0.startDate.timeIntervalSince(date)) < abs($1.startDate.timeIntervalSince(date)) }
     }
 
+    static func currentConferenceSources(at date: Date = .now) -> Set<String> {
+        let active = events(from: date.addingTimeInterval(-1), to: date.addingTimeInterval(1))
+            .filter { $0.startDate <= date && date < $0.endDate }
+        guard !active.isEmpty else { return [] }
+        let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue)
+        return Set(active.flatMap { event in
+            let notes = event.notes ?? ""
+            let matches = detector?.matches(in: notes, range: NSRange(notes.startIndex..., in: notes)) ?? []
+            return ([event.url].compactMap { $0 } + matches.compactMap(\.url))
+                .compactMap(BackgroundCalls.conferenceSource)
+        })
+    }
+
     /// Prossimo evento entro un'ora (per il pannello)
     static func next(after date: Date = Date()) -> EKEvent? {
         events(from: date, to: date.addingTimeInterval(3600)).filter { $0.startDate > date }.min { $0.startDate < $1.startDate }

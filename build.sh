@@ -11,6 +11,8 @@ cp .build/release/Overheard "$APP/Contents/MacOS/"
 # Aggiornamenti automatici (Sparkle)
 mkdir -p "$APP/Contents/Frameworks" && cp -R .build/release/Sparkle.framework "$APP/Contents/Frameworks/"
 cp Info.plist "$APP/Contents/"
+mkdir -p "$APP/Contents/LaunchAgents"
+cp packaging/com.anonbeat.overheard.calls.plist "$APP/Contents/LaunchAgents/"
 # Credenziali OAuth del progetto, facoltative e mai nel repository: con queste "Collega Dropbox" e "Collega Google Drive"
 # sono un clic. Senza, le Impostazioni chiedono le credenziali dell'utente. Vedi docs/cloud-sync.md.
 for pair in "OverheardDropboxAppKey=${OVERHEARD_DROPBOX_APP_KEY:-}" "OverheardGoogleClientID=${OVERHEARD_GOOGLE_CLIENT_ID:-}" \
