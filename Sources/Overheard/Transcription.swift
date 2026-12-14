@@ -99,7 +99,14 @@ extension String {
 
 enum TranscriptionError: LocalizedError {
     case message(String)
-    var errorDescription: String? { if case let .message(m) = self { return m }; return nil }
+    /// Un tool esterno è fallito: messaggio per l'utente e stderr completo per la segnalazione.
+    case tool(message: String, stderr: String)
+    var errorDescription: String? {
+        switch self {
+        case let .message(m): return m
+        case let .tool(m, _): return m
+        }
+    }
 }
 
 enum TranscriptionPhase: String {
@@ -244,6 +251,7 @@ enum Transcriber {
             Task.detached { await Summarizer.runIfEnabled(dir) } // riassunto e cose da fare, poi riesporta la nota
             return .success(())
         } catch {
+            ErrorReports.record(kind: "transcription", error: error, folder: dir, engine: engine)
             do {
                 try (error.localizedDescription + "\n").write(to: dir.appendingPathComponent("transcript.error"), atomically: true, encoding: .utf8)
                 try CloudProvenance.record(dir.appendingPathComponent("transcript.error"))
@@ -279,28 +287,121 @@ enum Transcriber {
             + String(localized: "_Parlante N = voci della call, riconosciute automaticamente (l'etichetta non è il nome reale)._") + "\n\n"
     }
 
-    private static func local(_ dir: URL, path: String, id: UUID) async throws -> String {
-        guard FileManager.default.isExecutableFile(atPath: localTool) else {
-            throw TranscriptionError.message(String(localized: "Trascrizione sul Mac non installata (\(localTool))"))
+    /// Oltre questa durata il tool locale riceve la riunione a blocchi: una registrazione di ore lo mandava in crash (std::overflow_error).
+    static let chunkThreshold: Double = 90 * 60
+    static let chunkLength: Double = 30 * 60
+    static let retryChunkLength: Double = 10 * 60
+
+    /// Intervalli (inizio, durata) in secondi che coprono `total` a blocchi di `length`. Un resto di meno di 1/4 di blocco si unisce all'ultimo.
+    static func chunkRanges(total: Double, length: Double) -> [(start: Double, length: Double)] {
+        guard total > 0, length > 0 else { return [] }
+        var out: [(Double, Double)] = []
+        var t = 0.0
+        while t < total {
+            let rest = total - t
+            let len = rest < length * 1.25 ? rest : length
+            out.append((t, len))
+            t += len
         }
+        return out
+    }
+
+    /// Sposta di `offset` secondi i tempi "**[mm:ss] Chi:**" di un transcript a blocchi.
+    static func shiftStamps(_ md: String, by offset: Double) -> String {
+        guard offset > 0 else { return md }
+        let pattern = try! Regex(#"^\*\*\[([0-9:]+)\]"#)
+        return md.components(separatedBy: "\n").map { line in
+            guard let m = line.firstMatch(of: pattern), let r = m.output[1].range else { return line }
+            let t = String(line[r]).split(separator: ":").reduce(0.0) { $0 * 60 + (Double($1) ?? 0) }
+            return line.replacingCharacters(in: r, with: stamp(t + offset))
+        }.joined(separator: "\n")
+    }
+
+    /// Soglia RMS (su 100 ms, campioni ±1) sotto cui un tratto è silenzio: circa -50 dBFS.
+    static let silenceRMS: Float = 0.003
+    /// Pause più lunghe di così vengono tagliate: non si trascrivono. Quelle più brevi restano (fanno parte del parlato).
+    static let silenceCut: Double = 60
+    static let segmentPad: Double = 1
+
+    /// Tratti (inizio, fine) in secondi in cui call o mic hanno audio. Le pause sotto `silenceCut` non spezzano il tratto.
+    static func speechSegments(sys: [Float], mic: [Float], rate: Int = 16000) -> [(start: Double, end: Double)] {
+        let frame = rate / 10
+        let count = (max(sys.count, mic.count) + frame - 1) / frame
+        func loud(_ x: [Float], _ i: Int) -> Bool {
+            let a = i * frame, b = min(a + frame, x.count)
+            guard a < b else { return false }
+            var sum: Float = 0
+            for k in a..<b { sum += x[k] * x[k] }
+            return (sum / Float(b - a)).squareRoot() > silenceRMS
+        }
+        let maxGap = Int(silenceCut * 10)
+        var out: [(Int, Int)] = []
+        var lastLoud = -maxGap - 1
+        for i in 0..<count where loud(sys, i) || loud(mic, i) {
+            if let last = out.last, i - lastLoud <= maxGap { out[out.count - 1] = (last.0, i + 1) } else { out.append((i, i + 1)) }
+            lastLoud = i
+        }
+        let total = Double(max(sys.count, mic.count)) / Double(rate)
+        return out.map { (max(0, Double($0.0) / 10 - segmentPad), min(total, Double($0.1) / 10 + segmentPad)) }
+    }
+
+    /// Pause senza parlato lunghe almeno così sono elencate nel transcript.
+    static let silenceReportMin: Double = 120
+
+    /// Tratti (inizio, fine) senza interventi: dal prossimo intervento alla fine dell'ultimo (stimato a ~2,5 parole/s),
+    /// più l'inizio prima del primo intervento e la coda dopo l'ultimo.
+    static func silentGaps(_ lines: [TranscriptLine], total: Double, minimum: Double = silenceReportMin) -> [(start: Double, end: Double)] {
+        let turns = lines.filter { !$0.speaker.isEmpty }.sorted { $0.seconds < $1.seconds }
+        guard total > 0 else { return [] }
+        guard !turns.isEmpty else { return total >= minimum ? [(0, total)] : [] }
+        var out: [(Double, Double)] = []
+        var cursor = 0.0
+        for t in turns {
+            if t.seconds - cursor >= minimum { out.append((cursor, t.seconds)) }
+            cursor = max(cursor, t.seconds + Double(t.text.split(separator: " ").count) / 2.5)
+        }
+        if total - cursor >= minimum { out.append((cursor, total)) }
+        return out
+    }
+
+    /// Intestazione + eventuale nota sui silenzi + testo. Le note stanno nello stesso blocco dell'intestazione, così il parser le tratta come intestazione.
+    static func assemble(_ md: String, total: Double, notes: [String] = []) -> String {
+        let lines = TranscriptLine.parse(md)
+        var all = notes
+        let gaps = silentGaps(lines, total: total)
+        if !gaps.isEmpty {
+            let list = gaps.map { "\(stamp($0.start))–\(stamp($0.end))" }.joined(separator: ", ")
+            all.append(String(localized: "_Nessun parlato rilevato tra: \(list)._"))
+        }
+        var head = String(participantsHeader(lines.map(\.speaker)).dropLast())
+        for n in all { head += n + "\n" }
+        return head + "\n" + md
+    }
+
+    /// Il tool che muore con un'eccezione C++ non lascia un messaggio utile: lo spieghiamo.
+    static func friendlyToolError(_ raw: String) -> String {
+        raw.contains("libc++abi") || raw.contains("terminating") || raw.contains("Terminating app") || raw.contains("E5RT") || raw.contains("IOSurface")
+            ? String(localized: "Il trascrittore sul Mac si è interrotto (registrazione troppo lunga?). Riprova o usa ElevenLabs nelle Impostazioni.")
+            : raw
+    }
+
+    private static func toolArguments(_ dir: URL) -> [String] {
+        [dir.path, "--me", Prefs.myName, "--speaker", String(localized: "Parlante"),
+         "--language", Prefs.language.isEmpty ? Prefs.uiLanguage : Prefs.language]
+    }
+
+    /// Lancia meeting-transcriber e ritorna il markdown dei turni (senza intestazione partecipanti).
+    /// Fasi e percentuale arrivano su stderr; `block` (indice, quanti) riporta la percentuale di un blocco su tutta la riunione.
+    private static func runTool(_ arguments: [String], path: String, id: UUID, block: (index: Int, count: Int) = (0, 1)) async throws -> String {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: localTool)
-        p.arguments = [dir.path, "--me", Prefs.myName, "--speaker", String(localized: "Parlante"),
-                       "--language", Prefs.language.isEmpty ? Prefs.uiLanguage : Prefs.language]
-        let mic = dir.appendingPathComponent("mic.wav")
-        let clean = FileManager.default.temporaryDirectory.appendingPathComponent("overheard-mic-\(UUID().uuidString).wav")
-        defer { try? FileManager.default.removeItem(at: clean) }
-        if Prefs.echoReduction, FileManager.default.fileExists(atPath: mic.path) {
-            let cleaned = EchoGate.clean(mic: try read16kMono(mic), sys: try read16kMono(dir.appendingPathComponent("recording.wav"))).out
-            try writeWav(cleaned, to: clean)
-            p.arguments! += ["--mic", clean.path]
-        }
+        p.arguments = arguments
         let out = Pipe(), err = Pipe()
         p.standardOutput = out
         p.standardError = err
         try p.run()
         let stdout = Task.detached { out.fileHandleForReading.readDataToEndOfFile() }
-        var lastDiagnostic: String?
+        var lines: [String] = []
         for try await line in err.fileHandleForReading.bytes.lines {
             let parts = line.split(separator: " ")
             if parts.first == "OVERHEARD_PHASE", parts.count == 2,
@@ -309,18 +410,78 @@ enum Transcriber {
                 await LiveTranscriptions.shared.update(path, id: id, phase: phase)
             } else if parts.first == "OVERHEARD_PROGRESS", parts.count == 2,
                       let percent = Int(parts[1]), (0...100).contains(percent) {
-                await LiveTranscriptions.shared.update(path, id: id, phase: .transcribing, percent: percent)
+                let overall = (block.index * 100 + percent) / max(1, block.count)
+                await LiveTranscriptions.shared.update(path, id: id, phase: .transcribing, percent: overall)
             } else if !line.isEmpty {
-                lastDiagnostic = line
+                lines.append(line)
             }
         }
         let data = await stdout.value
         p.waitUntilExit()
         guard p.terminationStatus == 0 else {
-            throw TranscriptionError.message(lastDiagnostic ?? String(localized: "meeting-transcriber fallito"))
+            let msg = lines.joined(separator: "\n")
+            // la riga che dice cosa è successo, non l'ultima (spesso una parentesi dello stack)
+            let key = lines.first { $0.contains("libc++abi") || $0.contains("Terminating app") || $0.contains("fatal error") } ?? lines.last
+            throw TranscriptionError.tool(message: friendlyToolError(key ?? String(localized: "meeting-transcriber fallito")), stderr: msg)
         }
-        let md = String(decoding: data, as: UTF8.self)
-        return participantsHeader(TranscriptLine.parse(md).map(\.speaker)) + md
+        return String(decoding: data, as: UTF8.self)
+    }
+
+    private static func local(_ dir: URL, path: String, id: UUID) async throws -> String {
+        guard FileManager.default.isExecutableFile(atPath: localTool) else {
+            throw TranscriptionError.message(String(localized: "Trascrizione sul Mac non installata (\(localTool))"))
+        }
+        let sysURL = dir.appendingPathComponent("recording.wav")
+        let micURL = dir.appendingPathComponent("mic.wav")
+        let sys = FileManager.default.fileExists(atPath: sysURL.path) ? try read16kMono(sysURL) : []
+        var mic = FileManager.default.fileExists(atPath: micURL.path) ? try read16kMono(micURL) : []
+        if Prefs.echoReduction, !mic.isEmpty, !sys.isEmpty { mic = EchoGate.clean(mic: mic, sys: sys).out }
+        let total = Double(max(sys.count, mic.count)) / 16000
+
+        let segments = speechSegments(sys: sys, mic: mic)
+        guard !segments.isEmpty else { throw TranscriptionError.message(String(localized: "Nessun parlato rilevato: la registrazione è silenziosa.")) }
+        let whole = segments.count == 1 && segments[0].start < 2 && total - segments[0].end < 2
+        if whole && total <= chunkThreshold {
+            var arguments = toolArguments(dir)
+            let clean = FileManager.default.temporaryDirectory.appendingPathComponent("overheard-mic-\(UUID().uuidString).wav")
+            defer { try? FileManager.default.removeItem(at: clean) }
+            if Prefs.echoReduction, !mic.isEmpty {
+                try writeWav(mic, to: clean)
+                arguments += ["--mic", clean.path]
+            }
+            do {
+                return assemble(try await runTool(arguments, path: path, id: id), total: total)
+            } catch {
+                // Crash del tool su un file che non pensavamo troppo lungo: un ultimo tentativo a blocchi corti
+                guard total > retryChunkLength * 2, error.localizedDescription == friendlyToolError("libc++abi") else { throw error }
+                return try await localChunked(sys: sys, mic: mic, segments: segments, length: retryChunkLength, total: total, path: path, id: id)
+            }
+        }
+        return try await localChunked(sys: sys, mic: mic, segments: segments, length: chunkLength, total: total, path: path, id: id)
+    }
+
+    /// Trascrive solo i tratti con audio, a blocchi (cartelle temporanee con call e mic tagliati), e riunisce il testo con i tempi originali.
+    private static func localChunked(sys: [Float], mic: [Float], segments: [(start: Double, end: Double)], length: Double, total: Double,
+                                     path: String, id: UUID) async throws -> String {
+        let rate = 16000
+        let work = FileManager.default.temporaryDirectory.appendingPathComponent("overheard-chunks-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: work) }
+        var parts: [String] = []
+        let blocks = segments.flatMap { seg in chunkRanges(total: seg.end - seg.start, length: length).map { (start: seg.start + $0.start, len: $0.length) } }
+        for (index, (start, len)) in blocks.enumerated() {
+            let a = Int(start * Double(rate)), b = Int((start + len) * Double(rate))
+            func slice(_ x: [Float]) -> [Float] { a < x.count ? Array(x[a..<min(b, x.count)]) : [] }
+            let s = slice(sys), m = slice(mic)
+            let sub = work.appendingPathComponent("\(Int(start))")
+            try FileManager.default.createDirectory(at: sub, withIntermediateDirectories: true)
+            try writeWav(s.isEmpty ? [Float](repeating: 0, count: m.count) : s, to: sub.appendingPathComponent("recording.wav"))
+            if !m.isEmpty { try writeWav(m, to: sub.appendingPathComponent("mic.wav")) }
+            let md = try await runTool(toolArguments(sub), path: path, id: id, block: (index, blocks.count))
+            try? FileManager.default.removeItem(at: sub)
+            parts.append(shiftStamps(md.trimmingCharacters(in: .whitespacesAndNewlines), by: start))
+        }
+        let md = parts.filter { !$0.isEmpty }.joined(separator: "\n\n") + "\n"
+        return assemble(md, total: total, notes: [String(localized: "_Registrazione lunga o con lunghe pause: trascritta a blocchi, saltando i silenzi. Le etichette dei parlanti possono cambiare da un blocco all'altro._")])
     }
 
     // MARK: ElevenLabs

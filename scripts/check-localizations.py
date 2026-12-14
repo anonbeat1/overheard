@@ -21,7 +21,7 @@ SAME_AS_ENGLISH = {
     'bn': {'Dropbox › Applicazioni › Overheard', 'OneDrive › App › Overheard'},
     'de': {'Nome', '%lld GB', 'Dropbox › Applicazioni › Overheard', 'OneDrive › App › Overheard'},
     'es': {'Errore: %@', 'Errore: ', '%lld min', '%lld s'},
-    'fr': {'Notifiche', 'Trascrizione', '%@ (microfono)', '%lld min', '%lld s', 'Europa'},
+    'fr': {'Silenzio', 'Notifiche', 'Trascrizione', '%@ (microfono)', '%lld min', '%lld s', 'Europa'},
     'pt': {'%lld min', '%lld s', '%lld GB'},
 }
 SHARED_LABELS = {

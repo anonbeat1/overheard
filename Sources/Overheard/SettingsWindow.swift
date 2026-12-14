@@ -74,6 +74,7 @@ struct SettingsView: View {
     @AppStorage("calendar.enabled") private var calendarOn = false
     @AppStorage("summary.auto") private var summaryAuto = true
     @AppStorage("SUAutomaticallyUpdate") private var autoUpdate = false // la chiave che legge Sparkle
+    @AppStorage(ErrorReports.autoKey) private var reportsAuto = false
     @AppStorage("ai.engine") private var aiEngine = "claude"
     @State private var aiTools: [String]?
     @AppStorage("speakers.autoName") private var autoNames = true
@@ -206,6 +207,16 @@ struct SettingsView: View {
                     Button("Controlla aggiornamenti…") { Updates.check() }
                 }
                 row("Installa gli aggiornamenti automaticamente", "Li scarica in background e li installa alla prossima chiusura di Overheard", $autoUpdate)
+                Divider().overlay(Color.white.opacity(0.1))
+                row("Invia automaticamente gli errori", "Quando qualcosa fallisce manda al supporto un report tecnico: mai audio, trascrizioni, titoli o nomi.", $reportsAuto)
+                if ErrorReports.endpoint == nil {
+                    Text("Nessun server di segnalazione configurato: gli errori restano sul Mac e puoi inviarli da «Invia segnalazione…».")
+                        .font(.caption).foregroundStyle(.white.opacity(0.5)).fixedSize(horizontal: false, vertical: true)
+                }
+                Button("Apri cartella segnalazioni") {
+                    try? FileManager.default.createDirectory(at: ErrorReports.directory, withIntermediateDirectories: true)
+                    NSWorkspace.shared.open(ErrorReports.directory)
+                }
             }
 
             Card {
