@@ -3,6 +3,26 @@
     <channel>
         <title>Overheard</title>
         <item>
+            <title>0.5</title>
+            <pubDate>Mon, 14 Dec 2026 23:25:27 +0100</pubDate>
+            <link>https://github.com/anonbeat1/overheard</link>
+            <sparkle:version>10</sparkle:version>
+            <sparkle:shortVersionString>0.5</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- **On-device transcription with Cohere Transcribe 2**: it misses fewer words than before, at the same speed, recognizes the language by itself and places each word with the right speaker. Pick **2B** (most accurate, ~2.5 GB) or **Nano** (~700 MB, good for Macs with 8 GB of memory) in Settings. If you already transcribe on your Mac, the new model downloads in the background once.
+- **Clean transcript**, on by default: drops filler words and false starts. Turn it off in Settings for a word-for-word transcript, on your Mac or with ElevenLabs.
+- **More calls start recording on their own**: the Zoom and Webex Mac apps. Optional and off by default: WhatsApp, Telegram, FaceTime and Discord calls, and noticing calls even when Overheard is closed. Thanks @Til0r!
+- **Long recordings** are transcribed in blocks, so hours-long meetings no longer fail, and long silences are skipped. The player shows silences in red and the loudness on hover. Thanks @Til0r!
+- See **transcription progress** as it happens. If a recording goes silent for two minutes, Overheard asks whether to keep going and stops it after five more. Thanks @Til0r!
+- **Keyword alerts**, optional: get a notification and a bookmark when someone in the call says a word you chose. It listens on your Mac and saves nothing. Thanks @VitoSaulle!
+- **Send action items to Apple Reminders** with one click, in an "Overheard" list; dates written in a task become due dates. Thanks @VitoSaulle!
+- **Recurring meetings**: a Series view lists the other standups or weekly syncs, the action items still open, and asks the AI what changed. Thanks @VitoSaulle!
+- When a transcription fails, **Send report…** shows exactly what would leave your Mac (never audio, transcripts or names) and opens a prefilled GitHub issue. Thanks @Til0r!
+]]></description>
+            <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.5/Overheard-0.5.dmg" length="53797002" type="application/octet-stream" sparkle:edSignature="pnFfEEd1IyJS5uIa9tqvkh6RY8b9YdEPhjzY43jSQOOLY0Z0RxUluCzpT7jitRoW73uI7chdL6RIM3UevZstBw=="/>
+        </item>
+        <item>
             <title>0.4</title>
             <pubDate>Fri, 20 Nov 2026 10:31:10 +0100</pubDate>
             <link>https://github.com/anonbeat1/overheard</link>
@@ -32,20 +52,6 @@
 - **Tell participants** while recording: copies a short message to paste in the call chat, saying you are recording and that they can ask you to stop.
 ]]></description>
             <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.3.2/Overheard-0.3.2.dmg" length="51372242" type="application/octet-stream" sparkle:edSignature="sLEdo3GfZaIjKY8RuSfvws8Jux2g6NS+VJ98rH6Si5TS3Z+/Kpd9pfru9DbrF8PyzNQjfpOdetQQgXtpNOIqBg=="/>
-        </item>
-        <item>
-            <title>0.3.1</title>
-            <pubDate>Thu, 22 Oct 2026 18:03:52 +0200</pubDate>
-            <link>https://github.com/anonbeat1/overheard</link>
-            <sparkle:version>7</sparkle:version>
-            <sparkle:shortVersionString>0.3.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- New installs on macOS 15 transcribe **on your Mac** by default: no account and no API key. The models download during the introduction. If you already use ElevenLabs, nothing changes.
-- Summaries with Claude Code run with no tools and no MCP servers, in an empty folder: whatever anyone says in a call stays text and is never run as a command.
-- Updates now come from getoverheard.dev.
-]]></description>
-            <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.3.1/Overheard-0.3.1.dmg" length="51355238" type="application/octet-stream" sparkle:edSignature="pwJQL0iGP/rceu+orOomA8gY997rqd+BRPOfsj8e+6AGl/iNAY2WA9V7WMRz9PLebyl+tOoXvxKrp96B3cc9DQ=="/>
         </item>
     </channel>
 </rss>
