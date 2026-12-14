@@ -3,6 +3,18 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## 0.5
+
+- **On-device transcription with Cohere Transcribe 2**: it misses fewer words than before, at the same speed, recognizes the language by itself and places each word with the right speaker. Pick **2B** (most accurate, ~2.5 GB) or **Nano** (~700 MB, good for Macs with 8 GB of memory) in Settings. If you already transcribe on your Mac, the new model downloads in the background once.
+- **Clean transcript**, on by default: drops filler words and false starts. Turn it off in Settings for a word-for-word transcript, on your Mac or with ElevenLabs.
+- **More calls start recording on their own**: the Zoom and Webex Mac apps. Optional and off by default: WhatsApp, Telegram, FaceTime and Discord calls, and noticing calls even when Overheard is closed. Thanks @Til0r!
+- **Long recordings** are transcribed in blocks, so hours-long meetings no longer fail, and long silences are skipped. The player shows silences in red and the loudness on hover. Thanks @Til0r!
+- See **transcription progress** as it happens. If a recording goes silent for two minutes, Overheard asks whether to keep going and stops it after five more. Thanks @Til0r!
+- **Keyword alerts**, optional: get a notification and a bookmark when someone in the call says a word you chose. It listens on your Mac and saves nothing. Thanks @VitoSaulle!
+- **Send action items to Apple Reminders** with one click, in an "Overheard" list; dates written in a task become due dates. Thanks @VitoSaulle!
+- **Recurring meetings**: a Series view lists the other standups or weekly syncs, the action items still open, and asks the AI what changed. Thanks @VitoSaulle!
+- When a transcription fails, **Send report…** shows exactly what would leave your Mac (never audio, transcripts or names) and opens a prefilled GitHub issue. Thanks @Til0r!
+
 ## 0.4
 
 - **Cloud storage**, off until you turn it on: keep a copy of every meeting in Google Drive, Dropbox, OneDrive, iCloud Drive, a synced folder, WebDAV (Nextcloud, NAS…) or S3-compatible storage. Each copy is checked before anything is removed from your Mac. Thanks @Til0r!
