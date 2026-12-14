@@ -742,3 +742,7 @@
 "Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp, Telegram और FaceTime कॉल";
 
 "Registra anche queste chiamate quando usano il microfono" = "जब ये कॉल माइक्रोफ़ोन का उपयोग करें तो इन्हें भी रिकॉर्ड करें";
+"Aggiungi ai Promemoria" = "रिमाइंडर में जोड़ें";
+"%lld aggiunte a Promemoria" = "%lld रिमाइंडर में जोड़े गए";
+"Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "एक्सेस नहीं मिला: सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा → रिमाइंडर → Overheard";
+"Nessun account Promemoria su questo Mac" = "इस Mac पर कोई रिमाइंडर खाता नहीं है";

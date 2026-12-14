@@ -742,3 +742,7 @@
 "Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp・Telegram・FaceTime の通話";
 
 "Registra anche queste chiamate quando usano il microfono" = "これらの通話がマイクを使用するときも録音します";
+"Aggiungi ai Promemoria" = "リマインダーに追加";
+"%lld aggiunte a Promemoria" = "%lld件をリマインダーに追加しました";
+"Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "アクセスが拒否されました：システム設定 → プライバシーとセキュリティ → リマインダー → Overheard";
+"Nessun account Promemoria su questo Mac" = "このMacにリマインダーのアカウントがありません";

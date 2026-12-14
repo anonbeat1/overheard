@@ -742,3 +742,7 @@
 "Chiamate WhatsApp, Telegram e FaceTime" = "Llamadas de WhatsApp, Telegram y FaceTime";
 
 "Registra anche queste chiamate quando usano il microfono" = "Grabar también estas llamadas cuando usan el micrófono";
+"Aggiungi ai Promemoria" = "Añadir a Recordatorios";
+"%lld aggiunte a Promemoria" = "%lld añadidas a Recordatorios";
+"Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "Acceso denegado: Ajustes del Sistema → Privacidad y seguridad → Recordatorios → Overheard";
+"Nessun account Promemoria su questo Mac" = "No hay ninguna cuenta de Recordatorios en este Mac";
