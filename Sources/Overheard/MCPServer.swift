@@ -221,15 +221,8 @@ enum MCPServer {
 
     private static func complete(_ a: [String: Any]) throws -> String {
         let m = try meeting(a["meeting_id"] as? String ?? "")
-        let url = m.url.appendingPathComponent("summary.md")
-        let line = a["line"] as? Int ?? -1, done = a["done"] as? Bool ?? true
-        var rows = try String(contentsOf: url, encoding: .utf8).components(separatedBy: "\n")
-        guard rows.indices.contains(line), rows[line].contains("- [") else { throw TranscriptionError.message("Line \(line) is not an action item") }
-        rows[line] = rows[line].replacingOccurrences(of: done ? "- [ ] " : "- [x] ", with: done ? "- [x] " : "- [ ] ")
-        try rows.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
-        try? CloudProvenance.record(url)
-        NotesExport.exportIfEnabled(m.url)
-        return (done ? "Done: " : "Reopened: ") + rows[line].trimmingCharacters(in: .whitespaces)
+        let done = a["done"] as? Bool ?? true
+        return (done ? "Done: " : "Reopened: ") + (try SummaryLine.setDone(in: m.url, line: a["line"] as? Int ?? -1, done: done))
     }
 
     // MARK: Registrazione (tramite l'app in esecuzione)

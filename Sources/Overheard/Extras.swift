@@ -51,8 +51,14 @@ enum MeetingCalendar {
     }
 
     static func annotate(_ dir: URL, at date: Date) {
+        guard let e = event(at: date) else { return }
+        apply(e, to: dir)
+    }
+
+    /// Scrive titolo, serie e invitati dell'evento nella cartella del meeting (se non ha già un titolo)
+    static func apply(_ e: EKEvent, to dir: URL) {
         let titleURL = dir.appendingPathComponent("title")
-        guard !FileManager.default.fileExists(atPath: titleURL.path), let e = event(at: date), let title = e.title, !title.isEmpty else { return }
+        guard !FileManager.default.fileExists(atPath: titleURL.path), let title = e.title, !title.isEmpty else { return }
         // evento ricorrente: tutte le occorrenze hanno lo stesso identificativo → MeetingSeries
         if e.hasRecurrenceRules, let id = e.calendarItemExternalIdentifier, !id.isEmpty {
             try? (id + "\n").write(to: dir.appendingPathComponent("series"), atomically: true, encoding: .utf8)
@@ -70,6 +76,42 @@ enum MeetingCalendar {
                 try CloudProvenance.record(dir.appendingPathComponent("attendees"))
             } catch { /* Leave the file untrusted on failure. */ }
         }
+        NotificationCenter.default.post(name: .meetingsChanged, object: nil)
+    }
+
+    // MARK: Associazione a posteriori
+
+    /// Evento probabile di una call che non ha titolo, da confermare (mai applicato in automatico)
+    struct Proposal {
+        let event: EKEvent
+        let confidence: CalendarMatch.Confidence
+        var title: String { event.title ?? "" }
+        var when: String { "\(event.startDate.formatted(date: .omitted, time: .shortened))–\(event.endDate.formatted(date: .omitted, time: .shortened))" }
+    }
+
+    private static let dismissedKey = "calendar.dismissed"
+    static func dismissed(_ dir: URL) -> Bool { (UserDefaults.standard.stringArray(forKey: dismissedKey) ?? []).contains(dir.lastPathComponent) }
+    static func dismiss(_ dir: URL) {
+        UserDefaults.standard.set(((UserDefaults.standard.stringArray(forKey: dismissedKey) ?? []) + [dir.lastPathComponent]).suffix(500), forKey: dismissedKey)
+    }
+
+    /// Cerca l'evento più probabile per orario e durata. Solo per call senza titolo, non importate, non già scartate.
+    static func suggestion(for dir: URL) -> Proposal? {
+        let fm = FileManager.default
+        guard enabled, authorized, !dismissed(dir), !fm.fileExists(atPath: dir.appendingPathComponent("title").path) else { return nil }
+        let meeting = Meeting.at(dir)
+        guard meeting.source != "import", let start = meeting.date else { return nil }
+        // fine = ultima scrittura dell'audio; se manca (nel cloud) o è assurda (file ripristinato) la durata resta ignota
+        let end = ["recording.wav", "mic.wav"].compactMap { name in
+            (try? fm.attributesOfItem(atPath: dir.appendingPathComponent(name).path))?[.modificationDate] as? Date
+        }.max().flatMap { $0 > start && $0.timeIntervalSince(start) < 8 * 3600 ? $0 : nil }
+        let found = events(from: start.addingTimeInterval(-2 * 3600), to: (end ?? start).addingTimeInterval(15 * 60))
+        let byID = Dictionary(found.map { ($0.calendarItemIdentifier, $0) }, uniquingKeysWith: { a, _ in a })
+        let candidates = found.compactMap { e in
+            (e.title?.isEmpty == false) ? CalendarCandidate(id: e.calendarItemIdentifier, title: e.title ?? "", start: e.startDate, end: e.endDate) : nil
+        }
+        guard let best = CalendarMatch.best(callStart: start, callEnd: end, candidates: candidates), let event = byID[best.candidate.id] else { return nil }
+        return Proposal(event: event, confidence: best.confidence)
     }
 
     static func attendees(_ dir: URL) -> [String] { readLines(dir.appendingPathComponent("attendees")) }
@@ -237,6 +279,19 @@ struct SummaryLine: Identifiable {
             if l.hasPrefix("- ") || l.hasPrefix("* ") { return SummaryLine(id: i, kind: .bullet, text: String(l.dropFirst(2))) }
             return SummaryLine(id: i, kind: .text, text: l)
         }
+    }
+
+    /// Spunta (o riapre) la cosa da fare alla riga `line` di summary.md. Ritorna la riga aggiornata.
+    /// Unico punto in cui si scrive la spunta: lo usano il server MCP e il widget.
+    static func setDone(in dir: URL, line: Int, done: Bool) throws -> String {
+        let url = dir.appendingPathComponent("summary.md")
+        var rows = try String(contentsOf: url, encoding: .utf8).components(separatedBy: "\n")
+        guard rows.indices.contains(line), rows[line].contains("- [") else { throw TranscriptionError.message("Line \(line) is not an action item") }
+        rows[line] = rows[line].replacingOccurrences(of: done ? "- [ ] " : "- [x] ", with: done ? "- [x] " : "- [ ] ")
+        try rows.joined(separator: "\n").write(to: url, atomically: true, encoding: .utf8)
+        try? CloudProvenance.record(url)
+        NotesExport.exportIfEnabled(dir)
+        return rows[line].trimmingCharacters(in: .whitespaces)
     }
 
     /// "[12:34]" all'inizio del testo → secondi

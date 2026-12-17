@@ -7,6 +7,8 @@ import UserNotifications
 struct SettingsView: View {
     @ObservedObject var rec = Recorder.shared
     @ObservedObject var models = LocalModels.shared
+    @ObservedObject var widgetLayout = WidgetLayout.shared
+    @ObservedObject var widget = WidgetController.shared
     @AppStorage("label.meet") private var labelMeet = ""
     @AppStorage("label.teams") private var labelTeams = ""
     @AppStorage("label.slack") private var labelSlack = ""
@@ -307,6 +309,27 @@ struct SettingsView: View {
                 if keywordsDenied {
                     Text("Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Riconoscimento vocale → Overheard")
                         .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+
+            Card {
+                Text("Widget riepilogo")
+                row("Mostra il widget", "Pannello flottante con registrazione e riepilogo delle sessioni",
+                    Binding(get: { widget.isVisible }, set: { $0 ? widget.show() : widget.hide() }))
+                row("Sempre in primo piano", "Altrimenti resta sulla scrivania, sotto le finestre", $widget.onTop)
+                Text("Sezioni del widget").font(.caption.weight(.semibold)).foregroundStyle(.white.opacity(0.5))
+                ForEach(widgetLayout.entries) { entry in
+                    HStack(spacing: 8) {
+                        Toggle("", isOn: Binding(get: { entry.enabled }, set: { widgetLayout.setEnabled(entry.section, $0) }))
+                            .labelsHidden().toggleStyle(.switch).controlSize(.small)
+                        Text(entry.section.title)
+                        Spacer()
+                        Button { widgetLayout.move(entry.section, by: -1) } label: { Image(systemName: "chevron.up") }
+                            .help("Sposta su").disabled(entry == widgetLayout.entries.first)
+                        Button { widgetLayout.move(entry.section, by: 1) } label: { Image(systemName: "chevron.down") }
+                            .help("Sposta giù").disabled(entry == widgetLayout.entries.last)
+                    }
+                    .buttonStyle(.plain)
                 }
             }
 
