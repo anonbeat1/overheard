@@ -7,6 +7,27 @@
     <description>Notes from building Overheard, an open-source Mac meeting recorder you can query from Claude.</description>
     <language>en</language>
     <item>
+      <title>Cohere Transcribe 2 Nano vs 2B on a Mac</title>
+      <link>https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/</link>
+      <guid>https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 +0100</pubDate>
+      <description>We timed both models on a 72-second synthetic call with two voices on an M5 Pro. See the timings, transcripts and script to repeat the test.</description>
+    </item>
+    <item>
+      <title>Save meeting notes to Obsidian on Mac</title>
+      <link>https://getoverheard.dev/blog/obsidian-meeting-notes/</link>
+      <guid>https://getoverheard.dev/blog/obsidian-meeting-notes/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 +0100</pubDate>
+      <description>Save meeting transcripts to an Obsidian vault automatically. Get Markdown notes with speakers, timestamps and properties, and keep the original audio separate.</description>
+    </item>
+    <item>
+      <title>Record Zoom audio on a Mac without a bot</title>
+      <link>https://getoverheard.dev/blog/record-zoom-meeting-on-mac/</link>
+      <guid>https://getoverheard.dev/blog/record-zoom-meeting-on-mac/</guid>
+      <pubDate>Sun, 20 Dec 2026 22:00:00 +0100</pubDate>
+      <description>Capture Zoom audio and your microphone on a Mac, check both voices, and save a local Markdown transcript with speaker labels. Includes a short troubleshooting test.</description>
+    </item>
+    <item>
       <title>Ask Claude about your meetings</title>
       <link>https://getoverheard.dev/blog/ask-claude-about-your-meetings/</link>
       <guid>https://getoverheard.dev/blog/ask-claude-about-your-meetings/</guid>

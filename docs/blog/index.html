@@ -7,12 +7,17 @@
 <meta name="description" content="Guides to recording Google Meet without a bot, capturing Mac system audio without BlackHole and finding answers in meeting transcripts with Claude.">
 <link rel="canonical" href="https://getoverheard.dev/blog/">
 <meta property="og:title" content="Mac Meeting Recording and Transcription Guides | Overheard">
+<meta property="og:url" content="https://getoverheard.dev/blog/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://getoverheard.dev/assets/poster.jpg">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="../assets/icon-tile.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Overheard blog" href="feed.xml">
 <link rel="stylesheet" href="blog.css">
 <meta property="og:description" content="Guides to recording Google Meet without a bot, capturing Mac system audio without BlackHole and finding answers in meeting transcripts with Claude.">
+<link rel="stylesheet" href="../assets/save-for-mac.css">
+<script defer src="../assets/save-for-mac.js"></script>
 </head>
 <body>
 
@@ -23,16 +28,31 @@
     <a href="../compare/">Compare</a>
     <a class="hide-s" href="https://github.com/anonbeat1/overheard">GitHub</a>
   </nav>
-  <a class="dl" href="https://github.com/anonbeat1/overheard/releases/latest">Download</a>
+  <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download</a>
 </header>
 
 <main class="wrap">
 <article>
   <span class="eyebrow">Blog</span>
   <h1>Notes from building Overheard</h1>
-  <p class="lead">How a small Mac app records calls without a bot, transcribes them on-device and hands them to Claude — with the code and the bugs. <a href="feed.xml">RSS</a></p>
+  <p class="lead">Practical guides to recording Mac audio, choosing a local model and using transcripts in Obsidian, Claude and Codex. <a href="feed.xml">RSS</a></p>
 
   <ul class="posts">
+    <li><a href="cohere-transcribe-2-nano-vs-2b-mac/">
+      <span class="meta">December 2026 · Local transcription</span>
+      <h2>Cohere Transcribe 2 Nano vs 2B on a Mac</h2>
+      <p>We timed both models on a 72-second synthetic call with two voices on an M5 Pro. See the timings, transcripts and script to repeat the test.</p>
+    </a></li>
+    <li><a href="obsidian-meeting-notes/">
+      <span class="meta">December 2026 · Markdown</span>
+      <h2>Save meeting notes to Obsidian on Mac</h2>
+      <p>Save meeting transcripts to an Obsidian vault automatically. Get Markdown notes with speakers, timestamps and properties, and keep the original audio separate.</p>
+    </a></li>
+    <li><a href="record-zoom-meeting-on-mac/">
+      <span class="meta">December 2026 · Zoom</span>
+      <h2>Record Zoom audio on a Mac without a bot</h2>
+      <p>Capture Zoom audio and your microphone on a Mac, check both voices, and save a local Markdown transcript with speaker labels. Includes a short troubleshooting test.</p>
+    </a></li>
     <li><a href="ask-claude-about-your-meetings/">
       <span class="meta">October 2026 · Claude &amp; MCP · 5 min</span>
       <h2>Ask Claude about your meetings</h2>

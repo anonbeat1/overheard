@@ -29,7 +29,11 @@ cp "$UP/appcast.xml" appcast.xml
 # le app dalla 0.3.1 leggono getoverheard.dev/appcast.xml (docs/, GitHub Pages); quella alla radice resta per le versioni precedenti
 cp appcast.xml docs/appcast.xml
 
-gh release create "v$VER" "$DMG" --title "Overheard $VER" --notes "$NOTES"
+# Lo stesso DMG con nome stabile per /releases/latest/download/Overheard-Mac.dmg.
+# Sparkle e Homebrew continuano a usare il file con versione e un contatore separato.
+cp "$DMG" build/Overheard-Mac.dmg
+gh release create "v$VER" "$DMG" "build/Overheard-Mac.dmg#Overheard for Mac (Apple Silicon)" \
+  --title "Overheard $VER" --notes "$NOTES"
 
 # Homebrew (brew install --cask anonbeat1/tap/overheard): versione e sha256 del cask nel tap
 TAP=build/homebrew-tap

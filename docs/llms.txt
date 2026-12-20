@@ -3,10 +3,10 @@
 > Overheard is a free, open-source (MIT) Mac menu bar app that records calls without a bot joining the meeting, transcribes them with speakers and timestamps (on-device or with ElevenLabs in the cloud), summarizes decisions and action items, and makes meetings searchable from Claude Code, Claude Desktop or Codex through an MCP server.
 
 - Platform: Apple Silicon Mac, macOS 14.2 or later (on-device transcription needs macOS 15). No Intel, Windows or Linux.
-- Price: free. No account, no subscription. Cloud transcription is billed by ElevenLabs only if you choose it; summaries use the Claude Code or Codex subscription you already have.
-- Recording: system audio via Core Audio process taps (no virtual audio driver such as BlackHole), microphone on a separate track. Starts automatically when Google Meet, Microsoft Teams or Slack use the microphone; any other app with one click.
-- Transcription: ElevenLabs Scribe (cloud) or Cohere Transcribe running locally on the Mac's GPU with on-device speaker diarization.
-- Storage: plain WAV and Markdown files in ~/Meetings, one folder per meeting. Optional archive to Google Drive, Dropbox, OneDrive, iCloud Drive or WebDAV. Existing synced-folder and S3 configurations remain accessible. Overheard verifies the upload before freeing local space. Cloud-only meetings remain visible and can be downloaded.
+- Price: free. No account, no subscription. Cloud transcription is billed by ElevenLabs only if you choose it; summaries can use Apple Intelligence on supported Macs or Claude Code or Codex. External assistants may send transcript text to their providers.
+- Recording: system audio via Core Audio process taps (no virtual audio driver such as BlackHole), microphone on a separate track. Starts automatically when Google Meet, Microsoft Teams, Slack, Zoom or Webex use the microphone; any other app with one click.
+- Transcription: ElevenLabs Scribe (cloud) or Cohere Transcribe 2 (Nano or 2B) running locally on the Mac's GPU with on-device speaker diarization.
+- Storage: plain WAV and Markdown files in ~/Meetings, one folder per meeting. Optional archive to Google Drive, Dropbox, OneDrive, iCloud Drive or WebDAV. Synced folders and S3-compatible storage are also supported. Overheard verifies the upload before freeing local space. Cloud-only meetings remain visible and can be downloaded.
 - MCP tools: search_meetings, get_meeting, list_meetings, list_action_items, complete_action_item, bookmark, start_recording, stop_recording.
 - Author: Gabriele Spilotri Cavaiola (https://github.com/anonbeat1, https://x.com/Gabbosc).
 
@@ -32,6 +32,9 @@
 
 ## Blog
 
+- [Cohere Transcribe 2 Nano vs 2B on a Mac](https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/)
+- [Save meeting notes to Obsidian on Mac](https://getoverheard.dev/blog/obsidian-meeting-notes/)
+- [Record Zoom audio on a Mac without a bot](https://getoverheard.dev/blog/record-zoom-meeting-on-mac/)
 - [How to record a Google Meet call on Mac without a bot](https://getoverheard.dev/blog/record-google-meet-on-mac/)
 - [Ask Claude about your meetings: an MCP server for call transcripts](https://getoverheard.dev/blog/ask-claude-about-your-meetings/)
 - [Recording system audio on macOS without a virtual driver](https://getoverheard.dev/blog/system-audio-without-a-virtual-driver/)

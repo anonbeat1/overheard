@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Record Zoom Audio on Mac Without a Bot | Overheard</title>
+<meta name="description" content="Capture Zoom audio and your microphone on a Mac, check both voices, and save a local Markdown transcript with speaker labels. Includes a short troubleshooting test.">
+<meta name="author" content="Overheard">
+<link rel="canonical" href="https://getoverheard.dev/blog/record-zoom-meeting-on-mac/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Record Zoom audio on a Mac without a bot", "description": "Capture Zoom audio and your microphone on a Mac, check both voices, and save a local Markdown transcript with speaker labels. Includes a short troubleshooting test.", "url": "https://getoverheard.dev/blog/record-zoom-meeting-on-mac/", "mainEntityOfPage": "https://getoverheard.dev/blog/record-zoom-meeting-on-mac/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://getoverheard.dev/assets/poster.jpg", "author": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}, "publisher": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="How to Record Zoom Audio on Mac Without a Bot | Overheard">
+<meta property="og:description" content="Capture Zoom audio and your microphone on a Mac, check both voices, and save a local Markdown transcript with speaker labels. Includes a short troubleshooting test.">
+<meta property="og:url" content="https://getoverheard.dev/blog/record-zoom-meeting-on-mac/">
+<meta property="og:image" content="https://getoverheard.dev/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../../assets/icon-tile.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Overheard blog" href="../feed.xml">
+<link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="../../assets/save-for-mac.css">
+<script defer src="../../assets/save-for-mac.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="../../"><img src="../../assets/icon-tile.svg" alt="">Overheard</a>
+  <nav>
+    <a href="../" aria-current="page">Blog</a>
+    <a href="../../compare/">Compare</a>
+    <a class="hide-s" href="https://github.com/anonbeat1/overheard">GitHub</a>
+  </nav>
+  <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download</a>
+</header>
+
+<main class="wrap">
+<article>
+  <h1>Record Zoom audio on a Mac without a bot</h1>
+  <p class="meta">December 20, 2026 · Zoom</p>
+
+  <p class="lead">Overheard records the audio you hear on your Mac and your own microphone on separate tracks. No meeting bot joins Zoom. You get audio and a transcript, so choose a video recording tool if you need slides or screen sharing too.</p>
+
+  <h2>Before the first call</h2>
+  <p>Tell participants what you plan to record and where it will be stored. Get permission before starting. If you need to ask at the beginning of each call, turn off <strong>Record automatically</strong> and start manually after everyone agrees.</p>
+  <ol>
+    <li>Install Overheard on an Apple Silicon Mac running macOS 14.2 or later. Open it from Applications and find its icon in the menu bar.</li>
+    <li>Choose <strong>Settings → Transcription → On this Mac (Cohere)</strong> on macOS 15 or later. Wait for the model download to finish. On macOS 14.2 through 14.x, transcription requires the optional ElevenLabs cloud service and your own API key.</li>
+    <li>Check the microphone in Overheard settings. Use headphones to keep the other person’s voice out of your microphone track. Silence unrelated audio because the Mac’s output may include other apps.</li>
+  </ol>
+  <h2>Run a 30-second test</h2>
+  <p>Use the Zoom desktop app. Join audio and start recording from the Overheard menu bar. Allow microphone and system audio access when prompted. Check that the recording timer advances.</p>
+  <p>Say “I will send the draft on Thursday.” Ask the other person to reply “We will review it on Friday.” Stop in Overheard, wait for the transcript and click each line. You should hear a different voice for each sentence.</p>
+  <ul>
+    <li><strong>Only your voice appears.</strong> Check that you can hear Zoom, that you joined computer audio and that Overheard can record system audio. Repeat the test after changing permissions.</li>
+    <li><strong>Only the other voice appears.</strong> Check microphone access for Overheard and the input device selected in its settings.</li>
+    <li><strong>No timer appears.</strong> Start manually. Automatic detection depends on microphone activity in the Zoom Mac app. A browser session can behave differently.</li>
+  </ul>
+  <h2>Find the recording</h2>
+  <p>In your meeting folder under <code>~/Meetings</code>, look for <code>recording.wav</code>, <code>mic.wav</code> and, after transcription, <code>transcript.md</code>. If you enabled cloud storage and freed up space, download the audio again before replaying it.</p>
+  <p>You can <a href="../obsidian-meeting-notes/">export a text copy to Obsidian</a> automatically. For a browser call, see the <a href="../record-google-meet-on-mac/">Google Meet guide</a>. For the capture implementation, read <a href="../system-audio-without-a-virtual-driver/">how Core Audio process taps work</a>.</p>
+
+  <div class="cta">
+    <img src="../../assets/icon-tile.svg" alt="">
+    <div><h3>Try Overheard</h3><p>Free for Apple Silicon Macs. Local transcription requires macOS 15 or later.</p></div>
+    <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download for Mac</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gabriele Spilotri Cavaiola · MIT</span>
+    <span><a href="../feed.xml">RSS</a> · <a href="https://github.com/anonbeat1/overheard">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

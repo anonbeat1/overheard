@@ -5,9 +5,16 @@
 <h1 align="center">Overheard</h1>
 
 <p align="center">
-  <b>Your meetings, turned into text — and answerable from Claude.</b><br>
-  A tiny Mac menu bar app that records your calls, transcribes them and makes them searchable from Claude.<br>
-  No bot joins your call. No virtual audio driver. Native Swift.
+  <b>Free, open-source meeting recorder for Mac</b><br>
+  Record calls without a bot. Transcribe on Apple Silicon. Keep timestamped Markdown notes.<br>
+  Open them in Obsidian or ask Claude and Codex what changed between meetings.
+</p>
+
+<p align="center">
+  <strong><a href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download for Mac (.dmg)</a></strong> ·
+  <a href="https://getoverheard.dev/#film">Watch the demo</a> ·
+  <a href="#install">Setup</a> ·
+  <a href="../../releases/latest">Release notes</a>
 </p>
 
 <p align="center">
@@ -19,13 +26,23 @@
 </p>
 
 <p align="center">
-  <a href="docs/overheard.mp4"><img src="docs/demo.gif" width="800" alt="Overheard demo: a call becomes a transcript, a summary with action items, and an answer in Claude Code"></a><br>
-  <sub><a href="https://getoverheard.dev">getoverheard.dev</a> · <a href="docs/overheard.mp4">▶ Watch with sound</a> · <a href="../../releases/latest">Download</a></sub>
+  <a href="https://getoverheard.dev/#film"><img src="docs/demo.gif" width="800" alt="Overheard demo: a call becomes a transcript, a summary with action items, and an answer in Claude Code"></a><br>
+  <sub><a href="https://getoverheard.dev">getoverheard.dev</a> · <a href="https://getoverheard.dev/#film">▶ Watch with sound</a></sub>
 </p>
 
 ---
 
-**Overheard** is a free, open-source meeting recorder for Mac. It lives in the menu bar, records Google Meet, Microsoft Teams and Slack calls without a bot joining the meeting, transcribes them with speakers and timestamps (on your Mac or in the cloud), and lets Claude Code, Claude Desktop or Codex answer questions about your meetings through an MCP server. A free, local alternative to Granola, Otter and Fireflies.
+**Overheard** lives in the Mac menu bar. It records Zoom, Google Meet, Teams, Webex and Slack calls and saves the audio and transcripts in `~/Meetings`. Recording and local transcription need no account or API key. Tell everyone and get permission before recording.
+
+```sh
+brew install --cask anonbeat1/tap/overheard
+```
+
+Apple Silicon · macOS 14.2+ for recording · macOS 15+ for local transcription.
+
+- **Choosing a meeting recorder?** Compare [Granola](https://getoverheard.dev/compare/granola/), [Anarlog](https://getoverheard.dev/compare/anarlog/), [Meetily](https://getoverheard.dev/compare/meetily/) and [other alternatives](https://getoverheard.dev/compare/).
+- **Trying it out?** [Record a test call](https://getoverheard.dev/blog/record-zoom-meeting-on-mac/), [export to Obsidian](https://getoverheard.dev/blog/obsidian-meeting-notes/) or [connect Claude and Codex via MCP](https://getoverheard.dev/blog/ask-claude-about-your-meetings/).
+- **Running local models?** [Compare Cohere Transcribe 2 Nano and 2B on a Mac](https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/) or [repeat the benchmark](scripts/benchmark-transcription.py).
 
 ## How it works
 
@@ -52,8 +69,8 @@
 ## Why Overheard
 
 - **Your meetings, inside Claude.** Overheard ships an MCP server: ask Claude Code, Claude Desktop or Codex *"what did we decide in yesterday's standup?"* or *"draft the follow-up email for the Acme call"* and it reads your transcripts.
-- **No extra API keys for the AI.** Summaries and chat use the Claude Code or Codex CLI you already have, with your existing subscription.
-- **Records the call, not the meeting.** System audio is captured with Core Audio process taps (macOS 14.2+), your voice from the microphone on a separate track. Works with Google Meet, Microsoft Teams, Slack huddles, and anything else that plays audio.
+- **No extra API keys for the AI.** Use Apple Intelligence on supported Macs or your existing Claude Code or Codex setup. External assistants can send transcript text to their providers. [Data handling](https://getoverheard.dev/privacy/).
+- **Separate audio tracks.** System audio is captured with Core Audio process taps (macOS 14.2+), your voice from the microphone on a separate track. Works with Google Meet, Microsoft Teams, Slack huddles, and anything else that plays audio.
 - **Cloud or fully local transcription.** ElevenLabs Scribe for cloud transcription, or Cohere Transcribe 2 (2B and Nano 450M) running locally on your Mac's GPU with automatic language detection, clean/verbatim modes, and word-level timestamps if audio must never leave the machine.
 - **Keep every meeting, free up your Mac.** Optional backup to your own Dropbox or Google Drive in one click. Audio leaves your Mac only after the upload is verified, and comes back with one click. [How it works](https://getoverheard.dev/cloud-storage/).
 
@@ -70,6 +87,8 @@ Nextcloud/WebDAV and S3-compatible storage (Amazon S3, Cloudflare R2, Backblaze 
 If `~/Meetings` lives in Dropbox, iCloud Drive or Syncthing, the library also flags their conflict copies for review instead of showing them as new meetings. You choose which version to keep; nothing is deleted for you.
 
 Deleting a meeting sends its cloud copies to the service's trash (Drive Trash, Dropbox deleted files, OneDrive recycle bin, `.overheard-trash` on WebDAV, `.trash` on S3), where you can restore them; Overheard never empties it. When two Macs change the same file, both versions are kept as a conflict copy. The progress bar counts real bytes, and with iCloud Drive the sync stays in progress until macOS has uploaded every file. The guide lists [what is and isn't included](https://getoverheard.dev/cloud-storage/).
+
+Cloud destination changes now offer Copy or Move, recover missing local files from the original provider, and verify the destination before removing any originals. Sync now also repairs missing remote files; see [cloud sync](docs/cloud-sync.md#destination-changes-and-reconciliation). The transcript’s share and folder menus include account-only cloud folder links when enabled.
 
 **[Read the guide: how cloud storage works →](https://getoverheard.dev/cloud-storage/)** Developers and self-hosters: [technical reference](docs/cloud-sync.md).
 
@@ -127,7 +146,8 @@ Requires an **Apple Silicon** Mac with **macOS 14.2** or later (on-device transc
 Instead of **Connect to Claude**, Claude Code users can install the plugin: the same MCP server plus three skills.
 
 ```
-/plugin install overheard --marketplace anonbeat1/overheard
+/plugin marketplace add anonbeat1/overheard
+/plugin install overheard@overheard
 ```
 
 - `/overheard:recap` — decisions, action items and open questions of a meeting, with the minute of each
@@ -203,5 +223,3 @@ Not affiliated with Anthropic, OpenAI, Google, Microsoft, Slack or ElevenLabs.
 ## License
 
 [MIT](LICENSE) © 2026 Gabriele Spilotri Cavaiola
-
-Cloud destination changes now offer Copy or Move, recover missing local files from the original provider, and verify the destination before removing any originals. Sync now also repairs missing remote files; see [cloud sync](docs/cloud-sync.md#destination-changes-and-reconciliation). The transcript’s share and folder menus include account-only cloud folder links when enabled.

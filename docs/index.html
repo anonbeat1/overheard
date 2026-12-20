@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bot-Free Meeting Recorder for Mac | Overheard</title>
-<meta name="description" content="Record Google Meet, Teams and Slack on your Mac without a bot. Get on-device transcription and search meeting notes with Claude or Codex. Free and open source.">
+<title>Free Meeting Recorder for Mac with Local Transcription | Overheard</title>
+<meta name="description" content="Record Zoom, Meet and Teams without a bot. Get speaker labels, timestamps and Markdown notes on your Mac. Free and open source, with optional Claude and Codex support.">
 <link rel="canonical" href="https://getoverheard.dev/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://getoverheard.dev/">
 <meta property="og:site_name" content="Overheard">
-<meta property="og:title" content="Bot-Free Meeting Recorder for Mac | Overheard">
-<meta property="og:description" content="Record Google Meet, Teams and Slack on your Mac without a bot. Get on-device transcription and search meeting notes with Claude or Codex. Free and open source.">
+<meta property="og:title" content="Free Meeting Recorder for Mac with Local Transcription | Overheard">
+<meta property="og:description" content="Record Zoom, Meet and Teams without a bot. Get speaker labels, timestamps and Markdown notes on your Mac. Free and open source, with optional Claude and Codex support.">
 <meta property="og:image" content="https://getoverheard.dev/assets/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@Gabbosc">
@@ -42,7 +42,7 @@
         "price": "0",
         "priceCurrency": "USD"
       },
-      "downloadUrl": "https://github.com/anonbeat1/overheard/releases/latest",
+      "downloadUrl": "https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg",
       "codeRepository": "https://github.com/anonbeat1/overheard",
       "image": "https://getoverheard.dev/assets/poster.jpg",
       "author": {
@@ -136,7 +136,7 @@
   --line-2: rgba(255,255,255,.14);
   --fg: #F4F4F2;
   --dim: rgba(244,244,242,.62);
-  --faint: rgba(244,244,242,.38);
+  --faint: rgba(244,244,242,.66);
   --coral: #FF6A5F;
   --coral-2: #FF8A5E;
   --grad: linear-gradient(135deg, #FF9A5B 0%, #FF4F6D 100%);
@@ -147,7 +147,7 @@
   --ease: cubic-bezier(.2,.7,.2,1);
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html { overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-padding-top: 78px; overflow-x: clip; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { background: var(--bg); color: var(--fg); font-family: 'Geist', -apple-system, system-ui, sans-serif; font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; height: auto; }
@@ -162,14 +162,13 @@ img { display: block; max-width: 100%; height: auto; }
 .d { font-weight: 700; letter-spacing: -0.045em; line-height: .98; }
 h1.d { font-size: clamp(48px, 8.4vw, 112px); }
 h2.d { font-size: clamp(38px, 5.6vw, 72px); }
-.eyebrow { font-family: 'Geist Mono', monospace; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--coral-2); }
 .lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--dim); max-width: 34em; letter-spacing: -0.01em; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s; white-space: nowrap; }
 .btn svg { width: 18px; height: 18px; flex: none; }
-.btn-primary { background: var(--grad); color: #160A0A; box-shadow: 0 10px 40px rgba(255,79,109,.35), inset 0 1px 0 rgba(255,255,255,.35); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 50px rgba(255,79,109,.5), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn-primary { background: var(--coral); color: #160A0A; }
+.btn-primary:hover { transform: translateY(-2px); background: var(--coral-2); }
 .btn-ghost { border: 1px solid var(--line-2); background: rgba(255,255,255,.03); }
 .btn-ghost:hover { background: rgba(255,255,255,.08); transform: translateY(-2px); }
 
@@ -184,39 +183,35 @@ h2.d { font-size: clamp(38px, 5.6vw, 72px); }
 .nav .btn { height: 40px; padding: 0 18px; font-size: 14.5px; }
 
 /* Hero */
-.hero { position: relative; padding: 150px 0 0; text-align: center; isolation: isolate; }
-.hero::before { content: ""; position: absolute; left: 50%; top: -260px; width: 1300px; height: 1000px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,106,95,.22), rgba(255,79,109,.06) 55%, transparent); z-index: -1; pointer-events: none; }
-.grain { position: absolute; inset: 0; z-index: -1; opacity: .5; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 80%); }
-.pill { display: inline-flex; align-items: center; gap: 10px; padding: 7px 16px 7px 8px; border-radius: 999px; border: 1px solid rgba(255,106,95,.35); background: rgba(255,106,95,.07); font-size: 14px; color: var(--coral-2); }
-.pill .rec { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; background: rgba(255,106,95,.16); font-family: 'Geist Mono', monospace; font-size: 11.5px; letter-spacing: .08em; }
+.hero { padding: clamp(110px, 10vw, 155px) 0 64px; }
+.hero .wrap { display: grid; grid-template-columns: 1.55fr 1fr; align-items: center; gap: 5%; }
+.hero h1 { font-size: min(6.6vw, 92px); letter-spacing: -.05em; }
+.hero .lead { max-width: 29em; margin: 28px 0; color: var(--fg); }
+.hero .cta-row { justify-content: flex-start; margin-top: 0; }
+.hero .preview { margin: auto; width: min(100%, 385px); }
+.hero .preview img { width: 100%; }
+.hero .preview:hover { transform: translateY(-2px); }
+.hero a:not(.btn,.preview), .clients a, .stp a, .guides a { color: var(--coral-2); text-decoration: underline; text-underline-offset: .2em; }
+.guides { margin-top: 32px; max-width: 48em; }
+.guides p + p { margin-top: 16px; }
 .rec-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 10px var(--coral); animation: blink 1.6s infinite; }
 @keyframes blink { 50% { opacity: .25; } }
 
-.glyph { display: block; width: 120px; height: 82px; margin: 0 auto 30px; filter: drop-shadow(0 0 40px rgba(255,79,109,.45)); }
-.glyph .bar { transform-box: fill-box; transform-origin: center; animation: wave 1.4s var(--ease) infinite alternate; }
-.glyph .bar:nth-child(2) { animation-delay: -.35s; } .glyph .bar:nth-child(3) { animation-delay: -.7s; } .glyph .bar:nth-child(4) { animation-delay: -1.05s; }
-.glyph .ln { transform-box: fill-box; transform-origin: left; animation: write 4.2s var(--ease) infinite; }
-.glyph .ln:nth-child(6) { animation-delay: .25s; } .glyph .ln:nth-child(7) { animation-delay: .5s; } .glyph .ln:nth-child(8) { animation-delay: .75s; }
-@keyframes wave { from { transform: scaleY(.45); } to { transform: scaleY(1); } }
-@keyframes write { 0% { transform: scaleX(.12); opacity: .4; } 30%, 85% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(.12); opacity: .4; } }
-
-.hero h1 { max-width: 13.5em; font-size: clamp(44px, 7.4vw, 100px); margin: 26px auto 0; }
-.hero h1 .grad { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero .lead { margin: 26px auto 0; }
 .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 36px; }
-.req { margin-top: 18px; font-size: 13.5px; color: var(--faint); font-family: 'Geist Mono', monospace; letter-spacing: .02em; }
-
-/* Desktop stage */
-.stage-wrap { perspective: 1600px; margin-top: 80px; padding: 0 24px; }
-.stage { position: relative; max-width: 1180px; margin: 0 auto; border-radius: 22px; border: 1px solid var(--line-2); background: linear-gradient(180deg, #1a1416 0%, #0f0e10 60%); box-shadow: 0 -1px 0 rgba(255,255,255,.08) inset, 0 60px 160px rgba(0,0,0,.7), 0 0 0 1px rgba(0,0,0,.6); transform: rotateX(var(--tilt, 20deg)) scale(var(--sc, .94)); transform-origin: 50% 0; transition: transform .1s linear; overflow: hidden; }
-.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(60% 50% at 75% 0%, rgba(255,106,95,.18), transparent 70%); }
-.menubar { display: flex; align-items: center; gap: 18px; height: 34px; padding: 0 16px; font-size: 13px; background: rgba(255,255,255,.05); border-bottom: 1px solid var(--line); color: rgba(244,244,242,.85); }
-.menubar b { font-weight: 700; }
-.menubar .r { margin-left: auto; display: flex; align-items: center; gap: 16px; }
-.mb-icon { position: relative; display: grid; place-items: center; width: 30px; height: 22px; border-radius: 6px; background: rgba(255,106,95,.18); }
-.mb-icon svg { width: 20px; height: 16px; }
-.mb-icon::after { content: ""; position: absolute; top: 2px; right: 2px; width: 6px; height: 6px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 8px var(--coral); animation: blink 1.6s infinite; }
-.stage-fade { position: relative; height: 140px; margin-top: -140px; background: linear-gradient(transparent, var(--bg)); z-index: 2; pointer-events: none; }
+.req { margin-top: 18px; font-size: 15px; color: var(--dim); }
+@media (max-width: 850px) {
+  .hero .wrap { grid-template-columns: 1fr; gap: 36px; }
+  .hero h1 { font-size: min(12.3vw, 80px); }
+  .hero .preview { width: min(88%, 340px); }
+  .hero .lead { margin: 20px 0 24px; }
+}
+@media (max-width: 520px) {
+  .hero .cta-row { gap: 10px; }
+  .hero .btn { padding: 0 14px; gap: 6px; font-size: 15px; }
+  .hero .btn svg { display: none; }
+  .hero { padding-bottom: 20px; }
+  .hero .req { font-size: 14px; }
+}
 
 /* Sections */
 section.s { padding: 120px 0; position: relative; }
@@ -264,7 +259,7 @@ section.s { isolation: isolate; }
 .ts-head { display: flex; align-items: center; gap: 12px; padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
 .ts-head img { width: 34px; height: 34px; border-radius: 9px; }
 .ts-head b { display: block; font-size: 16px; letter-spacing: -0.02em; }
-.ts-head small { font-size: 12.5px; color: var(--faint); }
+.ts-head small { font-size: 13px; color: var(--faint); }
 .ts-head .eng { margin-left: auto; font-size: 12px; padding: 3px 10px; border-radius: 999px; background: rgba(95,211,198,.12); color: var(--teal); }
 .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 6px; }
 .chip { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: rgba(255,255,255,.05); font-size: 13px; }
@@ -272,7 +267,7 @@ section.s { isolation: isolate; }
 .chip span { color: var(--faint); }
 .tl { display: grid; grid-template-columns: 26px 46px 56px 1fr; align-items: center; gap: 10px; padding: 11px 0; font-size: 15.5px; }
 .tl .p { justify-self: center; width: 6px; height: 26px; border-radius: 3px; background: var(--grad); transition: width .6s var(--ease), height .6s var(--ease); }
-.tl .t { font-family: 'Geist Mono', monospace; font-size: 12.5px; color: var(--faint); }
+.tl .t { font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--faint); }
 .tl .w { font-weight: 600; }
 .tl .x { opacity: 0; transform: translateX(-6px); transition: .6s var(--ease); }
 .in .tl .p { width: 24px; height: 6px; }
@@ -300,14 +295,14 @@ section.s { isolation: isolate; }
 .todo.done span::after { width: 100%; }
 .todo em { margin-left: auto; font-style: normal; font-family: 'Geist Mono', monospace; font-size: 12px; color: var(--coral-2); }
 .bm { display: flex; gap: 10px; align-items: center; font-size: 15px; color: var(--dim); padding: 4px 0; }
-.bm .t { font-family: 'Geist Mono', monospace; font-size: 12.5px; color: var(--coral-2); }
+.bm .t { font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--coral-2); }
 
 /* Claude */
 .claude { text-align: center; }
 .claude h2 { font-size: clamp(44px, 7vw, 96px); }
 .claude .lead { margin: 26px auto 0; }
 .term { max-width: 860px; margin: 64px auto 0; text-align: left; overflow: hidden; }
-.term-bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-bottom: 1px solid var(--line); font-family: 'Geist Mono', monospace; font-size: 12.5px; color: var(--faint); }
+.term-bar { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-bottom: 1px solid var(--line); font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--faint); }
 .term-bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.14); }
 .term-bar span { margin-left: 10px; }
 .term-body { padding: 30px 32px 34px; font-family: 'Geist Mono', monospace; font-size: clamp(13.5px, 1.5vw, 17px); line-height: 1.7; min-height: 330px; }
@@ -344,7 +339,6 @@ section.s { isolation: isolate; }
 .engines { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 56px; }
 .eng-card { padding: 34px; border-radius: 22px; border: 1px solid var(--line-2); background: linear-gradient(170deg, #161618, #111112); }
 .eng-card.local { background: radial-gradient(120% 90% at 100% 0%, rgba(255,106,95,.16), transparent 60%), linear-gradient(170deg, #1a1517, #111112); border-color: rgba(255,106,95,.35); }
-.eng-card .lab { font-family: 'Geist Mono', monospace; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); }
 .eng-card h3 { font-size: 30px; letter-spacing: -0.04em; margin: 12px 0 10px; font-weight: 700; }
 .eng-card p { color: var(--dim); }
 .ai-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
@@ -374,20 +368,12 @@ footer { border-top: 1px solid var(--line); padding: 40px 0 56px; font-size: 14p
 footer .wrap { display: flex; gap: 24px; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; }
 footer .fine { max-width: 560px; }
 footer a:hover { color: var(--fg); }
-footer nav { display: flex; gap: 22px; }
-
-/* Hero desk: terminal + menu bar panel */
-.desk2 { display: grid; grid-template-columns: 1fr 31%; gap: 4%; padding: 0 4% 64px 5%; align-items: start; text-align: left; }
-.hero-term { margin: 48px 0 0; max-width: none; box-shadow: 0 40px 100px rgba(0,0,0,.6); }
-.hero-term .term-body { min-height: 300px; }
-.panel2 { width: 100%; margin-top: 2px; filter: drop-shadow(0 40px 60px rgba(0,0,0,.7)) drop-shadow(0 0 40px rgba(255,79,109,.2)); animation: drop 1s .4s var(--ease) both; }
-@keyframes drop { from { opacity: 0; transform: translateY(-18px) scale(.97); } }
+footer nav { display: flex; flex-wrap: wrap; gap: 22px; }
 
 /* Pillars */
 .pillars { padding: 30px 0 10px; }
-.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.pl { padding: 40px 34px; }
-.pl + .pl { border-left: 1px solid var(--line); }
+.pgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+.pgrid .pl { padding: 28px 0; }
 .pl h3 { font-size: 22px; letter-spacing: -0.03em; font-weight: 650; margin-top: 20px; }
 .pl p { color: var(--dim); font-size: 15.5px; margin-top: 8px; }
 
@@ -396,32 +382,18 @@ footer nav { display: flex; gap: 22px; }
 .ask { padding: 26px; display: flex; flex-direction: column; gap: 16px; }
 .ask .qq { font-family: 'Geist Mono', monospace; font-size: 15px; color: var(--fg); line-height: 1.5; }
 .ask .qq::before { content: "> "; color: var(--coral); }
-.ask .meta { display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 12.5px; color: var(--faint); }
+.ask .meta { display: flex; align-items: center; gap: 10px; font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--faint); }
 .ask .meta i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 10px rgba(95,211,198,.6); }
 .ask .ans { font-size: 15px; color: var(--dim); line-height: 1.65; padding-top: 16px; border-top: 1px solid var(--line); }
 .ask .ans b { color: var(--fg); font-weight: 600; }
-.ask .ts-l { font-family: 'Geist Mono', monospace; font-size: 12.5px; }
+.ask .ts-l { font-family: 'Geist Mono', monospace; font-size: 13px; }
 
 /* Transcript + summary stack */
 .stack .sum { position: relative; margin: -70px 0 0 16%; }
 
-/* Compare */
-.cmp { width: 100%; margin-top: 56px; border-collapse: separate; border-spacing: 0; font-size: 16px; }
-.cmp th, .cmp td { padding: 20px 24px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-.cmp thead th { font-size: 15px; font-weight: 600; color: var(--dim); }
-.cmp tbody th { font-weight: 500; color: var(--fg); width: 34%; }
-.cmp td { color: var(--faint); }
-.cmp .us { color: var(--fg); background: rgba(255,106,95,.06); border-left: 1px solid rgba(255,106,95,.25); border-right: 1px solid rgba(255,106,95,.25); }
-.cmp thead .us { border-top: 1px solid rgba(255,106,95,.25); border-radius: 18px 18px 0 0; color: var(--fg); }
-.cmp tbody tr:last-child .us { border-radius: 0 0 18px 18px; }
-.cmp .us span { display: inline-flex; align-items: center; gap: 10px; }
-.cmp .us span::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 10px var(--coral); }
-.cmp thead .us img { display: inline-block; width: 22px; height: 22px; border-radius: 6px; vertical-align: -5px; margin-right: 8px; }
-
 /* Get started */
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 56px; }
 .stp { padding: 30px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(170deg, #161618, #111112); }
-.stp .n { font-family: 'Geist Mono', monospace; font-size: 13px; color: var(--coral-2); letter-spacing: .1em; }
 .stp h3 { font-size: 22px; letter-spacing: -0.03em; font-weight: 650; margin: 14px 0 8px; }
 .stp p { color: var(--dim); font-size: 15.5px; }
 .stp p b { color: var(--fg); font-weight: 600; }
@@ -442,14 +414,13 @@ footer nav { display: flex; gap: 22px; }
 .faq details p { color: var(--dim); padding: 0 40px 22px 0; }
 .faq details p code { font-family: 'Geist Mono', monospace; font-size: .9em; color: var(--coral-2); }
 
-/* Reveal */
-.rv { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-.rv.in { opacity: 1; transform: none; }
-.rv.d1 { transition-delay: .1s; } .rv.d2 { transition-delay: .2s; } .rv.d3 { transition-delay: .3s; }
-
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .nav-links { display: none; }
   .nav .wrap { justify-content: space-between; }
+}
+@media (max-width: 960px) {
+  .pgrid { gap: 20px; }
+  .pgrid .pl { padding: 0; }
   .split, .engines, .ai-row { grid-template-columns: 1fr; gap: 44px; }
   .split.rev > :first-child { order: 0; }
   .engines, .ai-row { gap: 16px; }
@@ -458,24 +429,27 @@ footer nav { display: flex; gap: 22px; }
   .b-wide { grid-column: span 2; }
   section.s { padding: 100px 0; }
   .pgrid, .asks, .steps { grid-template-columns: 1fr; }
-  .pl + .pl { border-left: 0; border-top: 1px solid var(--line); }
   .faq { grid-template-columns: 1fr; gap: 24px; }
-  .desk2 { grid-template-columns: 1fr; padding: 0 16px 40px; }
-  .panel2 { display: none; }
-  .hero-term { margin-top: 24px; }
   .stack .sum { margin: 16px 0 0; }
-  .cmp { font-size: 14.5px; }
-  .cmp th, .cmp td { padding: 14px 10px; }
-  .cmp tbody th { width: auto; }
-  .cmp .us span::before { display: none; }
 }
 @media (max-width: 600px) {
   body { font-size: 16px; }
   .wrap { padding: 0 16px; }
-  .hero { padding-top: 116px; }
-  .stage-wrap { padding: 0 16px; margin-top: 56px; }
-  .menubar { gap: 12px; font-size: 11px; height: 28px; }
-  .menubar .hide-s { display: none; }
+  .hero { padding-top: 100px; }
+  section.s { padding: 60px 0; }
+  .final { padding: 72px 0; }
+  .code { padding: 18px 14px; }
+  #src, .tree { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .tree em { display: block; padding-left: 2em; }
+  .seg span { padding: 8px; }
+  .term-bar { padding: 0 10px; font-size: 12px; }
+  .term-bar span { margin-left: 0; }
+  .term-body, .ask, .eng-card { overflow-wrap: anywhere; }
+  .ask .meta { flex-wrap: wrap; }
+  .ts-head { flex-wrap: wrap; }
+  .stack, .eng-card, .split > *, .ask { min-width: 0; }
+  .nav .wrap { gap: 8px; }
+  .nav .btn { padding: 0 12px; }
   .bento { grid-template-columns: 1fr; }
   .b-wide { grid-column: span 1; }
   .tl { grid-template-columns: 22px 40px 1fr; font-size: 14.5px; }
@@ -484,17 +458,20 @@ footer nav { display: flex; gap: 22px; }
   .tl .t { grid-row: span 2; align-self: start; padding-top: 2px; }
   .tl .p { grid-row: span 2; align-self: start; margin-top: 8px; }
   .ts-card, .sum { padding: 20px; }
-  .term-body { padding: 22px 18px; min-height: 380px; }
-  .eng-card { padding: 26px; }
+  .term-body { padding: 22px 18px; min-height: 0; }
+  .eng-card { padding: 20px; }
   .btn { height: 50px; }
   .nav .btn .hide-s { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .rv, .tl .x, .step { opacity: 1; transform: none; }
-  .stage { transform: none; }
+  .tl .x, .step { opacity: 1; transform: none; }
 }
 </style>
+<noscript><style>.tl .x, .step { opacity: 1; transform: none; } .caret { display: none; }</style></noscript>
+<link rel="stylesheet" href="assets/save-for-mac.css">
+<script defer src="assets/save-for-mac.js"></script>
 </head>
 <body>
 
@@ -502,15 +479,15 @@ footer nav { display: flex; gap: 22px; }
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/icon-tile.svg" alt="">Overheard</a>
     <nav class="nav-links">
-      <a href="#claude">Ask Claude</a>
+      <a href="#claude">Claude &amp; Codex</a>
       <a href="#how">How it works</a>
-      <a href="privacy/">Privacy Policy</a>
+      <a href="#guides">Guides</a>
       <a href="#compare">Compare</a>
+      <a href="privacy/">Privacy</a>
       <a href="#faq">FAQ</a>
-      <a href="blog/">Blog</a>
       <a href="https://github.com/anonbeat1/overheard">GitHub</a>
     </nav>
-    <a class="btn btn-primary" href="https://github.com/anonbeat1/overheard/releases/latest">
+    <a class="btn btn-primary" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.15 9.18.76 1.11 1.67 2.35 2.86 2.31 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.13 2.77-2.24.87-1.28 1.23-2.52 1.25-2.59-.03-.01-2.4-.92-2.42-3.65l.06-.05zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
       <span>Download<span class="hide-s"> for Mac</span></span>
     </a>
@@ -521,81 +498,44 @@ footer nav { display: flex; gap: 22px; }
 
 <!-- HERO -->
 <section class="hero">
-  <div class="grain"></div>
   <div class="wrap">
-    <svg class="glyph" viewBox="200 300 620 420" aria-hidden="true">
-      <defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="214" y1="347" x2="806" y2="677"><stop offset="0" stop-color="#FF9A5B"/><stop offset="1" stop-color="#FF4F6D"/></linearGradient></defs>
-      <g fill="url(#g)">
-        <rect class="bar" x="214" y="437" width="48" height="150" rx="24"/>
-        <rect class="bar" x="286" y="347" width="48" height="330" rx="24"/>
-        <rect class="bar" x="358" y="397" width="48" height="230" rx="24"/>
-        <rect class="bar" x="430" y="452" width="48" height="120" rx="24"/>
-        <rect class="ln" x="526" y="353" width="280" height="48" rx="24"/>
-        <rect class="ln" x="526" y="431" width="210" height="48" rx="24"/>
-        <rect class="ln" x="526" y="509" width="250" height="48" rx="24"/>
-        <rect class="ln" x="526" y="587" width="150" height="48" rx="24"/>
-      </g>
-    </svg>
-
-    <span class="pill"><span class="rec"><i class="rec-dot"></i>REC</span>Free · open source · no account</span>
-    <h1 class="d">A <span class="grad">bot-free</span> meeting recorder for Mac</h1>
-    <p class="lead">Record Google Meet, Microsoft Teams and Slack calls from your Mac menu bar. Transcribe them on-device or with ElevenLabs, then ask Claude Code, Claude Desktop or Codex about decisions and action items.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/anonbeat1/overheard/releases/latest">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.15 9.18.76 1.11 1.67 2.35 2.86 2.31 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.13 2.77-2.24.87-1.28 1.23-2.52 1.25-2.59-.03-.01-2.4-.92-2.42-3.65l.06-.05zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
-        Download for Mac
-      </a>
-      <a class="btn btn-ghost" href="#film">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
-        Watch the 40s demo
-      </a>
-    </div>
-    <p class="req">Apple Silicon · macOS 14.2+ · MIT license</p>
-  </div>
-
-  <div class="stage-wrap">
-    <div class="stage" id="stage">
-      <div class="menubar">
-        <b>Terminal</b><span>Shell</span><span>Edit</span><span class="hide-s">View</span><span class="hide-s">Window</span>
-        <div class="r">
-          <span class="mb-icon"><svg viewBox="200 300 620 420"><g fill="#FF6A5F"><rect x="214" y="437" width="48" height="150" rx="24"/><rect x="286" y="347" width="48" height="330" rx="24"/><rect x="358" y="397" width="48" height="230" rx="24"/><rect x="430" y="452" width="48" height="120" rx="24"/><rect x="526" y="353" width="280" height="48" rx="24"/><rect x="526" y="431" width="210" height="48" rx="24"/><rect x="526" y="509" width="250" height="48" rx="24"/><rect x="526" y="587" width="150" height="48" rx="24"/></g></svg></span>
-          <span class="mono">Tue 14 Oct&nbsp; 11:43</span>
-        </div>
+    <div>
+      <h1 class="d">Your meetings,<br><span class="coral">in Markdown.</span></h1>
+      <p class="lead">Overheard is a free, open-source meeting recorder for Mac. Record Zoom, Meet and Teams without a bot. Transcribe locally and keep the audio and timestamped notes in your own folders.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.15 9.18.76 1.11 1.67 2.35 2.86 2.31 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.13 2.77-2.24.87-1.28 1.23-2.52 1.25-2.59-.03-.01-2.4-.92-2.42-3.65l.06-.05zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          Download for Mac
+        </a>
+        <a class="btn btn-ghost" href="#film">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l11-6.5a1 1 0 0 0 0-1.72l-11-6.5A1 1 0 0 0 8 5.5z"/></svg>
+          Watch demo
+        </a>
       </div>
-      <div class="desk2">
-        <div class="card term hero-term">
-          <div class="term-bar"><i></i><i></i><i></i><span>claude — ~/projects/acme</span></div>
-          <div class="term-body">
-            <div class="q"><span id="typed"></span><span class="caret" id="caret"></span></div>
-            <div class="step" id="s1"><i class="dot"></i><div>overheard · search_meetings("Acme launch")<br><span class="sub">└ 4 lines in 1 meeting</span></div></div>
-            <div class="step" id="s2"><i class="dot"></i><div>On Tue 14 Oct (11:30, Teams) you agreed to move the launch to Friday <span class="ts-l">02:14</span>. Marco will send the new timeline tonight <span class="ts-l">02:31</span>.</div></div>
-          </div>
-        </div>
-        <img class="panel2" src="assets/panel-rec.png" width="760" height="972" alt="The Overheard menu bar panel while recording a Google Meet call">
-      </div>
+      <p class="req">Apple Silicon · macOS 14.2+ · Local transcription on macOS 15+</p>
+      <p class="req"><a href="#homebrew">Install with Homebrew</a> &nbsp;·&nbsp; <a href="https://github.com/anonbeat1/overheard">View on GitHub</a></p>
     </div>
+    <a class="preview" href="#film" aria-label="Watch Overheard record and transcribe a meeting">
+      <img src="assets/panel-rec.png" width="760" height="972" fetchpriority="high" alt="Overheard recording a Google Meet call from the menu bar">
+    </a>
   </div>
-  <div class="stage-fade"></div>
 </section>
 
 <!-- PILLARS -->
 <section class="pillars">
   <div class="wrap">
     <div class="pgrid">
-      <div class="pl rv">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="7" width="16" height="12" rx="4"/><path d="M12 3v4M9 13h.01M15 13h.01M3 3l18 18"/></svg></div>
+      <div class="pl">
         <h3>No bot in your call</h3>
-        <p>Overheard records from your Mac's own audio. Nobody sees a notetaker join the grid, and nothing gets installed in the call.</p>
+        <p>Overheard records from your Mac's own audio. Tell everyone before recording and get permission first.</p>
       </div>
-      <div class="pl rv d1">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></div>
-        <h3>Answerable from Claude</h3>
+      <div class="pl">
+        <h3>Search across calls</h3>
         <p>A built-in MCP server lets Claude Code, Claude Desktop and Codex search your meetings and quote the exact minute.</p>
       </div>
-      <div class="pl rv d2">
-        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
-        <h3>Yours, free, local if you want</h3>
-        <p>Plain files in ~/Meetings, transcription that can run fully on-device, MIT licensed. No account, no subscription.</p>
+      <div class="pl">
+        <h3>One folder per meeting</h3>
+        <p>Read your transcript in any editor or save it automatically to Obsidian. Local transcription needs no account.</p>
       </div>
     </div>
   </div>
@@ -604,12 +544,11 @@ footer nav { display: flex; gap: 22px; }
 <!-- FILM -->
 <section class="s film" id="film">
   <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">40 seconds · works with sound off</span>
-      <h2 class="d" style="margin-top:16px">See it in action.</h2>
+    <div>
+      <h2 class="d" style="margin-top:16px">From call to notes in 39 seconds</h2>
     </div>
-    <div class="film-frame rv d1">
-      <video src="overheard.mp4" poster="assets/poster.jpg" controls playsinline preload="none" muted></video>
+    <div class="film-frame">
+      <video src="overheard.mp4" poster="transcript.jpg" aria-label="Overheard recording, transcription and search demo" controls playsinline preload="none" muted></video>
     </div>
   </div>
 </section>
@@ -617,40 +556,46 @@ footer nav { display: flex; gap: 22px; }
 <!-- ASK -->
 <section class="s claude glow-bg glow-r" id="claude">
   <div class="wrap">
-    <div class="rv">
-      <span class="eyebrow">Ask Claude</span>
-      <h2 class="d" style="margin-top:18px">Ask your meetings <span class="coral">anything.</span></h2>
-      <p class="lead">Every answer comes from your own transcripts, with the meeting, the date and the minute — so you can click and hear it again.</p>
+    <div>
+      <h2 class="d" style="margin-top:18px">Ask Claude or Codex</h2>
+      <p class="lead">Ask what changed between calls. Get a quote with a date and a timestamp, then replay it in Overheard.</p>
+    </div>
+    <div class="card term">
+      <div class="term-bar"><i></i><i></i><i></i><span>claude — ~/projects/acme</span></div>
+      <div class="term-body">
+        <div class="q"><span id="typed"></span><noscript>What did we decide about the Acme launch?</noscript><span class="caret" id="caret"></span></div>
+        <div class="step" id="s1"><i class="dot"></i><div>overheard · search_meetings("Acme launch")<br><span class="sub">└ 4 lines in 1 meeting</span></div></div>
+        <div class="step" id="s2"><i class="dot"></i><div>On Tue 14 Oct (11:30, Teams) you agreed to move the launch to Friday <span class="ts-l">02:14</span>. Marco will send the new timeline tonight <span class="ts-l">02:31</span>.</div></div>
+      </div>
     </div>
     <div class="asks">
-      <div class="card ask rv">
+      <div class="card ask">
         <div class="qq">what was I asked to do this week?</div>
         <div class="meta"><i></i>overheard · list_action_items</div>
         <div class="ans">Two things, from two meetings.<br><b>Acme weekly</b> · today — tell the client the launch moved to Friday <span class="ts-l">02:19</span><br><b>1:1 with Lena</b> · yesterday — send Lena the hiring notes <span class="ts-l">08:42</span></div>
       </div>
-      <div class="card ask rv d1">
+      <div class="card ask">
         <div class="qq">draft the follow-up email for the Acme call</div>
         <div class="meta"><i></i>overheard · get_meeting("Acme weekly")</div>
         <div class="ans"><b>Subject: Acme launch — new date</b><br>Hi all, quick recap: we're moving the launch from Wednesday to Friday so QA can fix two checkout blockers. Marco will share the updated timeline tonight…</div>
       </div>
-      <div class="card ask rv d2">
+      <div class="card ask">
         <div class="qq">which meetings talked about the budget?</div>
         <div class="meta"><i></i>overheard · search_meetings("budget")</div>
         <div class="ans">Two meetings.<br><b>Q4 planning</b> · 13 Oct — split between ads and events <span class="ts-l">06:40</span><br><b>Acme weekly</b> · 14 Oct — launch costs stay on budget <span class="ts-l">05:12</span></div>
       </div>
     </div>
-    <div class="tools rv d2">
+    <div class="tools">
       <span><b>list</b>_meetings</span><span><b>search</b>_meetings</span><span><b>get</b>_meeting</span><span><b>list</b>_action_items</span><span><b>start</b>_recording</span><span><b>complete</b>_action_item</span>
     </div>
-    <p class="clients rv d2">One click in Settings: <b style="color:var(--fg);font-weight:600">Connect to Claude</b>. Actions like starting a recording are off until you allow them.</p>
+    <p class="clients"><a href="blog/ask-claude-about-your-meetings/">Connect Claude or Codex via MCP</a>. Actions like starting a recording are off by default.</p>
   </div>
 </section>
 
 <!-- NO BOT -->
 <section class="s glow-bg glow-l" id="how">
   <div class="wrap split">
-    <div class="s-head rv">
-      <span class="eyebrow">Record</span>
+    <div class="s-head">
       <h2 class="d">Who invited <span class="coral">the bot?</span></h2>
       <p class="lead">Nobody. Overheard records the call right from your Mac — system audio through Core Audio process taps, your voice on its own track. No virtual audio driver, no awkward notetaker in the grid.</p>
       <ul class="ticks">
@@ -659,7 +604,7 @@ footer nav { display: flex; gap: 22px; }
         <li><span><b>Survives AirPods</b> connecting mid-call and sample-rate switches.</span></li>
       </ul>
     </div>
-    <div class="rv d1">
+    <div>
       <div class="card call" id="call">
         <div class="tile talk"><div class="av" style="background:linear-gradient(135deg,#3AA0FF,#1565C0)">L</div><span class="nm">Lena</span></div>
         <div class="tile"><div class="av" style="background:linear-gradient(135deg,#FF7A45,#D7263D)">M</div><span class="nm">Marco</span></div>
@@ -683,8 +628,7 @@ footer nav { display: flex; gap: 22px; }
 <!-- TRANSCRIPT + SUMMARY -->
 <section class="s glow-bg glow-r">
   <div class="wrap split rev">
-    <div class="s-head rv">
-      <span class="eyebrow">Transcribe &amp; summarize</span>
+    <div class="s-head">
       <h2 class="d">Every word. <span class="coral">Every decision.</span></h2>
       <p class="lead">Speakers and timestamps on every line, then a summary with decisions and action items you can tick off — with the moments you bookmarked.</p>
       <ul class="ticks">
@@ -693,7 +637,7 @@ footer nav { display: flex; gap: 22px; }
         <li><span><b>Calendar-aware</b>: meetings get their real title and attendees.</span></li>
       </ul>
     </div>
-    <div class="stack rv d1">
+    <div class="stack">
       <div class="card ts-card" id="ts">
         <div class="ts-head">
           <img src="assets/icon-tile.svg" width="34" height="34" alt="">
@@ -726,40 +670,39 @@ footer nav { display: flex; gap: 22px; }
 <!-- FEATURES -->
 <section class="s" id="features">
   <div class="wrap">
-    <div class="rv" style="max-width:760px">
-      <span class="eyebrow">And the small things</span>
+    <div style="max-width:760px">
       <h2 class="d" style="margin-top:16px">Small app. <span class="dim">Everything you need.</span></h2>
     </div>
     <div class="bento">
-      <div class="b b-4 b-wide rv">
+      <div class="b b-4 b-wide">
         <div class="apps"><span class="app"><i style="background:#00AC47"></i>Google Meet</span><span class="app"><i style="background:#5B5FC7"></i>Teams</span><span class="app"><i style="background:#E01E5A"></i>Slack</span><span class="app"><i style="background:#FF6A5F"></i>overheard://toggle</span></div>
         <h3>Starts when the call starts</h3>
         <p>It notices when a meeting app grabs the mic and starts recording. Or one click, or a URL from your own automations.</p>
       </div>
-      <div class="b b-2 rv d1">
+      <div class="b b-2">
         <div class="kbd"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>M</kbd></div>
         <h3>Bookmark the moment</h3>
         <p>From any app, without leaving the call.</p>
       </div>
-      <div class="b b-2 rv">
+      <div class="b b-2">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div>
         <h3>Chat inside the app</h3>
         <p>Ask all your meetings at once, or just one — no terminal needed.</p>
       </div>
-      <div class="b b-2 rv d1">
+      <div class="b b-2">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6M12 3v12M7 8l5-5 5 5"/></svg></div>
         <h3>Import anything</h3>
         <p>Audio, video, YouTube links and podcasts get transcribed too.</p>
       </div>
-      <div class="b b-2 rv d2">
+      <div class="b b-2">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5zM14 3v5h5M9 13h6M9 17h4"/></svg></div>
         <h3>Notes where you keep them</h3>
         <p>PDF, or Markdown with frontmatter for Obsidian, Logseq or Notion.</p>
       </div>
-      <div class="b b-wide rv" style="grid-column: 1 / -1">
+      <div class="b b-wide" style="grid-column: 1 / -1">
         <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8a4 4 0 0 1-1 10H7zM12 11v5M9.5 13.5 12 11l2.5 2.5"/></svg></div>
         <h3>Free up your Mac</h3>
-        <p>Back up to Dropbox or Google Drive in one click. Audio leaves your Mac only once it's verified. <a href="cloud-storage/">How it works</a></p>
+        <p>Back up to Dropbox or Google Drive in one click. Reclaim disk space after Overheard verifies the upload. <a href="cloud-storage/">How it works</a></p>
       </div>
     </div>
   </div>
@@ -768,33 +711,28 @@ footer nav { display: flex; gap: 22px; }
 <!-- PRIVACY -->
 <section class="s glow-bg glow-l" id="privacy">
   <div class="wrap">
-    <div class="rv" style="max-width:780px">
-      <span class="eyebrow">Your data, your call</span>
+    <div style="max-width:780px">
       <h2 class="d" style="margin-top:16px">Cloud or <span class="coral">fully local.</span></h2>
-      <p class="lead" style="margin-top:22px">Pick where the transcription happens. If audio must never leave the machine, it doesn't.</p>
+      <p class="lead" style="margin-top:22px">Choose where to transcribe. Cloud backups and external AI assistants are separate options.</p>
       <p style="margin-top:12px"><a href="privacy/">Read the Overheard Privacy Policy</a></p>
     </div>
     <div class="engines">
-      <div class="eng-card rv">
-        <span class="lab">Cloud</span>
+      <div class="eng-card">
         <h3>ElevenLabs Scribe</h3>
-        <p>The best accuracy, in many languages. Bring your own API key; audio is sent only when you choose this engine.</p>
+        <p>Choose ElevenLabs to send audio to its cloud for transcription. Bring your own API key. Usage charges may apply.</p>
       </div>
-      <div class="eng-card local rv d1">
-        <span class="lab" style="color:var(--coral-2)">On this Mac</span>
-        <h3>Cohere Transcribe on your GPU</h3>
-        <p>Runs entirely on Apple Silicon with on-device speaker diarization. Nothing leaves your Mac. Needs macOS 15.</p>
+      <div class="eng-card local">
+        <h3>Cohere Transcribe 2</h3>
+        <p>On macOS 15+, choose Nano or 2B for local transcription and speaker labels. Audio processing runs on your Mac.</p>
       </div>
     </div>
     <div class="ai-row">
-      <div class="eng-card rv">
-        <span class="lab">Summaries &amp; chat</span>
+      <div class="eng-card">
         <h3>Use the AI you already have.</h3>
-        <p>Claude Code, Codex or Apple Intelligence — switch in Settings. No new account, no extra keys.</p>
+        <p>Use Apple Intelligence on supported Macs. Claude Code and Codex can send transcript text to their providers and may require a paid plan.</p>
         <div class="seg" id="seg"><span class="on">Claude</span><span>Codex</span><span>Apple</span></div>
       </div>
-      <div class="eng-card rv d1">
-        <span class="lab">Plain files</span>
+      <div class="eng-card">
         <h3>Everything in ~/Meetings.</h3>
 <div class="tree"><b>~/Meetings/2026-10-14_113035/</b>
   recording.wav   <em>call audio</em>
@@ -807,56 +745,53 @@ footer nav { display: flex; gap: 22px; }
   </div>
 </section>
 
+<section class="s" id="guides">
+  <div class="wrap">
+    <h2 class="d">Make the notes yours</h2>
+    <div class="guides">
+      <p>Start with a <a href="blog/record-zoom-meeting-on-mac/">Zoom call</a> or <a href="blog/record-google-meet-on-mac/">Google Meet</a>. Check both voices before your first full recording.</p>
+      <p><a href="blog/cohere-transcribe-2-nano-vs-2b-mac/">Compare Nano and 2B on Apple Silicon</a> using the same two-speaker sample and a repeatable timing test.</p>
+      <p><a href="blog/obsidian-meeting-notes/">Save meeting notes to Obsidian automatically</a> or <a href="cloud-storage/">back up the recordings to your own storage</a>.</p>
+    </div>
+  </div>
+</section>
+
 <!-- COMPARE -->
 <section class="s" id="compare">
   <div class="wrap">
-    <div class="rv" style="max-width:820px">
-      <span class="eyebrow">Why Overheard</span>
-      <h2 class="d" style="margin-top:16px">Not another notetaker <span class="coral">subscription.</span></h2>
+    <div style="max-width:820px">
+      <h2 class="d" style="margin-top:16px">Compare meeting recorders</h2>
     </div>
-    <div class="rv d1" style="overflow-x:auto">
-      <table class="cmp">
-        <thead><tr><th></th><th class="us"><img src="assets/icon-tile.svg" width="22" height="22" alt="">Overheard</th><th>Typical AI notetakers</th></tr></thead>
-        <tbody>
-          <tr><th>A bot joins your call</th><td class="us"><span>Never</span></td><td>Often</td></tr>
-          <tr><th>Account &amp; subscription</th><td class="us"><span>None — free, MIT</span></td><td>Required, monthly</td></tr>
-          <tr><th>Where recordings live</th><td class="us"><span>Plain files on your Mac</span></td><td>Their cloud</td></tr>
-          <tr><th>Fully offline transcription</th><td class="us"><span>Yes, on Apple Silicon</span></td><td>Rarely</td></tr>
-          <tr><th>Ask from Claude Code or Codex</th><td class="us"><span>Built-in MCP server</span></td><td>Rarely</td></tr>
-          <tr><th>Source code</th><td class="us"><span>Open, on GitHub</span></td><td>Closed</td></tr>
-        </tbody>
-      </table>
+    <div class="guides">
+      <p>Want to keep the original audio and search a transcript on your Mac? Compare Overheard with <a href="compare/granola/">Granola</a>, <a href="compare/otter/">Otter.ai</a> and <a href="compare/fireflies/">Fireflies</a> for bot-free recording, storage and pricing.</p>
+      <p>For local transcription, see how <a href="compare/anarlog/">Anarlog</a>, <a href="compare/meetily/">Meetily</a>, <a href="compare/macwhisper/">MacWhisper</a> and <a href="compare/biscotti/">Biscotti</a> handle audio, speaker labels and exports.</p>
+      <p><a href="compare/">Compare all eight apps side by side</a></p>
     </div>
-    <p class="clients rv d2" style="text-align:left">Comparing with a specific app? <a href="compare/granola/" style="color:var(--coral-2)">Overheard vs Granola</a> · <a href="compare/meetily/" style="color:var(--coral-2)">Overheard vs Meetily</a></p>
   </div>
 </section>
 
 <!-- GET STARTED -->
 <section class="s glow-bg glow-r" id="start">
   <div class="wrap">
-    <div class="rv" style="max-width:780px">
-      <span class="eyebrow">Get started</span>
-      <h2 class="d" style="margin-top:16px">Recording in <span class="coral">two minutes.</span></h2>
+    <div style="max-width:780px">
+      <h2 class="d" style="margin-top:16px">Install on your Mac</h2>
     </div>
     <div class="steps">
-      <div class="stp rv">
-        <span class="n">01</span>
+      <div class="stp">
         <h3>Download</h3>
-        <p>Grab the <b>.dmg</b> from GitHub Releases and drag Overheard to Applications. Grant mic and audio access on the first call.</p>
+        <p>Open the <a href="https://github.com/anonbeat1/overheard/releases/latest">DMG from GitHub Releases</a> and drag Overheard to Applications. Open it and grant microphone and audio access when prompted.</p>
       </div>
-      <div class="stp rv d1">
-        <span class="n">02</span>
+      <div class="stp">
         <h3>Pick transcription</h3>
-        <p>Paste an <b>ElevenLabs</b> key, or choose <b>On this Mac</b> — about 2.5 GB of models, downloaded once (macOS 15).</p>
+        <p>On macOS 15+, choose <b>On this Mac</b> and download Nano (~700 MB) or 2B (~2.5 GB). On macOS 14 (14.2+), use an ElevenLabs API key.</p>
       </div>
-      <div class="stp rv d2">
-        <span class="n">03</span>
-        <h3>Connect to Claude</h3>
-        <p>Optional. With Claude Code or Codex installed, click <b>Connect to Claude</b> in Settings. That's it.</p>
+      <div class="stp">
+        <h3>Try a test call</h3>
+        <p>Start a recording from the menu bar, say a few words, then stop. Open the transcript and click a line to hear it again.</p>
       </div>
     </div>
-    <div class="code rv d2">
-      <button class="copy" id="copy" type="button">Copy</button>
+    <div class="code" id="homebrew">
+      <button class="copy" id="copy" type="button" aria-label="Copy Homebrew command">Copy</button>
 <div id="src"><span class="c"># with Homebrew</span>
 <span class="pr">$ </span>brew install --cask anonbeat1/tap/overheard
 
@@ -870,11 +805,10 @@ footer nav { display: flex; gap: 22px; }
 <!-- FAQ -->
 <section class="s" id="faq">
   <div class="wrap faq">
-    <div class="rv">
-      <span class="eyebrow">FAQ</span>
-      <h2 class="d" style="margin-top:16px">Frequently asked questions</h2>
+    <div>
+      <h2 class="d" style="margin-top:16px">Common questions</h2>
     </div>
-    <div class="rv d1">
+    <div>
       <details open><summary>Is Overheard free?</summary><p>Recording and on-device transcription are free. Overheard uses the MIT license. If you choose cloud transcription, ElevenLabs bills you through your own account.</p></details>
       <details><summary>Do I need Claude to record or transcribe meetings?</summary><p>You can record and transcribe without Claude. For summaries and chat, you can use Claude Code, Codex or Apple Intelligence.</p></details>
       <details><summary>Can I record Zoom or Webex on a Mac with Overheard?</summary><p>Yes. Overheard starts automatically for the Zoom and Webex Mac apps, as well as Google Meet, Microsoft Teams and Slack. For any other app that plays audio on your Mac, start a recording with one click.</p></details>
@@ -889,11 +823,11 @@ footer nav { display: flex; gap: 22px; }
 <!-- FINAL -->
 <section class="final">
   <div class="wrap">
-    <img class="icon rv" src="assets/icon-tile.svg" width="140" height="140" alt="Overheard app icon">
-    <h2 class="d rv d1">Download Overheard for Mac</h2>
-    <p class="lead rv d2">Overheard is free and open source for macOS.</p>
-    <div class="cta-row rv d3">
-      <a class="btn btn-primary" href="https://github.com/anonbeat1/overheard/releases/latest">
+    <img class="icon" src="assets/icon-tile.svg" width="140" height="140" alt="Overheard app icon">
+    <h2 class="d">Get Overheard</h2>
+    <p class="lead">Overheard is free and open source for macOS.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.97-3.46-1.07-1.57-2.74-1.78-3.33-1.8-1.42-.15-2.77.83-3.49.83-.72 0-1.83-.81-3-.79-1.55.02-2.97.9-3.77 2.28-1.6 2.79-.41 6.92 1.15 9.18.76 1.11 1.67 2.35 2.86 2.31 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.13 2.77-2.24.87-1.28 1.23-2.52 1.25-2.59-.03-.01-2.4-.92-2.42-3.65l.06-.05zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.09 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
         Download for Mac
       </a>
@@ -902,7 +836,7 @@ footer nav { display: flex; gap: 22px; }
         Star on GitHub
       </a>
     </div>
-    <p class="req rv d3">Apple Silicon · macOS 14.2 or later · on-device transcription needs macOS 15</p>
+    <p class="req">Apple Silicon · macOS 14.2 or later · on-device transcription needs macOS 15</p>
   </div>
 </section>
 
@@ -915,7 +849,7 @@ footer nav { display: flex; gap: 22px; }
       Please record responsibly: recording people may require their consent. Tell participants you are recording.<br>
       Not affiliated with Anthropic, OpenAI, Google, Microsoft, Slack or ElevenLabs. MIT © 2026 Gabriele Spilotri Cavaiola.
       <a href="https://launchnest.io/p/overheard" target="_blank" rel="noopener" style="display:block;margin-top:16px;width:fit-content">
-        <img src="https://launchnest.io/badge/overheard.svg?variant=featured" alt="Overheard on LaunchNest" width="220" height="56" />
+        <img src="https://launchnest.io/badge/overheard.svg?variant=featured" loading="lazy" alt="Overheard on LaunchNest" width="220" height="56" />
       </a>
     </div>
     <nav>
@@ -931,18 +865,14 @@ footer nav { display: flex; gap: 22px; }
 
 <script>
 (() => {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;  const nav = document.getElementById('nav');
-  const stage = document.getElementById('stage');
-
-  // Nav background + hero product shot flattening on scroll
-  const onScroll = () => {
-    const y = scrollY;
-    nav.classList.toggle('solid', y > 20);
-    if (reduce) return;
-    const p = Math.min(y / 520, 1);
-    stage.style.setProperty('--tilt', (20 - 20 * p) + 'deg');
-    stage.style.setProperty('--sc', (.94 + .06 * p).toFixed(3));
-  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('solid', scrollY > 20);
+  document.querySelectorAll('a[href="#film"]').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('#film video').play().catch(() => {});
+    });
+  });
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -955,17 +885,23 @@ footer nav { display: flex; gap: 22px; }
   const io = new IntersectionObserver(entries => entries.forEach(e => {
     if (!e.isIntersecting) return;
     e.target.classList.add('in');
-    scenes[e.target.id]?.(e.target);
+    if (!reduce) scenes[e.target.id]?.(e.target);
     io.unobserve(e.target);
-  }), { threshold: .3 });
-  document.querySelectorAll('.rv, #call, #ts, #sum, #seg').forEach(el => io.observe(el));
+  }), { threshold: .05 });
+  document.querySelectorAll('#call, #ts, #sum, #seg').forEach(el => io.observe(el));
 
-  setTimeout(typeQuestion, 700);
+  typeQuestion();
 
   const copy = document.getElementById('copy');
-  copy.addEventListener('click', () => {
+  copy.addEventListener('click', async () => {
     const cmd = 'brew install --cask anonbeat1/tap/overheard';
-    navigator.clipboard?.writeText(cmd).then(() => { copy.textContent = 'Copied'; setTimeout(() => copy.textContent = 'Copy', 1600); });
+    try {
+      await navigator.clipboard.writeText(cmd);
+      copy.textContent = 'Copied';
+    } catch {
+      copy.textContent = 'Copy manually';
+    }
+    setTimeout(() => copy.textContent = 'Copy', 2400);
   });
 
   function typeQuestion() {

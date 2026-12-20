@@ -1,0 +1,15 @@
+button[aria-haspopup="dialog"] { border: 0; font-family: inherit; cursor: pointer; }
+.save-mac {
+  width: min(390px, 92vw); margin: auto; padding: 24px; border: 0;
+  background: #19191b; color: var(--fg); border-radius: 20px; font-size: 16px;
+}
+.save-mac::backdrop { background: rgb(0 0 0 / 75%); }
+.save-mac h2 { font-size: 26px; letter-spacing: -.03em; }
+.save-mac p { color: var(--dim); margin: 14px 0; }
+.save-mac input { width: 100%; background: var(--bg); color: inherit; font: inherit; padding: 10px 8px; border: 0; }
+.save-mac div { display: flex; gap: 12px; margin-top: 16px; }
+.save-mac button { font: inherit; font-weight: 600; cursor: pointer; min-height: 44px; border: 0; }
+.save-mac div button { background: var(--coral); color: #160a0a; border-radius: 30px; flex: 1; }
+.save-mac .share-link { background: var(--fg); }
+.save-mac form button { float: right; width: 44px; font-size: 26px; background: transparent; color: inherit; margin: -6px -12px 0 0; }
+.save-mac a { color: var(--coral-2); text-decoration: underline; text-underline-offset: 3px; }

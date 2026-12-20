@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cohere Transcribe 2 Nano vs 2B on a Mac | Overheard</title>
+<meta name="description" content="We timed both models on a 72-second synthetic call with two voices on an M5 Pro. See the timings, transcripts and script to repeat the test.">
+<meta name="author" content="Overheard">
+<link rel="canonical" href="https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Cohere Transcribe 2 Nano vs 2B on a Mac", "description": "We timed both models on a 72-second synthetic call with two voices on an M5 Pro. See the timings, transcripts and script to repeat the test.", "url": "https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/", "mainEntityOfPage": "https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://getoverheard.dev/assets/poster.jpg", "author": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}, "publisher": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cohere Transcribe 2 Nano vs 2B on a Mac | Overheard">
+<meta property="og:description" content="We timed both models on a 72-second synthetic call with two voices on an M5 Pro. See the timings, transcripts and script to repeat the test.">
+<meta property="og:url" content="https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/">
+<meta property="og:image" content="https://getoverheard.dev/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../../assets/icon-tile.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Overheard blog" href="../feed.xml">
+<link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="../../assets/save-for-mac.css">
+<script defer src="../../assets/save-for-mac.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="../../"><img src="../../assets/icon-tile.svg" alt="">Overheard</a>
+  <nav>
+    <a href="../" aria-current="page">Blog</a>
+    <a href="../../compare/">Compare</a>
+    <a class="hide-s" href="https://github.com/anonbeat1/overheard">GitHub</a>
+  </nav>
+  <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download</a>
+</header>
+
+<main class="wrap">
+<article>
+  <h1>Cohere Transcribe 2 Nano vs 2B on a Mac</h1>
+  <p class="meta">December 20, 2026 · Local transcription</p>
+
+  <p class="lead">On one Apple M5 Pro, Nano finished a 72.46-second sample in 4.30 seconds and 2B in 4.75 seconds. Both recognized the release date and all three names. If you are choosing between them, the download size may matter more than those 450 milliseconds.</p>
+
+  <h2>One short call, six timed runs</h2>
+  <p>This test used Overheard’s local transcription engine on a Mac with 48 GB of unified memory and macOS 27.2.1. Each run started a new process. The timer covered reading the audio, separating speakers, loading the model, transcribing and printing Markdown. It excluded model downloads, speech synthesis and summarization.</p>
+  <div class="tbl"><table>
+    <thead><tr><th scope="col">Model</th><th scope="col">Download*</th><th scope="col">Three runs (seconds)</th><th scope="col">Median</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Nano (450M)</th><td>~700 MB</td><td>4.34, 4.30, 4.22</td><td>4.30 s</td></tr>
+      <tr><th scope="row">2B</th><td>~2.5 GB</td><td>4.71, 4.75, 4.91</td><td>4.75 s</td></tr>
+    </tbody>
+  </table></div>
+  <p>*These are the approximate download sizes shown in Overheard. Neither number measures peak memory use.</p>
+
+  <h2>What did the models miss?</h2>
+  <p>The script makes eight alternating turns with the macOS Samantha and Daniel voices at 165 words per minute. The speakers discuss moving a launch from Wednesday to Friday. Each model detected two speakers and eight turns. Here is a line from the Nano warm-up transcript.</p>
+  <blockquote><p><strong>[00:46] Speaker 2</strong> I can do that after lunch. Please ask Priya to send me the new screenshots before noon. We also need a short video for the release notes.</p></blockquote>
+  <p>Each timed run scored one edit in 218 reference words (0.46% word error rate). In both warm-up transcripts, the reference “tomorrow at ten” appeared as “tomorrow at 10”. The scorer ignores case, speaker labels, timestamps and most punctuation, but counts a spelled-out number and a digit as different words.</p>
+  <p>That is an easy test. It uses a single clean English track, short pauses and no overlapping voices. It cannot tell you how either model will handle accents, interruptions, an hour of speech or a separate microphone track. Avoid extrapolating these timings to long calls.</p>
+
+  <h2>Repeat the measurement</h2>
+  <p>Use an Apple Silicon Mac with macOS 15 or later, the <a href="https://github.com/anonbeat1/overheard#build-from-source">project build prerequisites</a>, Python 3 and FFmpeg. The <a href="https://github.com/anonbeat1/overheard/blob/main/scripts/benchmark-transcription.py">benchmark script</a> includes every line of dialogue. It generates temporary audio on your machine and never reads your meeting library.</p>
+  <p>From the repository root, build the release transcriber and prepare both models. The build script installs the command-line tool in your user account. Allow space for both model downloads.</p>
+<pre><code>./Transcriber/build.sh
+Transcriber/.build/release/meeting-transcriber --prepare --model nano
+Transcriber/.build/release/meeting-transcriber --prepare --model 2b
+python3 scripts/benchmark-transcription.py</code></pre>
+  <p>The test uses English with verbatim mode and word timestamps. It warms each model once, then alternates the order across three measured pairs. The clock stops before text scoring. The output includes the two warm-up transcripts and individual timings. Voice versions and background activity can change the results.</p>
+  <h2>Choose a model</h2>
+  <p>In <strong>Settings → Transcription</strong>, select <strong>On this Mac (Cohere)</strong>. Choose Nano for a smaller download. To check whether 2B is worth the space, try both on the same short recording you can use with permission. Check names, amounts, dates and who agreed to each task before trusting a summary.</p>
+  <p>Next, <a href="../record-zoom-meeting-on-mac/">test a Zoom recording</a> or <a href="../obsidian-meeting-notes/">send the transcript to Obsidian</a>.</p>
+
+  <div class="cta">
+    <img src="../../assets/icon-tile.svg" alt="">
+    <div><h3>Try Overheard</h3><p>Free for Apple Silicon Macs. Local transcription requires macOS 15 or later.</p></div>
+    <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download for Mac</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gabriele Spilotri Cavaiola · MIT</span>
+    <span><a href="../feed.xml">RSS</a> · <a href="https://github.com/anonbeat1/overheard">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>

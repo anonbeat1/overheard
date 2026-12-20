@@ -11,12 +11,15 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="Record Mac System Audio Without BlackHole | Overheard">
 <meta property="og:description" content="How Overheard records Mac system audio with Core Audio process taps, plus fixes for AirPods sample rates, deadlocks and Bluetooth device changes.">
+<meta property="og:url" content="https://getoverheard.dev/blog/system-audio-without-a-virtual-driver/">
 <meta property="og:image" content="https://getoverheard.dev/assets/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="../../assets/icon-tile.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Overheard blog" href="../feed.xml">
 <link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="../../assets/save-for-mac.css">
+<script defer src="../../assets/save-for-mac.js"></script>
 </head>
 <body>
 
@@ -27,7 +30,7 @@
     <a href="../../compare/">Compare</a>
     <a class="hide-s" href="https://github.com/anonbeat1/overheard">GitHub</a>
   </nav>
-  <a class="dl" href="https://github.com/anonbeat1/overheard/releases/latest">Download</a>
+  <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download</a>
 </header>
 
 <main class="wrap">
@@ -182,7 +185,7 @@ try getProp(aggregateID, kAudioDevicePropertyNominalSampleRate, &amp;deviceRate)
       <h3>Overheard</h3>
       <p>Records your calls from the menu bar, transcribes them on your Mac, and makes them answerable from Claude. Free and open source.</p>
     </div>
-    <a class="dl" href="https://getoverheard.dev">Get Overheard</a>
+    <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download for Mac</a>
   </div>
 </article>
 </main>
