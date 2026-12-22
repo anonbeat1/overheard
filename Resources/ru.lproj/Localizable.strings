@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Требуются модели распознавания (~700 МБ, один раз)";
 "Testo pulito" = "Чистый текст";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Быстрая и лёгкая (450M параметров, ~700 МБ). Идеально для 8 ГБ ОЗУ.";
+"Ignora le chiacchiere" = "Пропускать болтовню";
+"Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo." = "В резюме не попадают приветствия и личные разговоры, если они не касаются работы. Расшифровка остаётся полной.";
+"Istruzioni per il riassunto" = "Инструкции для резюме";
+"Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri." = "Необязательно, например на каком проекте сосредоточиться. Не более 500 символов.";
+"Non disponibile con Apple Intelligence" = "Недоступно с Apple Intelligence";

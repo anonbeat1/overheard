@@ -80,6 +80,8 @@ struct SettingsView: View {
     @AppStorage("ai.engine") private var aiEngine = "claude"
     @State private var aiTools: [String]?
     @AppStorage("speakers.autoName") private var autoNames = true
+    @AppStorage("summary.focus") private var skipChitChat = true
+    @AppStorage("summary.instructions") private var summaryInstructions = ""
     @AppStorage("dock.visible") private var dockVisible = false
     @AppStorage("autoStop.seconds") private var autoStop = 30
     @State private var calendarDenied = false
@@ -272,6 +274,20 @@ struct SettingsView: View {
                 Divider().overlay(Color.white.opacity(0.1))
                 row("Nomi dei parlanti automatici", "Con il riassunto, l'AI sostituisce \"Parlante N\" col nome quando nel discorso è chiaro (si presenta o viene chiamato per nome)", $autoNames)
                     .disabled(!summaryAuto)
+                Divider().overlay(Color.white.opacity(0.1))
+                // non dipendono da summaryAuto: valgono anche per "Genera riassunto"
+                row("Ignora le chiacchiere", aiEngine == "apple" ? "Non disponibile con Apple Intelligence"
+                    : "Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo.", $skipChitChat)
+                    .disabled(aiEngine == "apple")
+                Text("Istruzioni per il riassunto")
+                TextEditor(text: $summaryInstructions.onSet { if $0.count > Summarizer.customLimit { summaryInstructions = String($0.prefix(Summarizer.customLimit)) } })
+                    .font(.callout)
+                    .frame(height: 60)
+                    .scrollContentBackground(.hidden)
+                    .padding(4)
+                    .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 8))
+                Text("Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri.")
+                    .font(.caption).foregroundStyle(.white.opacity(0.5))
                 Divider().overlay(Color.white.opacity(0.1))
                 row("Mostra nel Dock", "Icona nel Dock e barra dei menu, oltre all'icona in alto", $dockVisible.onSet { _ in
                     MainActor.assumeIsolated { AppDelegate.applyDock() }

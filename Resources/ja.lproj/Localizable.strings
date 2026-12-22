@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "文字起こしモデルが必要です（約 700 MB、初回のみ）";
 "Testo pulito" = "クリーンテキスト";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "高速・軽量（450M パラメータ、約 700 MB）。8 GB RAM の Mac に最適です。";
+"Ignora le chiacchiere" = "雑談を省く";
+"Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo." = "仕事に関係しない挨拶や私的な会話は要約に含めません。文字起こしはそのまま残ります。";
+"Istruzioni per il riassunto" = "要約への指示";
+"Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri." = "任意です。例：どのプロジェクトに重点を置くか。500文字まで。";
+"Non disponibile con Apple Intelligence" = "Apple Intelligenceでは利用できません";

@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "需要下载转录模型（~700 MB，仅需一次）";
 "Testo pulito" = "纯净文本";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "快速轻量（450M 参数，~700 MB），适合 8 GB 内存设备。";
+"Ignora le chiacchiere" = "忽略闲聊";
+"Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo." = "摘要会略去与工作无关的寒暄和私人话题。转录文本保持完整。";
+"Istruzioni per il riassunto" = "摘要说明";
+"Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri." = "可选，例如应重点关注哪个项目。最多 500 个字符。";
+"Non disponibile con Apple Intelligence" = "使用 Apple Intelligence 时不可用";
