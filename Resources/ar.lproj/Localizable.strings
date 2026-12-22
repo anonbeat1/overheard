@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "نماذج النسخ مطلوبة (~700 ميجابايت، مرة واحدة)";
 "Testo pulito" = "نص منقّح";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "سريع وخفيف (450M معلمة، ~700 ميجابايت). مثالي لذاكرة 8 جيجابايت.";
+"Ignora le chiacchiere" = "تجاهل الأحاديث الجانبية";
+"Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo." = "يستبعد الملخص المجاملات والأحاديث الشخصية ما لم تؤثر في العمل. ويبقى النص المفرَّغ كاملاً.";
+"Istruzioni per il riassunto" = "تعليمات الملخص";
+"Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri." = "اختيارية، مثل المشروع الذي يجب التركيز عليه. 500 حرف كحد أقصى.";
+"Non disponibile con Apple Intelligence" = "غير متاح مع Apple Intelligence";

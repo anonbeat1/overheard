@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Se necesitan los modelos de transcripción (~700 MB, una sola vez)";
 "Testo pulito" = "Texto limpio";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Rápido y ligero (450M parámetros, ~700 MB). Ideal con 8 GB de RAM.";
+"Ignora le chiacchiere" = "Omitir la charla informal";
+"Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo." = "El resumen deja fuera saludos y conversaciones personales, salvo que afecten al trabajo. La transcripción se mantiene completa.";
+"Istruzioni per il riassunto" = "Instrucciones para el resumen";
+"Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri." = "Opcionales, por ejemplo en qué proyecto centrarse. Máximo 500 caracteres.";
+"Non disponibile con Apple Intelligence" = "No disponible con Apple Intelligence";

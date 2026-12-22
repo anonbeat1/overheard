@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "ট্রান্সক্রিপশন মডেল প্রয়োজন (~700 MB, একবারই)";
 "Testo pulito" = "পরিষ্কার টেক্সট";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "দ্রুত ও হালকা (450M প্যারামিটার, ~700 MB)। 8 GB RAM-এর জন্য আদর্শ।";
+"Ignora le chiacchiere" = "খোশগল্প বাদ দিন";
+"Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo." = "কাজে প্রভাব না ফেললে কুশল বিনিময় ও ব্যক্তিগত কথা সারাংশে থাকে না। ট্রান্সক্রিপ্ট সম্পূর্ণ থাকে।";
+"Istruzioni per il riassunto" = "সারাংশের নির্দেশনা";
+"Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri." = "ঐচ্ছিক, যেমন কোন প্রকল্পে মনোযোগ দিতে হবে। সর্বোচ্চ ৫০০ অক্ষর।";
+"Non disponibile con Apple Intelligence" = "Apple Intelligence-এর সঙ্গে উপলব্ধ নয়";

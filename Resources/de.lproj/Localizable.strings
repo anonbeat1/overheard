@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Transkriptionsmodelle erforderlich (~700 MB, einmalig)";
 "Testo pulito" = "Bereinigter Text";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Schnell und leichtgewichtig (450M Parameter, ~700 MB). Ideal bei 8 GB RAM.";
+"Ignora le chiacchiere" = "Smalltalk auslassen";
+"Il riassunto lascia fuori convenevoli e discorsi personali, se non riguardano il lavoro. Il transcript resta completo." = "Die Zusammenfassung lässt Begrüßungen und private Gespräche weg, sofern sie die Arbeit nicht betreffen. Das Transkript bleibt vollständig.";
+"Istruzioni per il riassunto" = "Anweisungen für die Zusammenfassung";
+"Facoltative, ad esempio su quale progetto concentrarsi. Massimo 500 caratteri." = "Optional, zum Beispiel auf welches Projekt der Fokus liegen soll. Höchstens 500 Zeichen.";
+"Non disponibile con Apple Intelligence" = "Mit Apple Intelligence nicht verfügbar";

@@ -122,6 +122,27 @@ enum Summarizer {
     static var auto: Bool { UserDefaults.standard.object(forKey: "summary.auto") as? Bool ?? true }
     static var autoNames: Bool { UserDefaults.standard.object(forKey: "speakers.autoName") as? Bool ?? true }
 
+    static var skipChitChat: Bool { UserDefaults.standard.object(forKey: "summary.focus") as? Bool ?? true }
+    static var customInstructions: String { UserDefaults.standard.string(forKey: "summary.instructions") ?? "" }
+    /// Il modello di Apple ha poco contesto: il testo libero non può mangiarselo
+    static let customLimit = 500
+
+    /// Regole sul contenuto del verbale (filtro chiacchiere e preferenze dell'utente), "" se non ce ne sono
+    static func focusRules(skipChitChat: Bool, custom: String, marks: [String]) -> String {
+        var rules: [String] = []
+        if skipChitChat {
+            rules.append("""
+            Keep the minutes on the work topics of the meeting: leave small talk and personal chit-chat (weekend, holidays, jokes) out, \
+            unless it affects the work, such as an absence that moves a deadline. When in doubt, keep it. Keep every work topic, not only the main one.
+            """)
+            rules.append("If the meeting was only small talk, say so in one sentence instead of inventing a topic.")
+            if !marks.isEmpty { rules.append("Always keep what happened at the bookmarked times (\(marks.joined(separator: ", "))), even if it looks off topic.") }
+        }
+        let extra = String(custom.trimmingCharacters(in: .whitespacesAndNewlines).prefix(customLimit))
+        if !extra.isEmpty { rules.append("The user's preferences for the content (they never change the section headings or the reply format): \(extra)") }
+        return rules.joined(separator: "\n")
+    }
+
     static func runIfEnabled(_ dir: URL) async {
         guard auto else { return }
         _ = await run(dir)
@@ -156,6 +177,10 @@ enum Summarizer {
         Line before the minutes: TITLE: a 2-6 word title in \(Prefs.uiLanguageName) naming what the meeting was about (topic, client or project), no date, no app name.
 
         """ : ""
+        // niente filtro col modello di Apple: nelle prove, su una call di sole chiacchiere si inventava un meeting
+        let rules = focusRules(skipChitChat: skipChitChat && !apple, custom: customInstructions, marks: marks)
+        // vale per il verbale, non per NAMES: le presentazioni stanno spesso proprio nelle chiacchiere iniziali
+        let focus = rules.isEmpty ? "" : "For the minutes only (not for NAMES):\n\(rules)\n"
         let prompt = """
         \(naming)\(titling)Write the minutes of the meeting below in \(Prefs.uiLanguageName), as markdown, with exactly these sections:
         ## \(h[0])
@@ -165,7 +190,7 @@ enum Summarizer {
         ## \(h[2])
         - [ ] Person: concrete action (deadline, if mentioned)
         \(marks.isEmpty ? "" : "## \(h[3])\n- [mm:ss] why that moment matters (one per bookmarked moment)\n")
-        Reply with the markdown only, no preamble. "\(Prefs.myName)" is the user; "\(String(localized: "Parlante")) N" are unidentified voices.
+        \(focus)Reply with the markdown only, no preamble. "\(Prefs.myName)" is the user; "\(String(localized: "Parlante")) N" are unidentified voices.
 
         \(context)
         \(apple ? "" : md)
@@ -173,7 +198,7 @@ enum Summarizer {
         let out: String?
         if apple {
             do {
-                let body = try await AppleAI.condense(md, to: AppleAI.budget - prompt.count)
+                let body = try await AppleAI.condense(md, to: AppleAI.budget - prompt.count, rules: rules)
                 // il modello piccolo copia "Person:" dal formato e salta la riga TITLE: titolo con una domanda a parte
                 var text = try await AppleAI.complete(prompt + "Only list action items with a concrete action.\n\n" + body).replacingOccurrences(of: "- [ ] Person: ", with: "- [ ] ")
                 if !titling.isEmpty, !text.contains("TITLE:") {

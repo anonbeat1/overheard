@@ -35,11 +35,11 @@ enum AppleAI {
     }
 
     /// Transcript più lungo di `limit` → appunti pezzo per pezzo, ripetuto finché ci sta
-    static func condense(_ text: String, to limit: Int) async throws -> String {
+    static func condense(_ text: String, to limit: Int, rules: String = "") async throws -> String {
         var text = text
         while text.count > limit {
             var notes: [String] = []
-            for chunk in chunks(text, size: budget) {
+            for chunk in chunks(text, size: budget - rules.count) {
                 notes.append(try await complete("""
                 Notes on this part of a meeting transcript, in \(Prefs.uiLanguageName), as three short lists:
                 Discussed: topics, facts, numbers.
@@ -47,6 +47,7 @@ enum AppleAI {
                 To do: "Name: action (deadline)", only for concrete tasks someone takes on or is asked to do. \
                 Never list people who are only mentioned.
                 Keep people's names and [mm:ss] times. Write "none" for an empty list.
+                \(rules)
 
                 \(chunk)
                 """))
