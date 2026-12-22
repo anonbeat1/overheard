@@ -169,6 +169,7 @@ struct TranscriptView: View {
     @State private var bookmarks: [Double] = []
     @State private var onlyMarked = false
     @State private var attendees: [String] = []
+    @State private var calendarProposal: MeetingCalendar.Proposal?
 
     var startAt: Double?
     var series: [Meeting] = []              // riunioni della stessa serie (MeetingSeries), lei compresa
@@ -262,6 +263,27 @@ struct TranscriptView: View {
                 }
                 .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden).fixedSize()
                 .help("Cartella locale e cloud")
+            }
+
+            // call senza titolo: l'evento del calendario più probabile, da confermare
+            if let proposal = calendarProposal {
+                HStack(spacing: 10) {
+                    Image(systemName: "calendar").foregroundStyle(.orange)
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(proposal.title).font(.callout.weight(.semibold)).lineLimit(1)
+                        Text(proposal.confidence == .high ? LocalizedStringKey("Evento del calendario") : LocalizedStringKey("Forse è questo evento del calendario"))
+                            .font(.caption).foregroundStyle(.white.opacity(0.5))
+                        + Text(" · \(proposal.when)").font(.caption).foregroundStyle(.white.opacity(0.5))
+                    }
+                    Spacer()
+                    Button("Ignora") { MeetingCalendar.dismiss(meeting.url); calendarProposal = nil }
+                        .buttonStyle(.plain).foregroundStyle(.white.opacity(0.6))
+                    Button("Applica") { MeetingCalendar.apply(proposal.event, to: meeting.url); calendarProposal = nil }
+                        .buttonStyle(.plain).foregroundStyle(.orange).fontWeight(.semibold)
+                }
+                .font(.callout)
+                .padding(.horizontal, 12).padding(.vertical, 8)
+                .background(Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 12, style: .continuous))
             }
 
             if CloudSync.hasArchivedText(meeting.url) {
@@ -519,6 +541,7 @@ struct TranscriptView: View {
         summary = SummaryLine.parse((try? String(contentsOf: dir.appendingPathComponent("summary.md"), encoding: .utf8)) ?? "")
         bookmarks = Bookmarks.load(dir)
         attendees = MeetingCalendar.attendees(dir)
+        calendarProposal = MeetingCalendar.suggestion(for: dir)
         lines = []
         if let md = try? String(contentsOf: dir.appendingPathComponent("transcript.md"), encoding: .utf8) {
             lines = TranscriptLine.parse(md)

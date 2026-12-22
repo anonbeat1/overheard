@@ -522,6 +522,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             let calls = BackgroundCalls.service
             if BackgroundCallMode.current != .off, calls.status == .notRegistered || calls.status == .notFound { try? calls.register() }
             PanelController.shared.setup()
+            WidgetController.shared.setup()
             _ = Updates.controller
             Onboarding.showIfNeeded()
             let args = CommandLine.arguments
@@ -591,6 +592,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         if urls.contains(where: { $0.host == "record" }) { MainActor.assumeIsolated { Recorder.shared.startRecording() } }
         if urls.contains(where: { $0.host == "bookmark" }) { MainActor.assumeIsolated { Recorder.shared.bookmark() } }
         if urls.contains(where: { $0.host == "meetings" }) { MainActor.assumeIsolated { TranscriptWindow.show(nil) } }
+        if urls.contains(where: { $0.host == "widget" }) { MainActor.assumeIsolated { WidgetController.shared.toggle() } }
         // overheard://settings (the page shown in the browser after connecting a cloud account)
         if urls.contains(where: { $0.host == "settings" }) { MainActor.assumeIsolated { SettingsWindow.show() } }
         // overheard://import?url=<file o link> (es. da Raycast)
@@ -622,16 +624,18 @@ struct Meeting: Identifiable {
         return Meeting(url: d, source: read("source") ?? "altro", title: read("title") ?? archivedTitle)
     }
 
-    static func recent(_ n: Int = 4) -> [Meeting] {
-        let fm = FileManager.default
-        let dirs = (try? fm.contentsOfDirectory(at: URL(fileURLWithPath: "\(home)/Meetings"), includingPropertiesForKeys: nil)) ?? []
+    /// Cartelle di ~/Meetings, dalla più recente (il nome inizia con la data, quindi l'ordine alfabetico è quello cronologico)
+    static func folders() -> [URL] {
+        let dirs = (try? FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: "\(home)/Meetings"), includingPropertiesForKeys: nil)) ?? []
         return dirs.filter {
             let values = try? $0.resourceValues(forKeys: [.isDirectoryKey, .isSymbolicLinkKey])
             return $0.lastPathComponent.hasPrefix("20") && values?.isDirectory == true && values?.isSymbolicLink != true
         }
-            .sorted { $0.lastPathComponent > $1.lastPathComponent }
-            .prefix(n)
-            .map(Meeting.at)
+        .sorted { $0.lastPathComponent > $1.lastPathComponent }
+    }
+
+    static func recent(_ n: Int = 4) -> [Meeting] {
+        folders().prefix(n).map(Meeting.at)
     }
 
     var date: Date? {
@@ -1050,6 +1054,9 @@ final class PanelController {
                                      (String(localized: "Controlla aggiornamenti…"), "", #selector(checkUpdates))] {
             menu.addItem(withTitle: title, action: action, keyEquivalent: key).target = self
         }
+        let widget = menu.addItem(withTitle: String(localized: "Widget riepilogo"), action: #selector(toggleWidget), keyEquivalent: "")
+        widget.target = self
+        widget.state = WidgetController.shared.isVisible ? .on : .off
         menu.addItem(.separator())
         menu.addItem(withTitle: String(localized: "Esci da Overheard"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         guard let button = item.button else { return }
@@ -1059,6 +1066,7 @@ final class PanelController {
     @objc private func openLibrary() { MainActor.assumeIsolated { TranscriptWindow.show(nil) } }
     @objc private func openFolder() { NSWorkspace.shared.open(URL(fileURLWithPath: "\(home)/Meetings")) }
     @objc private func openSettings() { MainActor.assumeIsolated { SettingsWindow.show() } }
+    @objc private func toggleWidget() { MainActor.assumeIsolated { WidgetController.shared.toggle() } }
     @objc private func checkUpdates() { MainActor.assumeIsolated { Updates.check() } }
 
     func show() {
