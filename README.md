@@ -5,9 +5,10 @@
 <h1 align="center">Overheard</h1>
 
 <p align="center">
-  <b>Free, open-source meeting recorder for Mac</b><br>
-  Record calls without a bot. Transcribe on Apple Silicon. Keep timestamped Markdown notes.<br>
-  Open them in Obsidian or ask Claude and Codex what changed between meetings.
+  <b>The free, open-source alternative to Granola for Mac</b><br>
+  Record calls without a bot. Transcribe on your Mac. Keep the audio and Markdown notes in your own folders.<br>
+  No account, no 30-day history limit. Ask Claude or Codex about any meeting.<br>
+  <sub><a href="https://getoverheard.dev/compare/granola/">Overheard vs Granola, including where Granola is better</a></sub>
 </p>
 
 <p align="center">

@@ -1,6 +1,6 @@
 # Overheard
 
-> Overheard is a free, open-source (MIT) Mac menu bar app that records calls without a bot joining the meeting, transcribes them with speakers and timestamps (on-device or with ElevenLabs in the cloud), summarizes decisions and action items, and makes meetings searchable from Claude Code, Claude Desktop or Codex through an MCP server.
+> Overheard is a free, open-source (MIT) alternative to Granola for Mac: a menu bar app that records calls without a bot joining the meeting, transcribes them with speakers and timestamps (on-device or with ElevenLabs in the cloud), summarizes decisions and action items, and makes meetings searchable from Claude Code, Claude Desktop or Codex through an MCP server.
 
 - Platform: Apple Silicon Mac, macOS 14.2 or later (on-device transcription needs macOS 15). No Intel, Windows or Linux.
 - Price: free. No account, no subscription. Cloud transcription is billed by ElevenLabs only if you choose it; summaries can use Apple Intelligence on supported Macs or Claude Code or Codex. External assistants may send transcript text to their providers.
