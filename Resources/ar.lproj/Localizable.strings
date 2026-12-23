@@ -825,3 +825,29 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "نماذج النسخ مطلوبة (~700 ميجابايت، مرة واحدة)";
 "Testo pulito" = "نص منقّح";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "سريع وخفيف (450M معلمة، ~700 ميجابايت). مثالي لذاكرة 8 جيجابايت.";
+
+/* Meeting Wrapped */
+"Tempo in calendario" = "الوقت المحجوز";
+"Impegni in calendario" = "أحداث التقويم";
+"Impegno più lungo" = "أطول حدث";
+"Giornate da 8 ore" = "أيام عمل من ٨ ساعات";
+"Giorno più intenso" = "أكثر الأيام انشغالًا";
+"Ricostruisci l’anno dai calendari del Mac, anche prima di installare Overheard. I dati restano sul Mac." = "راجع عامك من تقاويم Mac حتى قبل تثبيت Overheard. تبقى البيانات على جهازك.";
+"Nessun impegno trovato" = "لم يتم العثور على أحداث";
+"Controlla i calendari sincronizzati sul Mac o cambia anno." = "تحقق من التقاويم المتزامنة على Mac أو غيّر السنة.";
+"Salva PNG…" = "حفظ بصيغة PNG…";
+"Tempo pianificato, non presenza effettiva. Include blocchi personali e impegni sovrapposti." = "الوقت المجدول دون تأكيد الحضور، ويشمل المواعيد الشخصية والمتداخلة.";
+"Scorri per ripercorrere il tuo anno." = "مرّر لاستعراض عامك.";
+"Quota del tempo totale" = "النسبة من الوقت الإجمالي";
+"Ricomincio da capo" = "يوم جرذ الأرض";
+"Stesso giorno, stessa riunione. Almeno nel film cambia il finale." = "اليوم نفسه والاجتماع نفسه. على الأقل للفيلم نهاية.";
+"Pisolini da 20 minuti" = "قيلولة من ٢٠ دقيقة";
+"Potevo svegliarmi riposato. Ho scelto «Accetta tutti»." = "كان بإمكاني النوم. لكني اخترت «قبول الكل».";
+"Nell’impegno più lungo" = "خلال أطول موعد";
+"I Queen ci hanno messo meno a cambiare genere che noi a condividere lo schermo." = "غيّرت فرقة كوين أسلوبها قبل أن نتمكن من مشاركة الشاشة.";
+"Durata da record. Non ho fatto in tempo a dire «Mi sentite?»." = "انتهى قبل أن أكمل «هل تسمعونني؟».";
+"Cambia battuta" = "نكتة أخرى";
+"Il mio calendario ha un genere preferito. L’horror." = "التقويم عندي يفضّل أفلام الرعب.";
+"Copia link" = "نسخ الرابط";
+"Link copiato" = "تم نسخ الرابط";
+"Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "يعرض الرابط السنة والمصدر والإجماليات وأطول مدة والعدد حسب أيام الأسبوع والنكتة. لا يشمل الأسماء أو تواريخ الأحداث أو النصوص. الرابط دائم ولا يمكن إلغاؤه.";

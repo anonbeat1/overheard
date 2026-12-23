@@ -832,3 +832,29 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Transcription models needed (~700 MB, one time)";
 "Testo pulito" = "Clean transcript";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Fast and lightweight (450M parameters, ~700 MB). Ideal for 8 GB of RAM.";
+
+/* Meeting Wrapped */
+"Tempo in calendario" = "Time booked";
+"Impegni in calendario" = "Calendar events";
+"Impegno più lungo" = "Longest event";
+"Giornate da 8 ore" = "Eight-hour workdays";
+"Giorno più intenso" = "Busiest weekday";
+"Ricostruisci l’anno dai calendari del Mac, anche prima di installare Overheard. I dati restano sul Mac." = "See your year in Mac calendars, including events before you installed Overheard. Data stays on your Mac.";
+"Nessun impegno trovato" = "No events found";
+"Controlla i calendari sincronizzati sul Mac o cambia anno." = "Check the calendars synced to your Mac or choose another year.";
+"Salva PNG…" = "Save PNG…";
+"Tempo pianificato, non presenza effettiva. Include blocchi personali e impegni sovrapposti." = "Scheduled time only. Includes personal blocks and overlapping events. Attendance is unknown.";
+"Scorri per ripercorrere il tuo anno." = "Scroll to revisit your year.";
+"Quota del tempo totale" = "Share of total time";
+"Ricomincio da capo" = "Groundhog Day";
+"Stesso giorno, stessa riunione. Almeno nel film cambia il finale." = "Same day. Same meeting. At least the movie has an ending.";
+"Pisolini da 20 minuti" = "20-minute naps";
+"Potevo svegliarmi riposato. Ho scelto «Accetta tutti»." = "I could have woken up refreshed. I chose “Accept all.”";
+"Nell’impegno più lungo" = "During the longest event";
+"I Queen ci hanno messo meno a cambiare genere che noi a condividere lo schermo." = "Queen switched genres faster than we could share a screen.";
+"Durata da record. Non ho fatto in tempo a dire «Mi sentite?»." = "Over before I could finish asking “Can you hear me?”";
+"Cambia battuta" = "Next joke";
+"Il mio calendario ha un genere preferito. L’horror." = "My calendar has a favorite genre. Horror.";
+"Copia link" = "Copy link";
+"Link copiato" = "Link copied";
+"Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "Anyone with the link can see the year, source, totals, longest duration, weekday counts and joke. No names, event dates or text. The link never expires and cannot be revoked.";

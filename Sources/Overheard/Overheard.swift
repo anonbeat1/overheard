@@ -919,6 +919,12 @@ struct MenuView: View {
                     .menuStyle(.button).buttonStyle(.plain).menuIndicator(.hidden)
                     QuickAction(icon: "sparkles", title: "Chiedi", tint: .orange) { PanelController.shared.hide(); TranscriptWindow.show(nil, chat: true) }
                 }
+                if !rec.recording {
+                    WrappedLaunchButton {
+                        PanelController.shared.hide()
+                        WrappedWindow.show()
+                    }
+                }
             }
 
             if query.trimmingCharacters(in: .whitespaces).count < 2, !meetings.isEmpty {

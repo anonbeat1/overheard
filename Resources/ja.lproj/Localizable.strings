@@ -825,3 +825,29 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "文字起こしモデルが必要です（約 700 MB、初回のみ）";
 "Testo pulito" = "クリーンテキスト";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "高速・軽量（450M パラメータ、約 700 MB）。8 GB RAM の Mac に最適です。";
+
+/* Meeting Wrapped */
+"Tempo in calendario" = "予定の合計時間";
+"Impegni in calendario" = "カレンダーの予定";
+"Impegno più lungo" = "最長の予定";
+"Giornate da 8 ore" = "1日8時間で換算";
+"Giorno più intenso" = "最も忙しい曜日";
+"Ricostruisci l’anno dai calendari del Mac, anche prima di installare Overheard. I dati restano sul Mac." = "Overheard のインストール前も含め、Mac のカレンダーで一年を振り返ります。データは Mac 内に留まります。";
+"Nessun impegno trovato" = "予定がありません";
+"Controlla i calendari sincronizzati sul Mac o cambia anno." = "Mac に同期したカレンダーを確認するか、年を変更してください。";
+"Salva PNG…" = "PNG を保存…";
+"Tempo pianificato, non presenza effettiva. Include blocchi personali e impegni sovrapposti." = "個人の予定や重複を含む予定時間です。実際の出席状況は反映されません。";
+"Scorri per ripercorrere il tuo anno." = "スクロールして一年を振り返りましょう。";
+"Quota del tempo totale" = "合計時間に占める割合";
+"Ricomincio da capo" = "恋はデジャ・ブ";
+"Stesso giorno, stessa riunione. Almeno nel film cambia il finale." = "同じ日、同じ会議。せめて映画には終わりがある。";
+"Pisolini da 20 minuti" = "20分の昼寝";
+"Potevo svegliarmi riposato. Ho scelto «Accetta tutti»." = "寝ておけばよかった。「すべて承諾」を選んでしまった。";
+"Nell’impegno più lungo" = "最長の予定の間に";
+"I Queen ci hanno messo meno a cambiare genere che noi a condividere lo schermo." = "画面共有が始まる前にクイーンはもう曲調を変えていた。";
+"Durata da record. Non ho fatto in tempo a dire «Mi sentite?»." = "「聞こえますか？」と言い終わる前に終了。";
+"Cambia battuta" = "別のジョーク";
+"Il mio calendario ha un genere preferito. L’horror." = "私のカレンダーが好きなジャンルはホラー。";
+"Copia link" = "リンクをコピー";
+"Link copiato" = "リンクをコピーしました";
+"Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "リンクを知る人には年、ソース、合計、最長時間、曜日別件数、ジョークが表示されます。名前、予定日、本文は含みません。リンクに期限はなく、無効化できません。";

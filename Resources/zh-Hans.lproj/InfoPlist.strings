@@ -1,7 +1,7 @@
 /* Overheard (zh-Hans). Machine-assisted draft; see docs/localization-review.md. */
 "NSAudioCaptureUsageDescription" = "录制会议中其他参与者的声音。";
-"NSCalendarsFullAccessUsageDescription" = "为录制的会议获取日历日程的标题和受邀者。";
-"NSCalendarsUsageDescription" = "为录制的会议获取日历日程的标题和受邀者。";
+"NSCalendarsFullAccessUsageDescription" = "在 Mac 上生成 Meeting Wrapped。 为录制的会议获取日历日程的标题和受邀者。";
+"NSCalendarsUsageDescription" = "在 Mac 上生成 Meeting Wrapped。 为录制的会议获取日历日程的标题和受邀者。";
 "NSMicrophoneUsageDescription" = "在会议期间录制你的声音。";
 "NSRemindersFullAccessUsageDescription" = "在你要求时，将会议摘要中的待办事项添加到提醒事项。";
 "NSSpeechRecognitionUsageDescription" = "通话期间在你的 Mac 上聆听你选择的词语以提醒你。听到的内容不会保存。";

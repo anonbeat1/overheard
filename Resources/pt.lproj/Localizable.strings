@@ -825,3 +825,29 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Modelos de transcrição necessários (~700 MB, apenas uma vez)";
 "Testo pulito" = "Texto limpo";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Rápido e leve (450M parâmetros, ~700 MB). Ideal com 8 GB de RAM.";
+
+/* Meeting Wrapped */
+"Tempo in calendario" = "Tempo agendado";
+"Impegni in calendario" = "Eventos do calendário";
+"Impegno più lungo" = "Evento mais longo";
+"Giornate da 8 ore" = "Dias de 8 horas";
+"Giorno più intenso" = "Dia mais cheio";
+"Ricostruisci l’anno dai calendari del Mac, anche prima di installare Overheard. I dati restano sul Mac." = "Reveja o ano nos calendários do Mac, inclusive antes de instalar o Overheard. Os dados ficam no Mac.";
+"Nessun impegno trovato" = "Nenhum evento encontrado";
+"Controlla i calendari sincronizzati sul Mac o cambia anno." = "Verifique os calendários sincronizados no Mac ou mude o ano.";
+"Salva PNG…" = "Salvar PNG…";
+"Tempo pianificato, non presenza effettiva. Include blocchi personali e impegni sovrapposti." = "Tempo agendado, sem verificar presença. Inclui blocos pessoais e eventos simultâneos.";
+"Scorri per ripercorrere il tuo anno." = "Role para relembrar seu ano.";
+"Quota del tempo totale" = "Parcela do tempo total";
+"Ricomincio da capo" = "Feitiço do Tempo";
+"Stesso giorno, stessa riunione. Almeno nel film cambia il finale." = "Mesmo dia, mesma reunião. Pelo menos o filme acaba.";
+"Pisolini da 20 minuti" = "Cochilos de 20 minutos";
+"Potevo svegliarmi riposato. Ho scelto «Accetta tutti»." = "Eu podia ter descansado. Escolhi “Aceitar tudo”.";
+"Nell’impegno più lungo" = "No evento mais longo";
+"I Queen ci hanno messo meno a cambiare genere che noi a condividere lo schermo." = "O Queen mudou de gênero antes de a gente compartilhar a tela.";
+"Durata da record. Non ho fatto in tempo a dire «Mi sentite?»." = "Acabou antes de eu perguntar “Estão me ouvindo?”.";
+"Cambia battuta" = "Outra piada";
+"Il mio calendario ha un genere preferito. L’horror." = "Meu calendário tem um gênero favorito. Terror.";
+"Copia link" = "Copiar link";
+"Link copiato" = "Link copiado";
+"Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "O link mostra ano, origem, totais, duração máxima, contagem por dia da semana e piada. Sem nomes, datas de eventos ou texto. Não expira e não pode ser revogado.";

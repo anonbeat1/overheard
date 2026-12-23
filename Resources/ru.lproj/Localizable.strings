@@ -825,3 +825,29 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Требуются модели распознавания (~700 МБ, один раз)";
 "Testo pulito" = "Чистый текст";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Быстрая и лёгкая (450M параметров, ~700 МБ). Идеально для 8 ГБ ОЗУ.";
+
+/* Meeting Wrapped */
+"Tempo in calendario" = "Запланировано";
+"Impegni in calendario" = "События календаря";
+"Impegno più lungo" = "Самое долгое событие";
+"Giornate da 8 ore" = "Рабочие дни по 8 часов";
+"Giorno più intenso" = "Самый загруженный день";
+"Ricostruisci l’anno dai calendari del Mac, anche prima di installare Overheard. I dati restano sul Mac." = "Итоги года по календарям Mac, включая период до установки Overheard. Данные остаются на Mac.";
+"Nessun impegno trovato" = "Нет событий";
+"Controlla i calendari sincronizzati sul Mac o cambia anno." = "Проверьте синхронизацию календарей на Mac или смените год.";
+"Salva PNG…" = "Сохранить PNG…";
+"Tempo pianificato, non presenza effettiva. Include blocchi personali e impegni sovrapposti." = "Время по плану, без проверки участия. Включает личные и пересекающиеся события.";
+"Scorri per ripercorrere il tuo anno." = "Прокрутите, чтобы вспомнить свой год.";
+"Quota del tempo totale" = "Доля общего времени";
+"Ricomincio da capo" = "День сурка";
+"Stesso giorno, stessa riunione. Almeno nel film cambia il finale." = "Тот же день, та же встреча. Хотя бы у фильма есть конец.";
+"Pisolini da 20 minuti" = "Перерывы на сон по 20 минут";
+"Potevo svegliarmi riposato. Ho scelto «Accetta tutti»." = "Можно было выспаться. Но я нажал «Принять всё».";
+"Nell’impegno più lungo" = "За самую длинную встречу";
+"I Queen ci hanno messo meno a cambiare genere che noi a condividere lo schermo." = "Queen успели сменить жанр, пока мы включали показ экрана.";
+"Durata da record. Non ho fatto in tempo a dire «Mi sentite?»." = "Всё закончилось раньше, чем я спросил «Меня слышно?».";
+"Cambia battuta" = "Другая шутка";
+"Il mio calendario ha un genere preferito. L’horror." = "Любимый жанр моего календаря — ужасы.";
+"Copia link" = "Копировать ссылку";
+"Link copiato" = "Ссылка скопирована";
+"Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "По ссылке видны год, источник, итоги, максимальная длительность, число событий по дням недели и шутка. Имена, даты и текст событий скрыты. Ссылка бессрочна, отозвать её нельзя.";

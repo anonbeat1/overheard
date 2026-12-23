@@ -825,3 +825,29 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "需要下载转录模型（~700 MB，仅需一次）";
 "Testo pulito" = "纯净文本";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "快速轻量（450M 参数，~700 MB），适合 8 GB 内存设备。";
+
+/* Meeting Wrapped */
+"Tempo in calendario" = "已安排时间";
+"Impegni in calendario" = "日历事件";
+"Impegno più lungo" = "最长事件";
+"Giornate da 8 ore" = "按每天 8 小时折算";
+"Giorno più intenso" = "最忙的星期几";
+"Ricostruisci l’anno dai calendari del Mac, anche prima di installare Overheard. I dati restano sul Mac." = "通过 Mac 日历回顾这一年，包括安装 Overheard 之前的事件。数据保留在 Mac 上。";
+"Nessun impegno trovato" = "未找到事件";
+"Controlla i calendari sincronizzati sul Mac o cambia anno." = "请检查同步到 Mac 的日历或切换年份。";
+"Salva PNG…" = "保存 PNG…";
+"Tempo pianificato, non presenza effettiva. Include blocchi personali e impegni sovrapposti." = "仅统计计划时间，包括个人安排和重叠事件，未核实出席情况。";
+"Scorri per ripercorrere il tuo anno." = "滚动回顾这一年。";
+"Quota del tempo totale" = "占总时长的比例";
+"Ricomincio da capo" = "土拨鼠之日";
+"Stesso giorno, stessa riunione. Almeno nel film cambia il finale." = "同一天，同一场会。至少电影有结局。";
+"Pisolini da 20 minuti" = "20 分钟的小睡";
+"Potevo svegliarmi riposato. Ho scelto «Accetta tutti»." = "本可以睡个好觉，我却点了“全部接受”。";
+"Nell’impegno più lungo" = "最长的一场活动期间";
+"I Queen ci hanno messo meno a cambiare genere che noi a condividere lo schermo." = "我们还没共享好屏幕，皇后乐队就换曲风了。";
+"Durata da record. Non ho fatto in tempo a dire «Mi sentite?»." = "还没问完“听得见吗”就结束了。";
+"Cambia battuta" = "换个笑话";
+"Il mio calendario ha un genere preferito. L’horror." = "我的日历最爱恐怖片。";
+"Copia link" = "复制链接";
+"Link copiato" = "已复制链接";
+"Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "任何持有链接的人都能看到年份、来源、总计、最长时长、按星期几统计的次数和笑话。不含姓名、事件日期或正文。链接永久有效，无法撤销。";

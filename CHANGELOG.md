@@ -3,6 +3,12 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## 0.6
+
+- **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.
+- See how much time you booked, your busiest weekday and how many naps you could have taken. Totals reflect scheduled time, including overlapping events.
+- Pick a joke and save a PNG or copy a link to the interactive recap. Anyone with the link can see the aggregate stats and joke. Event titles, attendee names and transcripts stay out of the link.
+
 ## 0.5.1
 
 - **When Overheard is closed** works: in 0.5 it showed "Monitor unavailable" and could not start. If you had turned it on, it starts by itself after this update.

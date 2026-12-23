@@ -825,3 +825,29 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "ट्रांसक्रिप्शन मॉडल आवश्यक हैं (~700 MB, केवल एक बार)";
 "Testo pulito" = "साफ़ टेक्स्ट";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "तेज़ और हल्का (450M पैरामीटर, ~700 MB)। 8 GB RAM के लिए आदर्श।";
+
+/* Meeting Wrapped */
+"Tempo in calendario" = "निर्धारित समय";
+"Impegni in calendario" = "कैलेंडर इवेंट";
+"Impegno più lungo" = "सबसे लंबा इवेंट";
+"Giornate da 8 ore" = "8 घंटे के कार्यदिवस";
+"Giorno più intenso" = "सबसे व्यस्त दिन";
+"Ricostruisci l’anno dai calendari del Mac, anche prima di installare Overheard. I dati restano sul Mac." = "Mac के कैलेंडर में अपना साल देखें, Overheard इंस्टॉल करने से पहले के इवेंट भी। डेटा Mac पर रहता है।";
+"Nessun impegno trovato" = "कोई इवेंट नहीं मिला";
+"Controlla i calendari sincronizzati sul Mac o cambia anno." = "Mac पर सिंक हुए कैलेंडर देखें या साल बदलें।";
+"Salva PNG…" = "PNG सहेजें…";
+"Tempo pianificato, non presenza effettiva. Include blocchi personali e impegni sovrapposti." = "सिर्फ़ निर्धारित समय, उपस्थिति की पुष्टि नहीं। निजी और एक साथ होने वाले इवेंट भी शामिल हैं।";
+"Scorri per ripercorrere il tuo anno." = "अपने साल की झलक देखने के लिए स्क्रॉल करें।";
+"Quota del tempo totale" = "कुल समय का हिस्सा";
+"Ricomincio da capo" = "ग्राउंडहॉग डे";
+"Stesso giorno, stessa riunione. Almeno nel film cambia il finale." = "वही दिन, वही मीटिंग। कम से कम फ़िल्म खत्म तो होती है।";
+"Pisolini da 20 minuti" = "20 मिनट की झपकियाँ";
+"Potevo svegliarmi riposato. Ho scelto «Accetta tutti»." = "आराम कर सकता था। मैंने “सभी स्वीकारें” चुना।";
+"Nell’impegno più lungo" = "सबसे लंबे इवेंट में";
+"I Queen ci hanno messo meno a cambiare genere che noi a condividere lo schermo." = "हम स्क्रीन शेयर करते, उससे पहले क्वीन ने धुन बदल ली।";
+"Durata da record. Non ho fatto in tempo a dire «Mi sentite?»." = "“आवाज़ आ रही है?” पूछने से पहले ही खत्म।";
+"Cambia battuta" = "अगला मज़ाक";
+"Il mio calendario ha un genere preferito. L’horror." = "मेरे कैलेंडर को हॉरर फ़िल्में पसंद हैं।";
+"Copia link" = "लिंक कॉपी करें";
+"Link copiato" = "लिंक कॉपी हुआ";
+"Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "लिंक वाला कोई भी व्यक्ति साल, स्रोत, कुल आँकड़े, सबसे लंबी अवधि, वार के हिसाब से संख्या और मज़ाक देख सकता है। नाम, इवेंट की तारीखें और टेक्स्ट नहीं। लिंक की अवधि समाप्त नहीं होती और इसे वापस नहीं लिया जा सकता।";
