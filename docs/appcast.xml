@@ -3,6 +3,20 @@
     <channel>
         <title>Overheard</title>
         <item>
+            <title>0.6</title>
+            <pubDate>Wed, 23 Dec 2026 13:10:27 +0100</pubDate>
+            <link>https://github.com/anonbeat1/overheard</link>
+            <sparkle:version>12</sparkle:version>
+            <sparkle:shortVersionString>0.6</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <description sparkle:format="markdown"><![CDATA[- **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.
+- See how much time you booked, your busiest weekday and how many naps you could have taken. Totals reflect scheduled time, including overlapping events.
+- Pick a joke and save a PNG or copy a link to the interactive recap. Anyone with the link can see the aggregate stats and joke. Event titles, attendee names and transcripts stay out of the link.
+]]></description>
+            <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.6/Overheard-0.6.dmg" length="54010494" type="application/octet-stream" sparkle:edSignature="ognqVzaOGCovowJctL00CZ3f5wrvKjWyeRaemGOECLHNtoCrzWT4tGn80xXbR4LJCerY6eIYLt0eOH7VI0BwAA=="/>
+        </item>
+        <item>
             <title>0.5.1</title>
             <pubDate>Mon, 14 Dec 2026 23:32:48 +0100</pubDate>
             <link>https://github.com/anonbeat1/overheard</link>
@@ -33,24 +47,6 @@
 - When a transcription fails, **Send report…** shows exactly what would leave your Mac (never audio, transcripts or names) and opens a prefilled GitHub issue. Thanks @Til0r!
 ]]></description>
             <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.5/Overheard-0.5.dmg" length="53797002" type="application/octet-stream" sparkle:edSignature="pnFfEEd1IyJS5uIa9tqvkh6RY8b9YdEPhjzY43jSQOOLY0Z0RxUluCzpT7jitRoW73uI7chdL6RIM3UevZstBw=="/>
-        </item>
-        <item>
-            <title>0.4</title>
-            <pubDate>Fri, 20 Nov 2026 10:31:10 +0100</pubDate>
-            <link>https://github.com/anonbeat1/overheard</link>
-            <sparkle:version>9</sparkle:version>
-            <sparkle:shortVersionString>0.4</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <description sparkle:format="markdown"><![CDATA[- **Cloud storage**, off until you turn it on: keep a copy of every meeting in Google Drive, Dropbox, OneDrive, iCloud Drive, a synced folder, WebDAV (Nextcloud, NAS…) or S3-compatible storage. Each copy is checked before anything is removed from your Mac. Thanks @Til0r!
-- **Free up audio space**: once a meeting is transcribed and safely in the cloud, its audio can leave your Mac and come back with one click when you want to listen again. It can also happen automatically after 7, 30 or 90 days.
-- Nothing is ever deleted for good: removed cloud copies go to the service's trash, and a meeting deleted on the cloud side is not uploaded again unless you choose to.
-- **Sync conflict copies** (Syncthing, Dropbox, iCloud, Drive) show up in the library to review instead of appearing as new meetings.
-- Uploads and downloads show size, speed and time left, with a Stop button. Guide: [getoverheard.dev/cloud-storage](https://getoverheard.dev/cloud-storage/).
-- Overheard now speaks **ten more languages**: Arabic, Bengali, Chinese (Simplified), French, German, Hindi, Japanese, Portuguese, Russian and Spanish. It follows your Mac's language, or pick one in Settings. Thanks again @Til0r!
-- Settings content no longer scrolls under the window buttons.
-]]></description>
-            <enclosure url="https://github.com/anonbeat1/overheard/releases/download/v0.4/Overheard-0.4.dmg" length="53108661" type="application/octet-stream" sparkle:edSignature="JJHYpevl9Eo2k1P+sBXeoFHxz8L4r2XlyLTBfHtmfu/t1wYyyV/2tlMI28kYzzTjPMZOhBkuNb5TrLpM3EJ7CA=="/>
         </item>
     </channel>
 </rss>
