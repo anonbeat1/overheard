@@ -32,6 +32,9 @@
 
 ## Blog
 
+- [How to record a WhatsApp call on a Mac, with both sides](https://getoverheard.dev/blog/record-whatsapp-call-on-mac/)
+- [How to record a Teams meeting on a Mac, as a guest or host](https://getoverheard.dev/blog/record-teams-meeting-on-mac/)
+- [How to record a Slack huddle on a Mac](https://getoverheard.dev/blog/record-slack-huddle-on-mac/)
 - [Cohere Transcribe 2 Nano vs 2B on a Mac](https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/)
 - [Save meeting notes to Obsidian on Mac](https://getoverheard.dev/blog/obsidian-meeting-notes/)
 - [Record Zoom audio on a Mac without a bot](https://getoverheard.dev/blog/record-zoom-meeting-on-mac/)

@@ -7,6 +7,27 @@
     <description>Notes from building Overheard, an open-source Mac meeting recorder you can query from Claude.</description>
     <language>en</language>
     <item>
+      <title>How to record a WhatsApp call on a Mac, with both sides</title>
+      <link>https://getoverheard.dev/blog/record-whatsapp-call-on-mac/</link>
+      <guid>https://getoverheard.dev/blog/record-whatsapp-call-on-mac/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Record WhatsApp voice and video call audio on a Mac with both voices, then get a transcript. Free steps for the desktop app, plus fixes for a missing side.</description>
+    </item>
+    <item>
+      <title>How to record a Teams meeting on a Mac, as a guest or host</title>
+      <link>https://getoverheard.dev/blog/record-teams-meeting-on-mac/</link>
+      <guid>https://getoverheard.dev/blog/record-teams-meeting-on-mac/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0100</pubDate>
+      <description>No record button in Teams? See who can use Microsoft’s recording, and how to record and transcribe the meeting audio on your own Mac, free and without a bot.</description>
+    </item>
+    <item>
+      <title>How to record a Slack huddle on a Mac</title>
+      <link>https://getoverheard.dev/blog/record-slack-huddle-on-mac/</link>
+      <guid>https://getoverheard.dev/blog/record-slack-huddle-on-mac/</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0100</pubDate>
+      <description>Slack’s AI notes need a paid plan and don’t work with external guests. Record a huddle’s audio on your Mac for free and get a transcript with speakers.</description>
+    </item>
+    <item>
       <title>Cohere Transcribe 2 Nano vs 2B on a Mac</title>
       <link>https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/</link>
       <guid>https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/</guid>
