@@ -1,7 +1,7 @@
 /* Overheard (de). Machine-assisted draft; see docs/localization-review.md. */
 "NSAudioCaptureUsageDescription" = "Zeichnet das Audio der anderen Besprechungsteilnehmer auf.";
-"NSCalendarsFullAccessUsageDescription" = "Übernimmt Titel und Teilnehmer des Kalenderereignisses für aufgezeichnete Besprechungen.";
-"NSCalendarsUsageDescription" = "Übernimmt Titel und Teilnehmer des Kalenderereignisses für aufgezeichnete Besprechungen.";
+"NSCalendarsFullAccessUsageDescription" = "Erstellt Meeting Wrapped auf deinem Mac. Übernimmt Titel und Teilnehmer des Kalenderereignisses für aufgezeichnete Besprechungen.";
+"NSCalendarsUsageDescription" = "Erstellt Meeting Wrapped auf deinem Mac. Übernimmt Titel und Teilnehmer des Kalenderereignisses für aufgezeichnete Besprechungen.";
 "NSMicrophoneUsageDescription" = "Zeichnet Ihre Stimme während Besprechungen auf.";
 "NSRemindersFullAccessUsageDescription" = "Fügt die Aufgaben einer Besprechungszusammenfassung zu Erinnerungen hinzu, wenn du es möchtest.";
 "NSSpeechRecognitionUsageDescription" = "Hört während eines Anrufs auf deinem Mac auf die gewählten Wörter, um dich zu benachrichtigen. Das Gehörte wird nicht gespeichert.";

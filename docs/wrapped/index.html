@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meeting Wrapped 2026 · Overheard</title>
+<meta name="description" content="Find out how much of 2026 went to meetings. Turn your calendar or transcripts into a shareable recap, privately in your browser.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://getoverheard.dev/wrapped/">
+<meta property="og:image" content="https://getoverheard.dev/wrapped/cover.png">
+<meta property="og:title" content="How much of 2026 went to meetings?">
+<meta name="twitter:card" content="summary_large_image">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+<link rel="icon" href="../assets/icon-tile.svg">
+<link rel="stylesheet" href="site.css"><link rel="stylesheet" href="story.css">
+<script defer src="art.js"></script><script defer src="calendar.js"></script><script defer src="transcripts.js"></script><script defer src="story.js"></script><script defer src="share.js"></script><script defer src="app.js"></script>
+</head><body>
+<div id="home">
+<header><a href="../"><img src="../assets/icon-tile.svg" width="38" alt="">Overheard</a>
+<a href="https://github.com/anonbeat1/overheard">GitHub ↗</a></header>
+<main>
+<section>
+<p id="link-error" role="alert" hidden>This recap link is incomplete or unsupported. Ask for a new link or make your own.</p>
+<strong>2026</strong>
+<h1>Meeting<br><span>Wrapped</span></h1>
+<p>How much of your year went to<br>“just a quick call”?</p>
+<div class="actions"><button id="open">Get my Wrapped &nbsp; ↗</button>
+<button id="demo">Try the demo</button></div>
+</section>
+<canvas class="hero" width="600" height="600" aria-hidden="true"></canvas>
+</main>
+<footer>Everything runs in your browser. No uploads, no account.</footer>
+</div>
+<div id="story" hidden></div>
+<dialog id="importer" aria-labelledby="pick"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="pick">Pick your source</h2>
+<p>Choose one export for 2026. Your files stay on this device.</p>
+<label>Calendar <small>Export an .ics file and unzip it first. Counts scheduled time, including busy blocks and overlapping events.</small><input type="file" id="calendar" accept=".ics"></label>
+<label>Transcripts <small>Select one or more timestamped .md, .txt, .vtt or .srt files. Undated files count toward 2026.</small><input type="file" id="transcripts" multiple accept=".md,.txt,.srt,.vtt"></label>
+<label id="folderLabel">Overheard library <small>Choose ~/Meetings on your Mac. Only transcript.md files are read.</small><input type="file" id="folder" multiple webkitdirectory></label>
+<details><summary>How are totals calculated?</summary>
+<p>Calendar entries use your device time zone. Free, cancelled and all-day events are excluded. Recurring times are approximate for complex rules. Use a single calendar to avoid duplicates.</p>
+<p>Transcripts use the last timestamp as an estimate. Dates come from file paths. Phrases come from a fixed English and Italian list. Comparisons count complete 101-minute screenings of Groundhog Day and 20-minute naps across your total time. Bohemian Rhapsody plays use the longest event and a 5:55 track. Personalities are for fun.</p></details>
+<p id="status" role="status"></p></dialog>
+<dialog id="exporter" aria-labelledby="save"><form method="dialog"><button aria-label="Close">×</button></form>
+<h2 id="save">Your recap</h2><canvas width="1080" height="1080"></canvas>
+<button id="remix">Next joke</button> <button id="download">Save PNG</button> <button id="share" hidden>Share</button>
+<div class="link-options">
+<p>Anyone with the link can see the year, source type, totals, longest duration, weekday counts and joke. No names, event dates or transcript text. Links don’t expire and can’t be revoked.</p>
+<button id="copy-link">Copy link</button>
+<input hidden id="manual-link" aria-label="Recap link" readonly>
+</div>
+<p id="feedback" role="status"></p></dialog>
+</body></html>

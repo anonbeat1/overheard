@@ -3,20 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Query Meeting Transcripts in Claude with MCP | Overheard</title>
-<meta name="description" content="Connect Overheard meeting transcripts to Claude Code, Claude Desktop or Codex with MCP. Find decisions, action items and timestamped quotes.">
+<title>Search Meeting Transcripts with Claude or Codex via MCP</title>
+<meta name="description" content="Connect your local meeting archive to Claude Code, Claude Desktop or Codex. Search across calls, verify decisions with timestamps and list open tasks.">
 <meta name="author" content="Gabriele Spilotri Cavaiola">
 <link rel="canonical" href="https://getoverheard.dev/blog/ask-claude-about-your-meetings/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ask Claude about your meetings: an MCP server for call transcripts", "description": "Connect your meeting transcripts to Claude Code, Claude Desktop or Codex with an MCP server, and ask what was decided, what you owe, or draft the follow-up — with the minute it was said.", "url": "https://getoverheard.dev/blog/ask-claude-about-your-meetings/", "mainEntityOfPage": "https://getoverheard.dev/blog/ask-claude-about-your-meetings/", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "image": "https://getoverheard.dev/assets/poster.jpg", "author": {"@type": "Person", "name": "Gabriele Spilotri Cavaiola", "url": "https://github.com/anonbeat1"}, "publisher": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Ask Claude about your meetings: an MCP server for call transcripts", "description": "Connect your meeting transcripts to Claude Code, Claude Desktop or Codex with an MCP server, and ask what was decided, what you owe, or draft the follow-up — with the minute it was said.", "url": "https://getoverheard.dev/blog/ask-claude-about-your-meetings/", "mainEntityOfPage": "https://getoverheard.dev/blog/ask-claude-about-your-meetings/", "datePublished": "2026-10-22", "dateModified": "2026-12-20", "image": "https://getoverheard.dev/assets/poster.jpg", "author": {"@type": "Person", "name": "Gabriele Spilotri Cavaiola", "url": "https://github.com/anonbeat1"}, "publisher": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}}</script>
 <meta property="og:type" content="article">
-<meta property="og:title" content="Query Meeting Transcripts in Claude with MCP | Overheard">
-<meta property="og:description" content="Connect Overheard meeting transcripts to Claude Code, Claude Desktop or Codex with MCP. Find decisions, action items and timestamped quotes.">
+<meta property="og:title" content="Search Meeting Transcripts with Claude or Codex via MCP">
+<meta property="og:description" content="Connect your local meeting archive to Claude Code, Claude Desktop or Codex. Search across calls, verify decisions with timestamps and list open tasks.">
+<meta property="og:url" content="https://getoverheard.dev/blog/ask-claude-about-your-meetings/">
 <meta property="og:image" content="https://getoverheard.dev/assets/poster.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="../../assets/icon-tile.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Overheard blog" href="../feed.xml">
 <link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="../../assets/save-for-mac.css">
+<script defer src="../../assets/save-for-mac.js"></script>
 </head>
 <body>
 
@@ -27,13 +30,13 @@
     <a href="../../compare/">Compare</a>
     <a class="hide-s" href="https://github.com/anonbeat1/overheard">GitHub</a>
   </nav>
-  <a class="dl" href="https://github.com/anonbeat1/overheard/releases/latest">Download</a>
+  <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download</a>
 </header>
 
 <main class="wrap">
 <article>
   <span class="eyebrow">Guide · Claude &amp; MCP</span>
-  <h1>Ask Claude about your meetings</h1>
+  <h1>Ask Claude or Codex about your meetings</h1>
   <p class="meta">Gabriele Spilotri Cavaiola · October 2026 · 5 min read</p>
 
   <p class="lead">You already ask Claude about your code, your docs and your tickets. The one thing it can't see is what was said in last Tuesday's call. Here's how to give Claude Code, Claude Desktop or Codex your meeting transcripts — and get answers with the date and the minute.</p>
@@ -74,7 +77,8 @@
 
   <h3>The Claude Code plugin</h3>
   <p>If you live in Claude Code, the plugin adds the same server plus three commands:</p>
-<pre><code>/plugin install overheard --marketplace anonbeat1/overheard</code></pre>
+<pre><code>/plugin marketplace add anonbeat1/overheard
+/plugin install overheard@overheard</code></pre>
   <ul>
     <li><code>/overheard:recap</code> — decisions, action items and open questions of a meeting, each with its minute</li>
     <li><code>/overheard:followup</code> — a ready-to-send follow-up email (a draft; it never sends anything)</li>
@@ -98,6 +102,11 @@ codex mcp add overheard -- /Applications/Overheard.app/Contents/MacOS/Overheard 
     }
   }
 }</code></pre>
+
+  <h2>Compare two calls in Codex</h2>
+  <p>After connecting Overheard, start a new session. Use two test meetings with a shared project name. Try this read-only request with your own project name.</p>
+  <blockquote><p>Find the two most recent Acme meetings. Did the release date change? Give me one short quote from each meeting, the date and the timestamp. If the date is unclear, say so. Make no changes.</p></blockquote>
+  <p>Open each transcript and replay the quoted lines. Check whether a date was a proposal or a decision. A transcript can stay on your Mac while a connected assistant sends the selected text to its provider. Review <a href="../../privacy/">how meeting data is handled</a> before connecting a client.</p>
 
   <h2>Things worth asking</h2>
   <ul>
@@ -137,7 +146,7 @@ codex mcp add overheard -- /Applications/Overheard.app/Contents/MacOS/Overheard 
       <h3>Overheard</h3>
       <p>Records your calls from the menu bar, transcribes them on your Mac, and makes them answerable from Claude. Free and open source.</p>
     </div>
-    <a class="dl" href="https://getoverheard.dev">Get Overheard</a>
+    <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download for Mac</a>
   </div>
 </article>
 </main>

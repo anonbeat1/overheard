@@ -1,7 +1,7 @@
 /* Overheard (fr). Machine-assisted draft; see docs/localization-review.md. */
 "NSAudioCaptureUsageDescription" = "Enregistre la voix des autres participants à la réunion.";
-"NSCalendarsFullAccessUsageDescription" = "Associe le titre et les invités de l’évènement du calendrier aux réunions enregistrées.";
-"NSCalendarsUsageDescription" = "Associe le titre et les invités de l’évènement du calendrier aux réunions enregistrées.";
+"NSCalendarsFullAccessUsageDescription" = "Crée Meeting Wrapped sur votre Mac. Associe le titre et les invités de l’évènement du calendrier aux réunions enregistrées.";
+"NSCalendarsUsageDescription" = "Crée Meeting Wrapped sur votre Mac. Associe le titre et les invités de l’évènement du calendrier aux réunions enregistrées.";
 "NSMicrophoneUsageDescription" = "Enregistre votre voix pendant les réunions.";
 "NSRemindersFullAccessUsageDescription" = "Ajoute à Rappels les tâches du résumé d'une réunion, quand vous le demandez.";
 "NSSpeechRecognitionUsageDescription" = "Pendant un appel, écoute sur votre Mac les mots que vous avez choisis pour vous avertir. Ce qui est entendu n'est pas enregistré.";

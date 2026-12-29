@@ -1,7 +1,7 @@
 /* Overheard (ru). Machine-assisted draft; see docs/localization-review.md. */
 "NSAudioCaptureUsageDescription" = "Записывает голоса других участников встречи.";
-"NSCalendarsFullAccessUsageDescription" = "Добавляет к записанным встречам название и участников события из календаря.";
-"NSCalendarsUsageDescription" = "Добавляет к записанным встречам название и участников события из календаря.";
+"NSCalendarsFullAccessUsageDescription" = "Создаёт Meeting Wrapped на Mac. Добавляет к записанным встречам название и участников события из календаря.";
+"NSCalendarsUsageDescription" = "Создаёт Meeting Wrapped на Mac. Добавляет к записанным встречам название и участников события из календаря.";
 "NSMicrophoneUsageDescription" = "Записывает Ваш голос во время встреч.";
 "NSRemindersFullAccessUsageDescription" = "Добавляет задачи из сводки встречи в Напоминания, когда вы попросите.";
 "NSSpeechRecognitionUsageDescription" = "Во время звонка слушает на вашем Mac выбранные вами слова, чтобы предупредить вас. Услышанное не сохраняется.";

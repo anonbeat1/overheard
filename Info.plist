@@ -30,7 +30,7 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.5.1</string>
+	<string>0.6</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -43,7 +43,7 @@
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>11</string>
+	<string>12</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.2</string>
 	<key>LSUIElement</key>
@@ -51,9 +51,9 @@
 	<key>NSAudioCaptureUsageDescription</key>
 	<string>Records the meeting audio (the other participants).</string>
 	<key>NSCalendarsFullAccessUsageDescription</key>
-	<string>Gives recorded meetings the title and attendees of the calendar event.</string>
+	<string>Creates Meeting Wrapped on your Mac. Optionally adds event titles and attendees to recordings.</string>
 	<key>NSCalendarsUsageDescription</key>
-	<string>Gives recorded meetings the title and attendees of the calendar event.</string>
+	<string>Creates Meeting Wrapped on your Mac. Optionally adds event titles and attendees to recordings.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Records your voice during meetings.</string>
 	<key>NSRemindersFullAccessUsageDescription</key>

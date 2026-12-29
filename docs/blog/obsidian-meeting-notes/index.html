@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatic Meeting Notes in Obsidian for Mac | Overheard</title>
+<meta name="description" content="Save meeting transcripts to an Obsidian vault automatically. Get Markdown notes with speakers, timestamps and properties, and keep the original audio separate.">
+<meta name="author" content="Overheard">
+<link rel="canonical" href="https://getoverheard.dev/blog/obsidian-meeting-notes/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Save meeting notes to Obsidian on Mac", "description": "Save meeting transcripts to an Obsidian vault automatically. Get Markdown notes with speakers, timestamps and properties, and keep the original audio separate.", "url": "https://getoverheard.dev/blog/obsidian-meeting-notes/", "mainEntityOfPage": "https://getoverheard.dev/blog/obsidian-meeting-notes/", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "image": "https://getoverheard.dev/assets/poster.jpg", "author": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}, "publisher": {"@type": "Organization", "name": "Overheard", "url": "https://getoverheard.dev/"}}</script>
+<meta property="og:type" content="article">
+<meta property="og:title" content="Automatic Meeting Notes in Obsidian for Mac | Overheard">
+<meta property="og:description" content="Save meeting transcripts to an Obsidian vault automatically. Get Markdown notes with speakers, timestamps and properties, and keep the original audio separate.">
+<meta property="og:url" content="https://getoverheard.dev/blog/obsidian-meeting-notes/">
+<meta property="og:image" content="https://getoverheard.dev/assets/poster.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="../../assets/icon-tile.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Overheard blog" href="../feed.xml">
+<link rel="stylesheet" href="../blog.css">
+<link rel="stylesheet" href="../../assets/save-for-mac.css">
+<script defer src="../../assets/save-for-mac.js"></script>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="../../"><img src="../../assets/icon-tile.svg" alt="">Overheard</a>
+  <nav>
+    <a href="../" aria-current="page">Blog</a>
+    <a href="../../compare/">Compare</a>
+    <a class="hide-s" href="https://github.com/anonbeat1/overheard">GitHub</a>
+  </nav>
+  <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download</a>
+</header>
+
+<main class="wrap">
+<article>
+  <h1>Save meeting notes to Obsidian on Mac</h1>
+  <p class="meta">December 20, 2026 · Markdown</p>
+
+  <p class="lead">Choose a folder inside your Obsidian vault once. After a call, Overheard writes a Markdown note there with the transcript, speaker labels and timestamps. The original recording stays in your meeting library. You can use this workflow without an Obsidian plugin.</p>
+
+  <h2>Start with a separate folder</h2>
+  <ol>
+    <li>Create a folder such as <code>Meetings/Generated</code> inside your vault. If you sync or share the vault, anyone with access to that folder may be able to read the notes.</li>
+    <li>In Overheard, open <strong>Settings → Notes (Obsidian, Logseq, Notion…)</strong>. Click <strong>Choose…</strong> and select that folder.</li>
+    <li>Enable <strong>Export automatically</strong>. To export only selected meetings, leave it off and use <strong>Export note (Obsidian…)</strong> from a transcript.</li>
+    <li>Record a short test with your own voice. Once transcription finishes, look in the folder for a file named with the local date, time and app name.</li>
+  </ol>
+  <p>For local processing, use an Apple Silicon Mac with macOS 15 or later and <a href="../cohere-transcribe-2-nano-vs-2b-mac/">choose an on-device model</a>. A vault with sync enabled can still upload the resulting text.</p>
+
+  <h2>What the file looks like</h2>
+  <p>This abbreviated example uses a fictional call. The section between the dashed lines becomes <a href="https://obsidian.md/help/properties">Obsidian properties</a>. Participants come from the speaker labels. A summary appears above the transcript when one exists at export time.</p>
+<pre><code>---
+date: 2026-12-10T09:30
+source: zoom
+participants: ["Lena", "Marco"]
+tags: [meeting]
+---
+
+# Zoom — December 10, 2026 at 9:30 AM
+
+## Transcript
+
+**[00:04] Lena:** Can we ship on Friday?
+
+**[00:09] Marco:** Yes, after the checkout fix.</code></pre>
+  <h2>Keep your own edits safe</h2>
+  <p>Overheard can rewrite the exported file when you edit the transcript or generate a new summary. Keep your own commentary in a separate note and link to the generated note. For example, type <code>[[2026-12-10 09.30 Zoom]]</code> and choose the matching filename from your vault.</p>
+  <p>Try renaming a speaker in Overheard. With automatic export enabled, check that the updated name appears in the note. If the file is missing, use the manual export once to check the destination and file permissions. Choosing a folder does not backfill older calls.</p>
+  <p>The export copies text. To keep a separate copy of the audio, see <a href="../../cloud-storage/">recording backups</a>. To query several meetings, see <a href="../ask-claude-about-your-meetings/">Claude and Codex setup</a>.</p>
+
+  <div class="cta">
+    <img src="../../assets/icon-tile.svg" alt="">
+    <div><h3>Try Overheard</h3><p>Free for Apple Silicon Macs. Local transcription requires macOS 15 or later.</p></div>
+    <a class="dl" data-mac-download href="https://github.com/anonbeat1/overheard/releases/latest/download/Overheard-Mac.dmg">Download for Mac</a>
+  </div>
+</article>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Gabriele Spilotri Cavaiola · MIT</span>
+    <span><a href="../feed.xml">RSS</a> · <a href="https://github.com/anonbeat1/overheard">GitHub</a></span>
+  </div>
+</footer>
+</body>
+</html>
