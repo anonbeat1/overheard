@@ -858,3 +858,8 @@
 "Copia link" = "Copy link";
 "Link copiato" = "Link copied";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "Anyone with the link can see the year, source, totals, longest duration, weekday counts and joke. No names, event dates or text. The link never expires and cannot be revoked.";
+"Sei in muto: il microfono non viene registrato" = "You're muted: your microphone isn't being recorded";
+"Consenti Accessibilità per rispettare il muto" = "Allow Accessibility so mute is respected";
+"Non riesco a leggere il muto: il microfono viene registrato" = "Can't read the mute state: your microphone is being recorded";
+"Riattiva il mio microfono" = "Record my microphone again";
+"Non registrare il mio microfono" = "Don't record my microphone";

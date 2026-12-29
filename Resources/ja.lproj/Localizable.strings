@@ -851,3 +851,8 @@
 "Copia link" = "リンクをコピー";
 "Link copiato" = "リンクをコピーしました";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "リンクを知る人には年、ソース、合計、最長時間、曜日別件数、ジョークが表示されます。名前、予定日、本文は含みません。リンクに期限はなく、無効化できません。";
+"Sei in muto: il microfono non viene registrato" = "ミュート中のため、マイクは録音されません";
+"Consenti Accessibilità per rispettare il muto" = "ミュートを反映するにはアクセシビリティを許可してください";
+"Non riesco a leggere il muto: il microfono viene registrato" = "ミュート状態を読み取れないため、マイクは録音されています";
+"Riattiva il mio microfono" = "マイクの録音を再開";
+"Non registrare il mio microfono" = "マイクを録音しない";

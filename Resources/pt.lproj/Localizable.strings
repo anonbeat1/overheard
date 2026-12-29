@@ -851,3 +851,8 @@
 "Copia link" = "Copiar link";
 "Link copiato" = "Link copiado";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "O link mostra ano, origem, totais, duração máxima, contagem por dia da semana e piada. Sem nomes, datas de eventos ou texto. Não expira e não pode ser revogado.";
+"Sei in muto: il microfono non viene registrato" = "Você está no mudo: o microfone não é gravado";
+"Consenti Accessibilità per rispettare il muto" = "Permita Acessibilidade para respeitar o mudo";
+"Non riesco a leggere il muto: il microfono viene registrato" = "Não consigo ler o mudo: o microfone está sendo gravado";
+"Riattiva il mio microfono" = "Voltar a gravar meu microfone";
+"Non registrare il mio microfono" = "Não gravar meu microfone";

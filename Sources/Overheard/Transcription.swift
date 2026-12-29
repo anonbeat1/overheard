@@ -812,7 +812,7 @@ enum EchoGate {
 
         // eco tipica = mediana del rapporto mic/call quando la call è forte (di solito parlano solo gli altri)
         let loud = max(s.sorted()[n * 4 / 5], 1e-4)
-        let ratios = (0..<n).filter { s[$0] >= loud }.map { m[$0] / s[$0] }.sorted()
+        let ratios = (0..<n).filter { s[$0] >= loud && m[$0] > 0 }.map { m[$0] / s[$0] }.sorted()
         guard ratios.count > 100 else { return (mic, 0) }
         let echo = ratios[ratios.count / 2]
         guard echo > 0.05 else { return (mic, 0) } // cuffie: il microfono non sente la call

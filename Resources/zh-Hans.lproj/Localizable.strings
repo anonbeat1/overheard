@@ -851,3 +851,8 @@
 "Copia link" = "复制链接";
 "Link copiato" = "已复制链接";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "任何持有链接的人都能看到年份、来源、总计、最长时长、按星期几统计的次数和笑话。不含姓名、事件日期或正文。链接永久有效，无法撤销。";
+"Sei in muto: il microfono non viene registrato" = "你已静音，麦克风不会被录制";
+"Consenti Accessibilità per rispettare il muto" = "允许辅助功能权限以遵循静音状态";
+"Non riesco a leggere il muto: il microfono viene registrato" = "无法读取静音状态，麦克风正在录制";
+"Riattiva il mio microfono" = "恢复录制我的麦克风";
+"Non registrare il mio microfono" = "不录制我的麦克风";

@@ -3,6 +3,10 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## Unreleased
+
+- **Muted means muted**: while you are muted in the call, your microphone is recorded as silence. It needs the Accessibility permission, reads the microphone button of the call app when it can (Italian and English labels) and tells you in the panel whether you are muted or it cannot tell. A button in the panel stops recording your microphone by hand.
+
 ## 0.6
 
 - **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.

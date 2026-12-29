@@ -851,3 +851,8 @@
 "Copia link" = "Копировать ссылку";
 "Link copiato" = "Ссылка скопирована";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "По ссылке видны год, источник, итоги, максимальная длительность, число событий по дням недели и шутка. Имена, даты и текст событий скрыты. Ссылка бессрочна, отозвать её нельзя.";
+"Sei in muto: il microfono non viene registrato" = "Ваш микрофон выключен и не записывается";
+"Consenti Accessibilità per rispettare il muto" = "Разрешите Универсальный доступ, чтобы учитывать выключенный микрофон";
+"Non riesco a leggere il muto: il microfono viene registrato" = "Не удаётся определить, выключен ли микрофон: он записывается";
+"Riattiva il mio microfono" = "Снова записывать мой микрофон";
+"Non registrare il mio microfono" = "Не записывать мой микрофон";

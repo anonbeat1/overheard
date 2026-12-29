@@ -851,3 +851,8 @@
 "Copia link" = "Link kopieren";
 "Link copiato" = "Link kopiert";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "Wer den Link hat, sieht Jahr, Quelle, Summen, längste Dauer, Anzahl pro Wochentag und Witz. Keine Namen, Termindaten oder Texte. Der Link bleibt gültig und kann nicht widerrufen werden.";
+"Sei in muto: il microfono non viene registrato" = "Du bist stummgeschaltet: Das Mikrofon wird nicht aufgenommen";
+"Consenti Accessibilità per rispettare il muto" = "Bedienungshilfen erlauben, damit die Stummschaltung gilt";
+"Non riesco a leggere il muto: il microfono viene registrato" = "Stummschaltung nicht lesbar: Das Mikrofon wird aufgenommen";
+"Riattiva il mio microfono" = "Mein Mikrofon wieder aufnehmen";
+"Non registrare il mio microfono" = "Mein Mikrofon nicht aufnehmen";
