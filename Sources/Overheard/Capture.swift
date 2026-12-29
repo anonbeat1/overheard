@@ -309,7 +309,21 @@ final class MicCapture: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
     private var preferredName = ""
     private var lastSample = Date()
     private var timer: DispatchSourceTimer?
+    private let muted = OSAllocatedUnfairLock(initialState: false)
     private var errorObserver: NSObjectProtocol?
+
+    /// In muto nella call: i campioni si scrivono a zero, così la voce non arriva mai su disco
+    /// e mic.wav resta allineato con recording.wav.
+    func setMuted(_ on: Bool) {
+        guard muted.withLock({ old in defer { old = on }; return old != on }) else { return }
+        queue.async { [self] in log(on ? "microfono: in muto" : "microfono: riattivato") }
+    }
+
+    static func silence(_ buffer: AVAudioPCMBuffer) {
+        for b in UnsafeMutableAudioBufferListPointer(buffer.mutableAudioBufferList) {
+            if let data = b.mData { memset(data, 0, Int(b.mDataByteSize)) }
+        }
+    }
 
     static func deviceNames() -> [String] { devices().map(\.localizedName) }
 
@@ -405,6 +419,7 @@ final class MicCapture: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
         guard frames > 0, let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return }
         buf.frameLength = frames
         guard CMSampleBufferCopyPCMDataIntoAudioBufferList(sampleBuffer, at: 0, frameCount: Int32(frames), into: buf.mutableAudioBufferList) == noErr else { return }
+        if muted.withLock({ $0 }) { Self.silence(buf) }
         writer?.write(buf)
     }
 }
@@ -419,6 +434,7 @@ final class MeetingCapture {
     private let system = SystemAudioCapture()
     private let mic = MicCapture()
     private var spotter: KeywordSpotter?
+    private let muteMonitor = CallMuteMonitor()
     private(set) var micOK = true
 
     /// Microfono scelto nelle Impostazioni, altrimenti quello integrato: le cuffie Bluetooth come mic degradano l'audio (HFP)
@@ -449,7 +465,19 @@ final class MeetingCapture {
         }
         micOK = AVCaptureDevice.authorizationStatus(for: .audio) != .denied
         do { try mic.start(to: dir.appendingPathComponent("mic.tmp.wav"), deviceName: Self.micDevice, activity: activity, log: log) } catch { micOK = false }
+        if !CallMute.allowed {
+            log("muto: manca il permesso Accessibilità, il microfono si registra sempre")
+            if !UserDefaults.standard.bool(forKey: "askedAccessibility") { // il pulsante nel pannello resta
+                UserDefaults.standard.set(true, forKey: "askedAccessibility")
+                CallMute.requestAccess()
+            }
+        }
+        muteMonitor.start(log: { [weak self] in self?.log($0) }) { status in
+            DispatchQueue.main.async { MainActor.assumeIsolated { Recorder.shared.micStatus = status } }
+        }
     }
+
+    func setMicMuted(_ on: Bool) { mic.setMuted(on) }
 
     /// Eventi della cattura (ricostruzioni, silenzio aggiunto) in capture.log, per capire cosa è successo
     private func log(_ msg: String) {
@@ -476,6 +504,7 @@ final class MeetingCapture {
 
     /// Chiude i file e li rinomina (prima il mic, poi recording.wav che segnala la registrazione finita).
     func stop(_ done: @escaping () -> Void) {
+        muteMonitor.stop()
         DispatchQueue.global().async { [self] in
             system.stop()
             spotter?.stop()

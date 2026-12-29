@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "文字起こしモデルが必要です（約 700 MB、初回のみ）";
 "Testo pulito" = "クリーンテキスト";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "高速・軽量（450M パラメータ、約 700 MB）。8 GB RAM の Mac に最適です。";
+"Sei in muto: il microfono non viene registrato" = "ミュート中のため、マイクは録音されません";
+"Consenti Accessibilità per rispettare il muto" = "ミュートを反映するにはアクセシビリティを許可してください";
+"Non riesco a leggere il muto: il microfono viene registrato" = "ミュート状態を読み取れないため、マイクは録音されています";
+"Riattiva il mio microfono" = "マイクの録音を再開";
+"Non registrare il mio microfono" = "マイクを録音しない";

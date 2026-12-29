@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "ট্রান্সক্রিপশন মডেল প্রয়োজন (~700 MB, একবারই)";
 "Testo pulito" = "পরিষ্কার টেক্সট";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "দ্রুত ও হালকা (450M প্যারামিটার, ~700 MB)। 8 GB RAM-এর জন্য আদর্শ।";
+"Sei in muto: il microfono non viene registrato" = "আপনি মিউটে আছেন, মাইক্রোফোন রেকর্ড হচ্ছে না";
+"Consenti Accessibilità per rispettare il muto" = "মিউট মানতে অ্যাক্সেসিবিলিটির অনুমতি দিন";
+"Non riesco a leggere il muto: il microfono viene registrato" = "মিউটের অবস্থা পড়া যাচ্ছে না, মাইক্রোফোন রেকর্ড হচ্ছে";
+"Riattiva il mio microfono" = "আমার মাইক্রোফোন আবার রেকর্ড করুন";
+"Non registrare il mio microfono" = "আমার মাইক্রোফোন রেকর্ড করবেন না";

@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "ट्रांसक्रिप्शन मॉडल आवश्यक हैं (~700 MB, केवल एक बार)";
 "Testo pulito" = "साफ़ टेक्स्ट";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "तेज़ और हल्का (450M पैरामीटर, ~700 MB)। 8 GB RAM के लिए आदर्श।";
+"Sei in muto: il microfono non viene registrato" = "आप म्यूट पर हैं, माइक्रोफ़ोन रिकॉर्ड नहीं हो रहा";
+"Consenti Accessibilità per rispettare il muto" = "म्यूट का पालन करने के लिए एक्सेसिबिलिटी की अनुमति दें";
+"Non riesco a leggere il muto: il microfono viene registrato" = "म्यूट की स्थिति पढ़ी नहीं जा सकी, माइक्रोफ़ोन रिकॉर्ड हो रहा है";
+"Riattiva il mio microfono" = "मेरा माइक्रोफ़ोन फिर से रिकॉर्ड करें";
+"Non registrare il mio microfono" = "मेरा माइक्रोफ़ोन रिकॉर्ड न करें";

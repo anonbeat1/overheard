@@ -108,6 +108,10 @@ final class Recorder: ObservableObject {
     static let shared = Recorder()
 
     @Published var recording = false
+    @Published var micStatus = MicStatus.noCall { didSet { applyMute() } } // letto dall'app della call
+    @Published var manualMute = false { didSet { applyMute() } }
+    var micMuted: Bool { manualMute || micStatus == .muted } // il microfono non si registra
+    private func applyMute() { capture?.setMicMuted(micMuted) }
     @Published var since: Date?
     @Published var source = ""
     @Published var meeting: String?
@@ -393,6 +397,8 @@ final class Recorder: ObservableObject {
                 let c = try MeetingCapture(source: src)
                 capture = c
                 recording = true
+                micStatus = .noCall
+                manualMute = false
                 since = c.started
                 longNoticeSent = false
                 bookmarks = 0
@@ -882,6 +888,27 @@ struct MenuView: View {
                                 .font(.callout.weight(.medium))
                                 .foregroundStyle(.white.opacity(0.6))
                                 .disabled(rec.busy)
+                        }
+                        if rec.micMuted {
+                            Label("Sei in muto: il microfono non viene registrato", systemImage: "mic.slash.fill")
+                                .font(.caption.weight(.medium))
+                        } else if rec.micStatus == .unknown, CallMute.allowed {
+                            Label("Non riesco a leggere il muto: il microfono viene registrato", systemImage: "exclamationmark.triangle")
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.orange)
+                        }
+                        Button { rec.manualMute.toggle() } label: {
+                            Label(rec.manualMute ? "Riattiva il mio microfono" : "Non registrare il mio microfono",
+                                  systemImage: rec.manualMute ? "mic.fill" : "mic.slash")
+                        }
+                        .buttonStyle(.plain)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(.white.opacity(0.6))
+                        if !CallMute.allowed {
+                            Button("Consenti Accessibilità per rispettare il muto") { CallMute.requestAccess() }
+                                .buttonStyle(.plain)
+                                .font(.caption.weight(.medium))
+                                .foregroundStyle(.orange)
                         }
                         Button { notifyParticipants() } label: {
                             Label(notified ? "Copiato: incollalo nella chat della call" : "Avvisa i partecipanti",

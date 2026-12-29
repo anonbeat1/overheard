@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Требуются модели распознавания (~700 МБ, один раз)";
 "Testo pulito" = "Чистый текст";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Быстрая и лёгкая (450M параметров, ~700 МБ). Идеально для 8 ГБ ОЗУ.";
+"Sei in muto: il microfono non viene registrato" = "Ваш микрофон выключен и не записывается";
+"Consenti Accessibilità per rispettare il muto" = "Разрешите Универсальный доступ, чтобы учитывать выключенный микрофон";
+"Non riesco a leggere il muto: il microfono viene registrato" = "Не удаётся определить, выключен ли микрофон: он записывается";
+"Riattiva il mio microfono" = "Снова записывать мой микрофон";
+"Non registrare il mio microfono" = "Не записывать мой микрофон";

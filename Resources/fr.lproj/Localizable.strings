@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Modèles de transcription requis (~700 Mo, une seule fois)";
 "Testo pulito" = "Texte épuré";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Rapide et léger (450M paramètres, ~700 Mo). Idéal avec 8 Go de RAM.";
+"Sei in muto: il microfono non viene registrato" = "Micro coupé : votre voix n'est pas enregistrée";
+"Consenti Accessibilità per rispettare il muto" = "Autorisez Accessibilité pour respecter la coupure du micro";
+"Non riesco a leggere il muto: il microfono viene registrato" = "Impossible de lire l'état du micro : votre voix est enregistrée";
+"Riattiva il mio microfono" = "Enregistrer de nouveau mon micro";
+"Non registrare il mio microfono" = "Ne pas enregistrer mon micro";

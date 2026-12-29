@@ -832,3 +832,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Transcription models needed (~700 MB, one time)";
 "Testo pulito" = "Clean transcript";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Fast and lightweight (450M parameters, ~700 MB). Ideal for 8 GB of RAM.";
+"Sei in muto: il microfono non viene registrato" = "You're muted: your microphone isn't being recorded";
+"Consenti Accessibilità per rispettare il muto" = "Allow Accessibility so mute is respected";
+"Non riesco a leggere il muto: il microfono viene registrato" = "Can't read the mute state: your microphone is being recorded";
+"Riattiva il mio microfono" = "Record my microphone again";
+"Non registrare il mio microfono" = "Don't record my microphone";

@@ -825,3 +825,8 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "نماذج النسخ مطلوبة (~700 ميجابايت، مرة واحدة)";
 "Testo pulito" = "نص منقّح";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "سريع وخفيف (450M معلمة، ~700 ميجابايت). مثالي لذاكرة 8 جيجابايت.";
+"Sei in muto: il microfono non viene registrato" = "الميكروفون مكتوم ولا يتم تسجيله";
+"Consenti Accessibilità per rispettare il muto" = "اسمح بتسهيلات الاستخدام لمراعاة كتم الصوت";
+"Non riesco a leggere il muto: il microfono viene registrato" = "تعذّرت قراءة حالة الكتم، والميكروفون قيد التسجيل";
+"Riattiva il mio microfono" = "استئناف تسجيل ميكروفوني";
+"Non registrare il mio microfono" = "عدم تسجيل ميكروفوني";
