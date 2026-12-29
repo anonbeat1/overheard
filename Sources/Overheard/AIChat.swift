@@ -9,6 +9,7 @@ final class AIChat: ObservableObject {
         let id = UUID()
         let mine: Bool
         let text: String
+        var meeting: String? = nil // risposta su un meeting solo: i minuti citati sono cliccabili
     }
 
     @Published var messages: [Message] = []
@@ -20,6 +21,45 @@ final class AIChat: ObservableObject {
     private var appleTask: Task<Void, Never>?
 
     @Published var checking = true
+
+    /// La chat mostra il Markdown "in linea": titoli ed elenchi si sistemano qui, altrimenti restano # e trattini.
+    nonisolated static func readable(_ markdown: String) -> String {
+        markdown.components(separatedBy: "\n").map { line in
+            let indent = String(line.prefix { $0 == " " })
+            let body = line.dropFirst(indent.count)
+            if body.hasPrefix("- ") || body.hasPrefix("* ") { return indent + "•  " + body.dropFirst(2) }
+            let title = body.drop { $0 == "#" }
+            if title.count < body.count, title.hasPrefix(" ") {
+                return "**" + title.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: "**", with: "") + "**"
+            }
+            return line
+        }.joined(separator: "\n")
+    }
+
+    /// Minuti citati tra parentesi quadre ("[07:12]", "[1:47:52–1:52:35]"), in secondi.
+    nonisolated static func times(_ text: String) -> [(range: Range<String.Index>, seconds: Double)] {
+        text.matches(of: #/\[[0-9:–\- ,]+\]/#).flatMap { group in
+            text[group.range].matches(of: #/(?:[0-9]+:)?[0-9]{1,2}:[0-9]{2}/#).map { m in
+                (m.range, m.output.split(separator: ":").reduce(0) { $0 * 60 + (Double($1) ?? 0) })
+            }
+        }
+    }
+
+    nonisolated static func linkingTimes(_ text: AttributedString) -> AttributedString {
+        var out = text
+        let plain = String(text.characters)
+        for time in times(plain) {
+            let start = out.characters.index(out.startIndex, offsetBy: plain.distance(from: plain.startIndex, to: time.range.lowerBound))
+            let end = out.characters.index(start, offsetBy: plain.distance(from: time.range.lowerBound, to: time.range.upperBound))
+            out[start..<end].link = URL(string: "overheard-time:\(Int(time.seconds))")
+        }
+        return out
+    }
+
+    nonisolated static func rich(_ text: String) -> AttributedString {
+        (try? AttributedString(markdown: readable(text), options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace)))
+            ?? AttributedString(text)
+    }
 
     init() { detect() }
 
@@ -63,6 +103,7 @@ final class AIChat: ObservableObject {
         // domande di seguito: si passa la conversazione recente (le sessioni non vengono salvate)
         let history = messages.suffix(6).map { ($0.mine ? "User: " : "Assistant: ") + $0.text }.joined(separator: "\n\n")
         messages.append(Message(mine: true, text: q))
+        let asked = meeting?.id
         var prompt = ""
         if let m = meeting { prompt += "Answer only about the meeting in folder \(m.id) (\(m.app), \(m.when)).\n\n" }
         if !history.isEmpty { prompt += "Conversation so far:\n\(history)\n\nNew question: " }
@@ -96,7 +137,7 @@ final class AIChat: ObservableObject {
                     text = String(localized: "Errore: ") + (detail.isEmpty ? String(localized: "nessuna risposta") : detail)
                     if proc.terminationStatus == 127 { text = String(localized: "Claude Code o Codex non trovato: installalo e fai il login nel Terminale.") }
                 }
-                self.messages.append(Message(mine: false, text: text))
+                self.messages.append(Message(mine: false, text: text, meeting: asked))
                 self.busy = false
                 self.process = nil
             }
@@ -133,7 +174,7 @@ final class AIChat: ObservableObject {
                 text = String(localized: "Errore: ") + error.localizedDescription
             }
             if Task.isCancelled { text = String(localized: "Interrotto.") }
-            messages.append(Message(mine: false, text: text))
+            messages.append(Message(mine: false, text: text, meeting: meeting?.id))
             busy = false
             appleTask = nil
         }
@@ -230,9 +271,14 @@ final class AIChat: ObservableObject {
 struct AIChatView: View {
     @ObservedObject var chat: AIChat
     let meeting: Meeting?
+    var onJump: (Double) -> Void = { _ in }
     @State private var input = ""
     @State private var allMeetings = true
     @FocusState private var focused: Bool
+    @AppStorage("chat.wide") private var wide = false
+    @State private var collapsed: Set<UUID> = []
+    @State private var copied: UUID?
+    @State private var atBottom = true
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -246,6 +292,11 @@ struct AIChatView: View {
                     }
                     .labelsHidden().pickerStyle(.segmented).frame(width: chat.tools.count > 2 ? 190 : 130)
                 }
+                Button { withAnimation { wide.toggle() } } label: {
+                    Image(systemName: wide ? "arrow.down.right.and.arrow.up.left" : "arrow.up.left.and.arrow.down.right")
+                }
+                .buttonStyle(.plain).foregroundStyle(.white.opacity(0.5))
+                .help(wide ? "Restringi la chat" : "Allarga la chat")
                 if !chat.messages.isEmpty {
                     Button { chat.clear() } label: { Image(systemName: "trash") }
                         .buttonStyle(.plain).foregroundStyle(.white.opacity(0.5)).help("Nuova conversazione")
@@ -282,7 +333,7 @@ struct AIChatView: View {
             } else {
                 ScrollViewReader { proxy in
                     ScrollView {
-                        VStack(alignment: .leading, spacing: 10) {
+                        LazyVStack(alignment: .leading, spacing: 10) {
                             if chat.messages.isEmpty {
                                 Text("Esempi:\n• Cosa abbiamo deciso questa settimana?\n• In quali meeting si è parlato di budget?\n• Che cosa mi è stato chiesto di fare?")
                                     .font(.callout).foregroundStyle(.white.opacity(0.45))
@@ -300,10 +351,28 @@ struct AIChatView: View {
                                 }
                                 .id("busy")
                             }
+                            Color.clear.frame(height: 1).id("end")
+                                .onAppear { atBottom = true }
+                                .onDisappear { atBottom = false }
                         }
                         .frame(maxWidth: .infinity, alignment: .leading)
                     }
-                    .onChange(of: chat.messages.count) { _, _ in withAnimation { proxy.scrollTo(chat.messages.last?.id, anchor: .bottom) } }
+                    // una risposta si legge dall'inizio; la propria domanda resta in fondo
+                    .onChange(of: chat.messages.count) { _, _ in
+                        guard let last = chat.messages.last else { return }
+                        withAnimation { last.mine ? proxy.scrollTo("end", anchor: .bottom) : proxy.scrollTo(last.id, anchor: .top) }
+                    }
+                    .onAppear { proxy.scrollTo("end", anchor: .bottom) }
+                    .overlay(alignment: .bottomTrailing) {
+                        if !atBottom && !chat.messages.isEmpty {
+                            Button { withAnimation { proxy.scrollTo("end", anchor: .bottom) } } label: {
+                                Image(systemName: "arrow.down").font(.system(size: 12, weight: .bold))
+                                    .frame(width: 28, height: 28)
+                                    .background(.regularMaterial, in: Circle())
+                            }
+                            .buttonStyle(.plain).padding(4).help("Vai in fondo")
+                        }
+                    }
                 }
 
                 HStack(spacing: 8) {
@@ -324,7 +393,7 @@ struct AIChatView: View {
         .padding(.horizontal, 16)
         .padding(.top, 38)
         .padding(.bottom, 16)
-        .frame(width: 340)
+        .frame(minWidth: 340, maxWidth: wide ? 620 : 340)
         .background(Color.white.opacity(0.04))
         .onAppear { focused = true; chat.detect() }
     }
@@ -335,13 +404,51 @@ struct AIChatView: View {
     }
 
     private func bubble(_ m: AIChat.Message) -> some View {
-        HStack {
+        // i link valgono solo se il meeting aperto è quello della risposta
+        let linked = !m.mine && m.meeting != nil && m.meeting == meeting?.id
+        let text = linked ? AIChat.linkingTimes(AIChat.rich(m.text)) : AIChat.rich(m.text)
+        let long = m.text.count > 600 || m.text.components(separatedBy: "\n").count > 12
+        let short = collapsed.contains(m.id)
+        return HStack {
             if m.mine { Spacer(minLength: 40) }
-            Text((try? AttributedString(markdown: m.text, options: .init(interpretedSyntax: .inlineOnlyPreservingWhitespace))) ?? AttributedString(m.text))
-                .font(.callout).lineSpacing(2).textSelection(.enabled)
-                .padding(10)
-                .background(m.mine ? Color.orange.opacity(0.25) : Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+            VStack(alignment: m.mine ? .trailing : .leading, spacing: 4) {
+                Text(text)
+                    .font(.callout).lineSpacing(2).textSelection(.enabled)
+                    .lineLimit(short ? 6 : nil)
+                    .tint(.orange)
+                    .environment(\.openURL, OpenURLAction { url in
+                        // il testo viene dall'AI, che legge parole di chiunque: nessun altro link si apre da solo
+                        guard url.scheme == "overheard-time", let seconds = Double(url.absoluteString.dropFirst("overheard-time:".count)) else { return .systemAction }
+                        onJump(seconds)
+                        return .handled
+                    })
+                    .padding(10)
+                    .background(m.mine ? Color.orange.opacity(0.25) : Color.white.opacity(0.07), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                HStack(spacing: 12) {
+                    Button { copy(m.id, String(text.characters)) } label: {
+                        Label(copied == m.id ? "Copiato" : "Copia", systemImage: copied == m.id ? "checkmark" : "doc.on.doc")
+                    }
+                    if long {
+                        Button { if short { collapsed.remove(m.id) } else { collapsed.insert(m.id) } } label: {
+                            Label(short ? "Mostra tutto" : "Riduci", systemImage: short ? "chevron.down" : "chevron.up")
+                        }
+                    }
+                }
+                .buttonStyle(.plain).font(.caption).foregroundStyle(.white.opacity(0.45))
+                .padding(.horizontal, 4)
+            }
             if !m.mine { Spacer(minLength: 0) }
+        }
+        .id(m.id)
+    }
+
+    private func copy(_ id: UUID, _ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
+        copied = id
+        Task {
+            try? await Task.sleep(for: .seconds(1.5))
+            if copied == id { copied = nil }
         }
     }
 }

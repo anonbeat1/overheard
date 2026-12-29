@@ -3,6 +3,10 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## Unreleased
+
+- **A better chat**: copy any message, collapse long ones, widen the panel, jump to the bottom, click a cited minute to open the transcript there; lists and headings are easier to read and a new answer opens at its beginning.
+
 ## 0.6
 
 - **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.
