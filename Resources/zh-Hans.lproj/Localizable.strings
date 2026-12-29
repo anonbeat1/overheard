@@ -741,7 +741,6 @@
 "Informativa sulla privacy" = "隐私政策";
 "Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp、Telegram 和 FaceTime 通话";
 
-"Registra anche queste chiamate quando usano il microfono" = "当这些通话使用麦克风时也自动录制";
 "Aggiungi ai Promemoria" = "添加到提醒事项";
 "%lld aggiunte a Promemoria" = "已添加 %lld 项到提醒事项";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "访问被拒绝：系统设置 → 隐私与安全性 → 提醒事项 → Overheard";
@@ -766,7 +765,6 @@
 "La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "这台 Mac 无法识别会议语言：请在“转录”中选择其他语言，或在系统设置 → 键盘 → 听写中添加该语言。";
 "Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp、Telegram 和 FaceTime / Discord 通话";
 
-"Registra anche queste chiamate quando usano il microfono" = "当这些通话使用麦克风时也自动录制";
 "Disattivato" = "关闭";
 "Mostra una notifica" = "显示通知";
 "Chiamata rilevata" = "检测到通话";
@@ -851,3 +849,6 @@
 "Copia link" = "复制链接";
 "Link copiato" = "已复制链接";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "任何持有链接的人都能看到年份、来源、总计、最长时长、按星期几统计的次数和笑话。不含姓名、事件日期或正文。链接永久有效，无法撤销。";
+"Registro" = "录音";
+"Non registro" = "不录音";
+"Ti chiede se registrare, senza partire da sola" = "询问是否录音，绝不自动开始";

@@ -25,6 +25,22 @@ final class BackgroundCallsTests: XCTestCase {
         XCTAssertNil(BackgroundCalls.conferenceSource(URL(string: "https://webex.com.example.org/meeting")!))
     }
 
+    func testPendingCallEndsOnlyAfterTwoSilentChecks() {
+        var call = PendingCall(bundleID: "net.whatsapp.whatsapp", source: "whatsapp")
+        XCTAssertFalse(call.ended(active: false))
+        XCTAssertFalse(call.ended(active: true))
+        XCTAssertFalse(call.ended(active: false))
+        XCTAssertTrue(call.ended(active: false))
+    }
+
+    func testAutomaticStartNeedsAudioOutputFromTheSameApp() {
+        XCTAssertFalse(hasCallOutput("slack", outputBundleIDs: []))
+        XCTAssertFalse(hasCallOutput("slack", outputBundleIDs: ["com.spotify.client"]))
+        XCTAssertTrue(hasCallOutput("slack", outputBundleIDs: ["com.tinyspeck.slackmacgap.helper"]))
+        XCTAssertTrue(hasCallOutput("meet", outputBundleIDs: ["com.spotify.client", "com.google.Chrome.helper"]))
+        XCTAssertTrue(hasCallOutput("webex", outputBundleIDs: ["Cisco-Systems.Spark"]))
+    }
+
     func testPromptsOnceAndIgnoresBriefAudioInterruption() {
         var detection = BackgroundCallDetection()
         XCTAssertNil(detection.launchSource("webex", appIsOpen: false))

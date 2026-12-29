@@ -70,6 +70,12 @@ func meetingSource(bundleIDs activeBundleIDs: [String] = micUsers(), duplexBundl
     return nil
 }
 
+/// Per partire da soli serve anche l'uscita audio della stessa app: una nota vocale registrata usa solo il microfono.
+/// Confronto per sorgente e non per processo: ingresso e uscita possono stare in processi diversi.
+func hasCallOutput(_ source: String, outputBundleIDs: [String] = audioUsers(input: false, output: true)) -> Bool {
+    outputBundleIDs.contains { meetingSource(bundleIDs: [$0], duplexBundleIDs: [$0]) == source }
+}
+
 // MARK: - Stato e azioni
 
 struct RecordingSilence {
@@ -103,6 +109,26 @@ struct RecordingSilence {
     }
 }
 
+/// Chiamata per cui abbiamo chiesto se registrare: resta finché l'app non lascia l'audio, anche dopo "Non registro".
+struct PendingCall {
+    let bundleID: String
+    let source: String
+    let notificationID: String
+    private var misses = 0
+
+    init(bundleID: String, source: String, notificationID: String = UUID().uuidString) {
+        self.bundleID = bundleID
+        self.source = source
+        self.notificationID = notificationID
+    }
+
+    /// Finita dopo due controlli di fila senza audio, per non cadere su una breve interruzione
+    mutating func ended(active: Bool) -> Bool {
+        misses = active ? 0 : misses + 1
+        return misses >= 2
+    }
+}
+
 @MainActor
 final class Recorder: ObservableObject {
     static let shared = Recorder()
@@ -116,7 +142,7 @@ final class Recorder: ObservableObject {
     @Published var autoDetect = UserDefaults.standard.object(forKey: "autoDetect") as? Bool ?? true {
         didSet { UserDefaults.standard.set(autoDetect, forKey: "autoDetect") }
     }
-    /// Registra in automatico anche le chiamate WhatsApp, Telegram, FaceTime e Discord (spenta di default: sono chiamate private)
+    /// Chiede se registrare anche le chiamate WhatsApp, Telegram, FaceTime e Discord, mai in automatico (spenta di default: sono chiamate private)
     @Published var chatCalls = UserDefaults.standard.bool(forKey: "autoDetect.chatCalls") {
         didSet { UserDefaults.standard.set(chatCalls, forKey: "autoDetect.chatCalls") }
     }
@@ -171,10 +197,9 @@ final class Recorder: ObservableObject {
     private var sawMeeting = false // la call è stata vista durante la registrazione
     private var goneSince: Date?
     private var silence = RecordingSilence()
-    private var chatStreak = 0
-    private var pendingCall: (bundleID: String, notificationID: String)?
+    private var callStreak = 0
+    private var pendingCall: PendingCall?
     private var backgroundRecordingBundleID: String?
-    private var pendingCallMisses = 0
 
     func startRecording() {
         guard capture == nil, !busy else { return }
@@ -189,31 +214,35 @@ final class Recorder: ObservableObject {
         switch BackgroundCallMode.current {
         case .off:
             handled = true
-        case .record:
+        case .record where !Self.chatSources.contains(source): // le chiamate di chat chiedono sempre
             handled = true
             guard capture == nil, !busy else { return }
             startBackgroundRecording(bundleID: bundleID, source: source)
-        case .notify:
+        case .record, .notify:
             handled = true
-            let notificationID = UUID().uuidString
-            pendingCall = (bundleID, notificationID)
-            let content = UNMutableNotificationContent()
-            content.title = String(localized: "Chiamata rilevata")
-            let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID)
-            content.body = appURL.map { FileManager.default.displayName(atPath: $0.path) } ?? sourceLabel(source).0
-            content.categoryIdentifier = "START_CALL"
-            UNUserNotificationCenter.current().add(
-                UNNotificationRequest(identifier: notificationID, content: content, trigger: nil)
-            )
+            askToRecord(bundleID: bundleID, source: source)
         }
+    }
+
+    private func askToRecord(bundleID: String, source: String) {
+        clearBackgroundCall()
+        let call = PendingCall(bundleID: bundleID, source: source)
+        pendingCall = call
+        let content = UNMutableNotificationContent()
+        content.title = String(localized: "Chiamata rilevata")
+        let appURL = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID)
+        content.body = appURL.map { FileManager.default.displayName(atPath: $0.path) } ?? sourceLabel(source).0
+        content.categoryIdentifier = "START_CALL"
+        UNUserNotificationCenter.current().add(
+            UNNotificationRequest(identifier: call.notificationID, content: content, trigger: nil)
+        )
     }
 
     func acceptBackgroundCall(notificationID: String) {
         guard let call = pendingCall, call.notificationID == notificationID else { return }
         clearBackgroundCall()
         guard BackgroundCalls.hasCallAudio(call.bundleID) else { return }
-        let source = meetingSource(bundleIDs: [call.bundleID], duplexBundleIDs: [call.bundleID]) ?? "altro"
-        startBackgroundRecording(bundleID: call.bundleID, source: source, announce: false)
+        startBackgroundRecording(bundleID: call.bundleID, source: call.source, announce: false)
     }
 
     private func startBackgroundRecording(bundleID: String, source: String, announce: Bool = true) {
@@ -226,10 +255,14 @@ final class Recorder: ObservableObject {
         }
     }
 
+    func declineCall(notificationID: String) {
+        guard pendingCall?.notificationID == notificationID else { return }
+        UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [notificationID])
+    }
+
     private func clearBackgroundCall() {
         guard let call = pendingCall else { return }
         pendingCall = nil
-        pendingCallMisses = 0
         UNUserNotificationCenter.current().removeDeliveredNotifications(withIdentifiers: [call.notificationID])
         UNUserNotificationCenter.current().removePendingNotificationRequests(withIdentifiers: [call.notificationID])
     }
@@ -256,10 +289,20 @@ final class Recorder: ObservableObject {
             notify(String(localized: "Registrazione in corso da \(Int(Recorder.longRecordingNotice / 3600)) ore"),
                    String(localized: "Se la riunione è finita, fermala: le registrazioni molto lunghe sono più lente e difficili da trascrivere."))
         }
-        if let call = pendingCall {
-            pendingCallMisses = BackgroundCalls.hasCallAudio(call.bundleID, inputBundleIDs: bundleIDs) ? 0 : pendingCallMisses + 1
-            if pendingCallMisses >= 2 { clearBackgroundCall() }
-            else if capture == nil { return }
+        if var call = pendingCall {
+            let ended = call.ended(active: BackgroundCalls.hasCallAudio(call.bundleID, inputBundleIDs: bundleIDs))
+            pendingCall = call
+            if ended {
+                // L'app ha lasciato l'audio: la prossima chiamata va gestita da capo
+                clearBackgroundCall()
+                handled = false
+            } else if Self.chatSources.contains(call.source), let m = meeting, !Self.chatSources.contains(m) {
+                // Una riunione vera parte mentre la domanda è ancora aperta: non deve restare bloccata
+                clearBackgroundCall()
+                handled = false
+            } else if capture == nil {
+                return
+            }
         }
         if let capture {
             // Se allo start la call non era ancora partita, aggiorna la sorgente appena la vede
@@ -286,15 +329,22 @@ final class Recorder: ObservableObject {
             if !busy { checkSilence(capture) }
         } else if let m = meeting {
             let isChat = Self.chatSources.contains(m)
-            chatStreak = isChat ? chatStreak + 1 : 0
-            // Le chiamate di chat partono solo se confermate da due controlli di fila (~6 s)
-            if !handled && autoDetect && (isChat ? chatCalls && chatStreak >= 2 : true) {
-                handled = true
-                toggle(auto: m)
+            callStreak = hasCallOutput(m) ? callStreak + 1 : 0
+            // Due controlli di fila (~6 s), così il suono di avvio di una nota vocale non basta
+            if !handled && autoDetect && callStreak >= 2 && (!isChat || chatCalls) {
+                if !isChat {
+                    handled = true
+                    toggle(auto: m)
+                } else if let bundleID = micUsers(duplex: true).map({ $0.lowercased() })
+                    .first(where: { meetingSource(bundleIDs: [$0], duplexBundleIDs: [$0]) == m }) {
+                    // Chiamate private e note vocali: si chiede, non si registra da soli
+                    handled = true
+                    askToRecord(bundleID: bundleID, source: m)
+                }
             }
         } else {
             handled = false
-            chatStreak = 0
+            callStreak = 0
         }
     }
 
@@ -503,12 +553,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         let center = UNUserNotificationCenter.current()
         center.delegate = self
         let discard = UNNotificationAction(identifier: "DISCARD", title: String(localized: "Non registrare"), options: [.destructive])
-        let start = UNNotificationAction(identifier: "START_RECORDING", title: String(localized: "Avvia registrazione"))
+        let start = UNNotificationAction(identifier: "START_RECORDING", title: String(localized: "Registro"))
+        let skip = UNNotificationAction(identifier: "SKIP_CALL", title: String(localized: "Non registro"))
         let keep = UNNotificationAction(identifier: "KEEP_RECORDING", title: String(localized: "Continua a registrare"))
         let stop = UNNotificationAction(identifier: "STOP_RECORDING", title: String(localized: "Ferma registrazione"))
         center.setNotificationCategories([
             UNNotificationCategory(identifier: "AUTOREC", actions: [discard], intentIdentifiers: []),
-            UNNotificationCategory(identifier: "START_CALL", actions: [start], intentIdentifiers: []),
+            UNNotificationCategory(identifier: "START_CALL", actions: [start, skip], intentIdentifiers: []),
             UNNotificationCategory(identifier: "RECORDING_SILENCE", actions: [keep, stop], intentIdentifiers: []),
         ])
         // i nuovi utenti la concedono nell'introduzione, non al primo avvio insieme a tutto il resto
@@ -576,6 +627,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
             switch action {
             case "START_RECORDING":
                 Recorder.shared.acceptBackgroundCall(notificationID: id)
+            case "SKIP_CALL":
+                Recorder.shared.declineCall(notificationID: id)
             case "DISCARD":
                 if Recorder.shared.recording { Recorder.shared.toggle(discard: true) }
             case "KEEP_RECORDING", "STOP_RECORDING":

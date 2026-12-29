@@ -317,7 +317,6 @@
 "Non trovato" = "Not found";
 "La chiave ElevenLabs non ha il permesso Speech to Text: abilitalo su elevenlabs.io → API Keys" = "The ElevenLabs key lacks the Speech to Text permission: enable it at elevenlabs.io → API Keys";
 "Credito ElevenLabs esaurito" = "ElevenLabs credits used up";
-"ElevenLabs HTTP %lld: %@" = "ElevenLabs HTTP %lld: %@";
 "ElevenLabs non raggiungibile: %@" = "Cannot reach ElevenLabs: %@";
 "Verifica" = "Test";
 "Verifico la chiave con ElevenLabs…" = "Testing the key with ElevenLabs…";
@@ -509,7 +508,6 @@
 "Come funziona" = "How it works";
 "Cosa caricare" = "What to upload";
 "Audio delle registrazioni" = "Recording audio";
-"Transcript" = "Transcript";
 "Riassunto, decisioni e action item" = "Summary, decisions and action items";
 "Segnalibri" = "Bookmarks";
 "Altri file nella cartella della riunione" = "Other files in the meeting folder";
@@ -748,7 +746,6 @@
 "Informativa sulla privacy" = "Privacy Policy";
 "Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp, Telegram and FaceTime calls";
 
-"Registra anche queste chiamate quando usano il microfono" = "Also record these calls when they use the microphone";
 "Aggiungi ai Promemoria" = "Add to Reminders";
 "%lld aggiunte a Promemoria" = "%lld added to Reminders";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "Access denied: System Settings → Privacy & Security → Reminders → Overheard";
@@ -773,7 +770,6 @@
 "La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "The meeting language cannot be recognised on this Mac: choose another one under Transcription, or add it in System Settings → Keyboard → Dictation.";
 "Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp, Telegram, FaceTime and Discord calls";
 
-"Registra anche queste chiamate quando usano il microfono" = "Also record these calls when they use the microphone";
 "Disattivato" = "Off";
 "Mostra una notifica" = "Show a notification";
 "Chiamata rilevata" = "Call detected";
@@ -858,3 +854,6 @@
 "Copia link" = "Copy link";
 "Link copiato" = "Link copied";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "Anyone with the link can see the year, source, totals, longest duration, weekday counts and joke. No names, event dates or text. The link never expires and cannot be revoked.";
+"Registro" = "Record";
+"Non registro" = "Don't record";
+"Ti chiede se registrare, senza partire da sola" = "Asks whether to record, never starts by itself";

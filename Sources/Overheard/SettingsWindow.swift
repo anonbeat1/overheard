@@ -142,7 +142,7 @@ struct SettingsView: View {
                 Divider().overlay(Color.white.opacity(0.1))
                 row("Registra automaticamente", "Parte quando Meet, Teams, Slack, Webex o Zoom usano il microfono", $rec.autoDetect)
                 Divider().overlay(Color.white.opacity(0.1))
-                row("Chiamate WhatsApp, Telegram, FaceTime e Discord", "Registra anche queste chiamate quando usano il microfono", $rec.chatCalls)
+                row("Chiamate WhatsApp, Telegram, FaceTime e Discord", "Ti chiede se registrare, senza partire da sola", $rec.chatCalls)
                 Divider().overlay(Color.white.opacity(0.1))
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {

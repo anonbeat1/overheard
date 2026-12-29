@@ -3,6 +3,11 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## Unreleased
+
+- WhatsApp, Telegram, FaceTime and Discord calls no longer start recording on their own, so voice messages are not recorded. A notification asks **Record** or **Don't record**, and goes away when the call ends.
+- Voice messages that only use the microphone, in Slack, Teams or a browser, no longer start a recording: automatic recording waits for the app to play audio too.
+
 ## 0.6
 
 - **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.
