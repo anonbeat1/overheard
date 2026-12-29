@@ -825,3 +825,9 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Требуются модели распознавания (~700 МБ, один раз)";
 "Testo pulito" = "Чистый текст";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Быстрая и лёгкая (450M параметров, ~700 МБ). Идеально для 8 ГБ ОЗУ.";
+"Allarga la chat" = "Расширить чат";
+"Copiato" = "Скопировано";
+"Mostra tutto" = "Показать всё";
+"Restringi la chat" = "Сузить чат";
+"Riduci" = "Свернуть";
+"Vai in fondo" = "Перейти в конец";

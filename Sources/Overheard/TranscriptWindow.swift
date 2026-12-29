@@ -865,6 +865,7 @@ struct LibraryView: View {
     @State var selected: String?
     @State var query = ""
     @State var startAt: Double?
+    @State private var jumps = 0 // un clic su un minuto in chat ricrea il transcript su quel punto
     var ask: String?
     var openChat = false
     var openLink = false
@@ -1015,12 +1016,12 @@ struct LibraryView: View {
 
             if let m = meetings.first(where: { $0.id == selected }) {
                 TranscriptView(meeting: m, highlight: query, startAt: startAt, series: MeetingSeries.members(of: m, in: meetings),
-                               onOpen: { selected = $0 }, onAsk: { showChat = true; chat.ask($0, meeting: nil) }).id(m.id)
+                               onOpen: { selected = $0 }, onAsk: { showChat = true; chat.ask($0, meeting: nil) }).id("\(m.id) \(jumps)")
             } else {
                 Text("Seleziona una riunione").foregroundStyle(.white.opacity(0.5)).frame(maxWidth: .infinity, maxHeight: .infinity)
             }
             if showChat {
-                AIChatView(chat: chat, meeting: meetings.first { $0.id == selected })
+                AIChatView(chat: chat, meeting: meetings.first { $0.id == selected }) { startAt = $0; jumps += 1 }
             }
         }
         .frame(minWidth: 760, minHeight: 480)

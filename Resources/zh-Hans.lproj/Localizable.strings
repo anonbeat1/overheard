@@ -825,3 +825,9 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "需要下载转录模型（~700 MB，仅需一次）";
 "Testo pulito" = "纯净文本";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "快速轻量（450M 参数，~700 MB），适合 8 GB 内存设备。";
+"Allarga la chat" = "加宽聊天";
+"Copiato" = "已复制";
+"Mostra tutto" = "全部显示";
+"Restringi la chat" = "收窄聊天";
+"Riduci" = "收起";
+"Vai in fondo" = "回到底部";

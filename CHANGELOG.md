@@ -3,6 +3,10 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## Unreleased
+
+- **A better chat**: copy any message, collapse long ones, widen the panel, jump to the bottom, click a cited minute to open the transcript there; lists and headings are easier to read and a new answer opens at its beginning.
+
 ## 0.5.1
 
 - **When Overheard is closed** works: in 0.5 it showed "Monitor unavailable" and could not start. If you had turned it on, it starts by itself after this update.

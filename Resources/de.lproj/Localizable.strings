@@ -825,3 +825,9 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Transkriptionsmodelle erforderlich (~700 MB, einmalig)";
 "Testo pulito" = "Bereinigter Text";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Schnell und leichtgewichtig (450M Parameter, ~700 MB). Ideal bei 8 GB RAM.";
+"Allarga la chat" = "Chat verbreitern";
+"Copiato" = "Kopiert";
+"Mostra tutto" = "Alles anzeigen";
+"Restringi la chat" = "Chat verschmälern";
+"Riduci" = "Einklappen";
+"Vai in fondo" = "Ans Ende springen";

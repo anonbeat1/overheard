@@ -832,3 +832,9 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "Transcription models needed (~700 MB, one time)";
 "Testo pulito" = "Clean transcript";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "Fast and lightweight (450M parameters, ~700 MB). Ideal for 8 GB of RAM.";
+"Allarga la chat" = "Widen the chat";
+"Copiato" = "Copied";
+"Mostra tutto" = "Show all";
+"Restringi la chat" = "Narrow the chat";
+"Riduci" = "Collapse";
+"Vai in fondo" = "Go to the bottom";

@@ -825,3 +825,9 @@
 "Servono i modelli di trascrizione (~700 MB, una volta sola)" = "文字起こしモデルが必要です（約 700 MB、初回のみ）";
 "Testo pulito" = "クリーンテキスト";
 "Veloce e leggero (450M parametri, ~700 MB). Ideale con 8 GB di RAM." = "高速・軽量（450M パラメータ、約 700 MB）。8 GB RAM の Mac に最適です。";
+"Allarga la chat" = "チャットを広げる";
+"Copiato" = "コピーしました";
+"Mostra tutto" = "すべて表示";
+"Restringi la chat" = "チャットを狭める";
+"Riduci" = "折りたたむ";
+"Vai in fondo" = "一番下へ";
