@@ -7,6 +7,12 @@ in the update window and on the GitHub release, so write it for people who use t
 
 - **Muted means muted**: while you are muted in the call, your microphone is recorded as silence. It needs the Accessibility permission, reads the microphone button of the call app when it can (Italian and English labels) and tells you in the panel whether you are muted or it cannot tell. A button in the panel stops recording your microphone by hand.
 
+## 0.6
+
+- **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.
+- See how much time you booked, your busiest weekday and how many naps you could have taken. Totals reflect scheduled time, including overlapping events.
+- Pick a joke and save a PNG or copy a link to the interactive recap. Anyone with the link can see the aggregate stats and joke. Event titles, attendee names and transcripts stay out of the link.
+
 ## 0.5.1
 
 - **When Overheard is closed** works: in 0.5 it showed "Monitor unavailable" and could not start. If you had turned it on, it starts by itself after this update.
