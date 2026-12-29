@@ -741,7 +741,6 @@
 "Informativa sulla privacy" = "गोपनीयता नीति";
 "Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp, Telegram और FaceTime कॉल";
 
-"Registra anche queste chiamate quando usano il microfono" = "जब ये कॉल माइक्रोफ़ोन का उपयोग करें तो इन्हें भी रिकॉर्ड करें";
 "Aggiungi ai Promemoria" = "रिमाइंडर में जोड़ें";
 "%lld aggiunte a Promemoria" = "%lld रिमाइंडर में जोड़े गए";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "एक्सेस नहीं मिला: सिस्टम सेटिंग्स → गोपनीयता और सुरक्षा → रिमाइंडर → Overheard";
@@ -766,7 +765,6 @@
 "La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "मीटिंग की भाषा इस Mac पर पहचानी नहीं जा सकती: ट्रांसक्रिप्शन में कोई दूसरी चुनें, या सिस्टम सेटिंग्स → कीबोर्ड → डिक्टेशन में इसे जोड़ें।";
 "Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp, Telegram और FaceTime / Discord कॉल";
 
-"Registra anche queste chiamate quando usano il microfono" = "जब ये कॉल माइक्रोफ़ोन का उपयोग करें तो इन्हें भी रिकॉर्ड करें";
 "Disattivato" = "बंद";
 "Mostra una notifica" = "सूचना दिखाएँ";
 "Chiamata rilevata" = "कॉल का पता चला";
@@ -851,3 +849,6 @@
 "Copia link" = "लिंक कॉपी करें";
 "Link copiato" = "लिंक कॉपी हुआ";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "लिंक वाला कोई भी व्यक्ति साल, स्रोत, कुल आँकड़े, सबसे लंबी अवधि, वार के हिसाब से संख्या और मज़ाक देख सकता है। नाम, इवेंट की तारीखें और टेक्स्ट नहीं। लिंक की अवधि समाप्त नहीं होती और इसे वापस नहीं लिया जा सकता।";
+"Registro" = "रिकॉर्ड करें";
+"Non registro" = "रिकॉर्ड न करें";
+"Ti chiede se registrare, senza partire da sola" = "रिकॉर्ड करने के लिए पूछता है, अपने आप शुरू नहीं होता";

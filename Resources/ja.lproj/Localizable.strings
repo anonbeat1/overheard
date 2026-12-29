@@ -741,7 +741,6 @@
 "Informativa sulla privacy" = "プライバシーポリシー";
 "Chiamate WhatsApp, Telegram e FaceTime" = "WhatsApp・Telegram・FaceTime の通話";
 
-"Registra anche queste chiamate quando usano il microfono" = "これらの通話がマイクを使用するときも録音します";
 "Aggiungi ai Promemoria" = "リマインダーに追加";
 "%lld aggiunte a Promemoria" = "%lld件をリマインダーに追加しました";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "アクセスが拒否されました：システム設定 → プライバシーとセキュリティ → リマインダー → Overheard";
@@ -766,7 +765,6 @@
 "La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "会議の言語はこのMacで認識できません：文字起こしで別の言語を選ぶか、システム設定 → キーボード → 音声入力で追加してください。";
 "Chiamate WhatsApp, Telegram, FaceTime e Discord" = "WhatsApp・Telegram・FaceTime / Discord の通話";
 
-"Registra anche queste chiamate quando usano il microfono" = "これらの通話がマイクを使用するときも録音します";
 "Disattivato" = "オフ";
 "Mostra una notifica" = "通知を表示";
 "Chiamata rilevata" = "通話を検出";
@@ -851,3 +849,6 @@
 "Copia link" = "リンクをコピー";
 "Link copiato" = "リンクをコピーしました";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "リンクを知る人には年、ソース、合計、最長時間、曜日別件数、ジョークが表示されます。名前、予定日、本文は含みません。リンクに期限はなく、無効化できません。";
+"Registro" = "録音する";
+"Non registro" = "録音しない";
+"Ti chiede se registrare, senza partire da sola" = "録音するか確認し、自動では開始しません";

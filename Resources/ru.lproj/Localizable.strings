@@ -741,7 +741,6 @@
 "Informativa sulla privacy" = "Политика конфиденциальности";
 "Chiamate WhatsApp, Telegram e FaceTime" = "Звонки WhatsApp, Telegram и FaceTime";
 
-"Registra anche queste chiamate quando usano il microfono" = "Также записывать эти звонки, когда они используют микрофон";
 "Aggiungi ai Promemoria" = "Добавить в Напоминания";
 "%lld aggiunte a Promemoria" = "Добавлено в Напоминания: %lld";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "Нет доступа: Системные настройки → Конфиденциальность и безопасность → Напоминания → Overheard";
@@ -766,7 +765,6 @@
 "La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "Язык встреч нельзя распознавать на этом Mac: выберите другой в разделе «Расшифровка» или добавьте его в Системных настройках → Клавиатура → Диктовка.";
 "Chiamate WhatsApp, Telegram, FaceTime e Discord" = "Звонки WhatsApp, Telegram и FaceTime / Discord";
 
-"Registra anche queste chiamate quando usano il microfono" = "Также записывать эти звонки, когда они используют микрофон";
 "Disattivato" = "Выкл.";
 "Mostra una notifica" = "Показывать уведомление";
 "Chiamata rilevata" = "Обнаружен звонок";
@@ -851,3 +849,6 @@
 "Copia link" = "Копировать ссылку";
 "Link copiato" = "Ссылка скопирована";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "По ссылке видны год, источник, итоги, максимальная длительность, число событий по дням недели и шутка. Имена, даты и текст событий скрыты. Ссылка бессрочна, отозвать её нельзя.";
+"Registro" = "Записать";
+"Non registro" = "Не записывать";
+"Ti chiede se registrare, senza partire da sola" = "Спрашивает, записывать ли, сама не запускается";

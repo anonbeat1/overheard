@@ -741,7 +741,6 @@
 "Informativa sulla privacy" = "Política de privacidade";
 "Chiamate WhatsApp, Telegram e FaceTime" = "Chamadas do WhatsApp, Telegram e FaceTime";
 
-"Registra anche queste chiamate quando usano il microfono" = "Gravar também estas chamadas quando usam o microfone";
 "Aggiungi ai Promemoria" = "Adicionar aos Lembretes";
 "%lld aggiunte a Promemoria" = "%lld adicionadas aos Lembretes";
 "Accesso negato: Impostazioni di Sistema → Privacy e sicurezza → Promemoria → Overheard" = "Acesso negado: Ajustes do Sistema → Privacidade e Segurança → Lembretes → Overheard";
@@ -766,7 +765,6 @@
 "La lingua delle riunioni non si può ascoltare sul Mac: scegline un'altra in Trascrizione, o aggiungila in Impostazioni di Sistema → Tastiera → Dettatura." = "O idioma das reuniões não pode ser reconhecido neste Mac: escolha outro em Transcrição, ou adicione-o em Ajustes do Sistema → Teclado → Ditado.";
 "Chiamate WhatsApp, Telegram, FaceTime e Discord" = "Chamadas do WhatsApp, Telegram e FaceTime / Discord";
 
-"Registra anche queste chiamate quando usano il microfono" = "Gravar também estas chamadas quando usam o microfone";
 "Disattivato" = "Desativado";
 "Mostra una notifica" = "Mostrar uma notificação";
 "Chiamata rilevata" = "Chamada detetada";
@@ -851,3 +849,6 @@
 "Copia link" = "Copiar link";
 "Link copiato" = "Link copiado";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "O link mostra ano, origem, totais, duração máxima, contagem por dia da semana e piada. Sem nomes, datas de eventos ou texto. Não expira e não pode ser revogado.";
+"Registro" = "Gravar";
+"Non registro" = "Não gravar";
+"Ti chiede se registrare, senza partire da sola" = "Pergunta se deve gravar, nunca começa sozinha";
