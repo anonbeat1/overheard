@@ -308,6 +308,7 @@ final class MicCapture: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
     private var device: AVCaptureDevice?
     private var preferredName = ""
     private var lastSample = Date()
+    private var rejectedFormat = false
     private var timer: DispatchSourceTimer?
     private var errorObserver: NSObjectProtocol?
 
@@ -398,14 +399,48 @@ final class MicCapture: NSObject, AVCaptureAudioDataOutputSampleBufferDelegate {
     }
 
     func captureOutput(_ output: AVCaptureOutput, didOutput sampleBuffer: CMSampleBuffer, from connection: AVCaptureConnection) {
+        guard let buf = Self.pcmBuffer(from: sampleBuffer) else {
+            if !rejectedFormat { log("microfono: formato non leggibile, campioni ignorati") }
+            rejectedFormat = true
+            return
+        }
+        // Solo i campioni buoni contano: se sono illeggibili il watchdog deve ricostruire la sessione
         lastSample = Date()
-        guard let desc = CMSampleBufferGetFormatDescription(sampleBuffer) else { return }
-        let format = AVAudioFormat(cmAudioFormatDescription: desc)
-        let frames = AVAudioFrameCount(CMSampleBufferGetNumSamples(sampleBuffer))
-        guard frames > 0, let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return }
-        buf.frameLength = frames
-        guard CMSampleBufferCopyPCMDataIntoAudioBufferList(sampleBuffer, at: 0, frameCount: Int32(frames), into: buf.mutableAudioBufferList) == noErr else { return }
         writer?.write(buf)
+    }
+
+    /// Campioni della sessione → buffer PCM. Con più di 2 canali (mic in voice processing durante una call,
+    /// interfacce audio) `AVAudioFormat` senza layout è nullo e il buffer andava in crash: si dichiara un
+    /// layout discreto e si tiene il primo canale.
+    static func pcmBuffer(from sample: CMSampleBuffer) -> AVAudioPCMBuffer? {
+        guard let desc = CMSampleBufferGetFormatDescription(sample),
+              let asbd = CMAudioFormatDescriptionGetStreamBasicDescription(desc) else { return nil }
+        let channels = asbd.pointee.mChannelsPerFrame
+        let format: AVAudioFormat? = channels <= 2
+            ? AVAudioFormat(streamDescription: asbd)
+            : AVAudioChannelLayout(layoutTag: kAudioChannelLayoutTag_DiscreteInOrder | channels)
+                .flatMap { AVAudioFormat(streamDescription: asbd, channelLayout: $0) }
+        let frames = AVAudioFrameCount(CMSampleBufferGetNumSamples(sample))
+        guard let format, frames > 0, let buf = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: frames) else { return nil }
+        buf.frameLength = frames
+        guard CMSampleBufferCopyPCMDataIntoAudioBufferList(sample, at: 0, frameCount: Int32(frames), into: buf.mutableAudioBufferList) == noErr else { return nil }
+        return channels <= 2 ? buf : firstChannel(of: buf)
+    }
+
+    private static func firstChannel(of buf: AVAudioPCMBuffer) -> AVAudioPCMBuffer? {
+        var asbd = buf.format.streamDescription.pointee
+        let stride = Int(asbd.mBytesPerFrame)
+        let size = buf.format.isInterleaved ? stride / Int(asbd.mChannelsPerFrame) : stride
+        asbd.mChannelsPerFrame = 1
+        asbd.mBytesPerFrame = UInt32(size)
+        asbd.mBytesPerPacket = UInt32(size)
+        guard let format = AVAudioFormat(streamDescription: &asbd),
+              let out = AVAudioPCMBuffer(pcmFormat: format, frameCapacity: buf.frameLength),
+              let src = buf.audioBufferList.pointee.mBuffers.mData,
+              let dst = out.mutableAudioBufferList.pointee.mBuffers.mData else { return nil }
+        out.frameLength = buf.frameLength
+        for i in 0..<Int(buf.frameLength) { memcpy(dst + i * size, src + i * stride, size) }
+        return out
     }
 }
 
