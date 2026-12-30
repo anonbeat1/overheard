@@ -377,6 +377,7 @@ final class Recorder: ObservableObject {
                     let dir = capture.dir, engine = engine, started = capture.started
                     let label = sourceLabel(sourceOf(dir)).0
                     Task.detached { // fuori dal main thread: legge il Portachiavi e lavora sull'audio
+                        Recovery.close(dir, isolateVoice: Prefs.voiceIsolation) // circa 1s per minuto di call
                         MeetingCalendar.annotate(dir, at: started) // se all'avvio non c'era ancora l'evento
                         switch await Transcriber.run(dir: dir, engine: engine) {
                         case .success: notify(String(localized: "Transcript pronto"), String(localized: "\(label) · apri da Ultime riunioni"))
@@ -485,7 +486,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, UNUserNotificationCent
         MainActor.assumeIsolated {
             guard let capture = Recorder.shared.captureForQuit else { return .terminateNow }
             Recorder.shared.clearSilenceWarning()
-            capture.stop { NSApp.reply(toApplicationShouldTerminate: true) }
+            capture.stop {
+                Recovery.close(capture.dir, isolateVoice: false) // uscendo non si fa aspettare il filtro
+                NSApp.reply(toApplicationShouldTerminate: true)
+            }
             return .terminateLater
         }
     }

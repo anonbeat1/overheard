@@ -22,6 +22,10 @@ enum Prefs {
     /// Riduzione dell'eco sul microfono (per chi usa gli altoparlanti); di default attiva
     static var echoReduction: Bool { UserDefaults.standard.object(forKey: "echoReduction") as? Bool ?? true }
 
+    /// Isolamento vocale sul microfono a fine registrazione (tastiera, ventole, rumori). Di default spento:
+    /// con le casse l'eco isolata sfugge di più a EchoGate e finisce nel transcript come parole tue
+    static var voiceIsolation: Bool { UserDefaults.standard.object(forKey: "voiceIsolation") as? Bool ?? false }
+
     /// Lingua delle riunioni ("it", "en"…); vuota = automatica (riconosciuta sia da ElevenLabs sia da Cohere Transcribe 2)
     static var language: String { UserDefaults.standard.string(forKey: "language") ?? "" }
 

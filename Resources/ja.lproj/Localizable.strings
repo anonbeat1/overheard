@@ -851,3 +851,5 @@
 "Copia link" = "リンクをコピー";
 "Link copiato" = "リンクをコピーしました";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "リンクを知る人には年、ソース、合計、最長時間、曜日別件数、ジョークが表示されます。名前、予定日、本文は含みません。リンクに期限はなく、無効化できません。";
+"Isola la voce" = "声を分離";
+"Con le cuffie: a fine registrazione toglie dal microfono tastiera e rumori di fondo" = "ヘッドフォン使用時：録音終了時に、マイクからキーボード音や周囲の雑音を取り除きます";

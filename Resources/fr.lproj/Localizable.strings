@@ -851,3 +851,5 @@
 "Copia link" = "Copier le lien";
 "Link copiato" = "Lien copié";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "Le lien révèle l’année, la source, les totaux, la durée maximale, les nombres par jour de semaine et la blague. Aucun nom, date d’événement ou texte. Ce lien permanent ne peut pas être révoqué.";
+"Isola la voce" = "Isoler la voix";
+"Con le cuffie: a fine registrazione toglie dal microfono tastiera e rumori di fondo" = "Avec des écouteurs : à la fin de l’enregistrement, supprime du micro le clavier et les bruits de fond";

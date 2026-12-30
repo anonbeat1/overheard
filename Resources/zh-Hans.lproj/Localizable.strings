@@ -851,3 +851,5 @@
 "Copia link" = "复制链接";
 "Link copiato" = "已复制链接";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "任何持有链接的人都能看到年份、来源、总计、最长时长、按星期几统计的次数和笑话。不含姓名、事件日期或正文。链接永久有效，无法撤销。";
+"Isola la voce" = "语音隔离";
+"Con le cuffie: a fine registrazione toglie dal microfono tastiera e rumori di fondo" = "使用耳机时：录音结束后，去除麦克风中的键盘声和背景噪音";

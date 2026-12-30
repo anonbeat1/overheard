@@ -68,6 +68,7 @@ struct SettingsView: View {
     @AppStorage("keywords.list") private var keywordList = ""
     @State private var keywordsDenied = false
     @AppStorage("echoReduction") private var echoReduction = true
+    @AppStorage("voiceIsolation") private var voiceIsolation = false
     @AppStorage("language") private var language = ""
     @AppStorage("local.model") private var localModel = "2b"
     @AppStorage("transcript.verbatim") private var verbatim = false
@@ -385,6 +386,7 @@ struct SettingsView: View {
                     }
                 }
                 row("Riduci l'eco", "Se usi le casse invece delle cuffie: toglie dal microfono la voce degli altri", $echoReduction)
+                row("Isola la voce", "Con le cuffie: a fine registrazione toglie dal microfono tastiera e rumori di fondo", $voiceIsolation)
                 row("Testo pulito", "Rimuove intercalari ed esitazioni; disattiva per trascrizione fedele parola per parola",
                     Binding(get: { !verbatim }, set: { verbatim = !$0 }))
                 Text(rec.engine == "elevenlabs"
