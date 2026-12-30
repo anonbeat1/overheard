@@ -3,6 +3,10 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## Unreleased
+
+- Overheard no longer quits during a recording when the microphone switches to more than two channels, which can happen while a call app is using it.
+
 ## 0.6
 
 - **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.
