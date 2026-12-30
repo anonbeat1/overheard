@@ -474,19 +474,12 @@ final class MeetingCapture {
         try? CloudProvenance.record(dir.appendingPathComponent("source"))
     }
 
-    /// Chiude i file e li rinomina (prima il mic, poi recording.wav che segnala la registrazione finita).
+    /// Ferma le catture e chiude i file, che restano *.tmp.wav finché `Recovery.close` non li rifinisce.
     func stop(_ done: @escaping () -> Void) {
         DispatchQueue.global().async { [self] in
             system.stop()
             spotter?.stop()
             mic.stop()
-            let fm = FileManager.default
-            let micTmp = dir.appendingPathComponent("mic.tmp.wav"), micOut = dir.appendingPathComponent("mic.wav")
-            if (try? MicLevel.normalize(micTmp, to: micOut)) != nil { try? fm.removeItem(at: micTmp) }
-            else { try? fm.moveItem(at: micTmp, to: micOut) }
-            try? fm.moveItem(at: dir.appendingPathComponent("recording.tmp.wav"), to: dir.appendingPathComponent("recording.wav"))
-        try? CloudProvenance.record(dir.appendingPathComponent("recording.wav"))
-        try? CloudProvenance.record(dir.appendingPathComponent("mic.wav"))
             DispatchQueue.main.async(execute: done)
         }
     }
@@ -516,16 +509,30 @@ enum Recovery {
     }
 
     /// Ripara le intestazioni e rinomina come farebbe lo stop; false se non c'è audio utile
-    static func finalize(_ dir: URL) -> Bool {
+    static func finalize(_ dir: URL, isolateVoice: Bool = Prefs.voiceIsolation) -> Bool {
         let fm = FileManager.default
         let rec = dir.appendingPathComponent("recording.tmp.wav"), mic = dir.appendingPathComponent("mic.tmp.wav")
         for f in [rec, mic] where fm.fileExists(atPath: f.path) { repairWAV(f) }
         guard (try? AVAudioFile(forReading: rec))?.length ?? 0 > 0 else { return false }
-        let micOut = dir.appendingPathComponent("mic.wav")
+        return close(dir, isolateVoice: isolateVoice)
+    }
+
+    /// Rifinisce il mic (voce isolata, volume) e rinomina: prima il mic, poi recording.wav che segnala la
+    /// registrazione finita. Il mic grezzo si cancella solo quando quello rifinito è scritto.
+    @discardableResult
+    static func close(_ dir: URL, isolateVoice: Bool) -> Bool {
+        let fm = FileManager.default
+        let mic = dir.appendingPathComponent("mic.tmp.wav"), micOut = dir.appendingPathComponent("mic.wav")
         if fm.fileExists(atPath: mic.path) {
-            if (try? MicLevel.normalize(mic, to: micOut)) != nil { try? fm.removeItem(at: mic) } else { try? fm.moveItem(at: mic, to: micOut) }
+            let isolated = dir.appendingPathComponent("mic.isolated.tmp.wav")
+            defer { try? fm.removeItem(at: isolated) }
+            var source = mic
+            // prima del volume: la tastiera non deve contare nella stima del parlato, né essere amplificata
+            if isolateVoice, (try? VoiceIsolation.process(mic, to: isolated)) != nil { source = isolated }
+            if (try? MicLevel.normalize(source, to: micOut)) != nil { try? fm.removeItem(at: mic) }
+            else { try? fm.removeItem(at: micOut); try? fm.moveItem(at: mic, to: micOut) }
         }
-        guard (try? fm.moveItem(at: rec, to: dir.appendingPathComponent("recording.wav"))) != nil else { return false }
+        guard (try? fm.moveItem(at: dir.appendingPathComponent("recording.tmp.wav"), to: dir.appendingPathComponent("recording.wav"))) != nil else { return false }
         try? CloudProvenance.record(dir.appendingPathComponent("recording.wav"))
         try? CloudProvenance.record(micOut)
         return true

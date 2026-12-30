@@ -851,3 +851,5 @@
 "Copia link" = "نسخ الرابط";
 "Link copiato" = "تم نسخ الرابط";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "يعرض الرابط السنة والمصدر والإجماليات وأطول مدة والعدد حسب أيام الأسبوع والنكتة. لا يشمل الأسماء أو تواريخ الأحداث أو النصوص. الرابط دائم ولا يمكن إلغاؤه.";
+"Isola la voce" = "عزل الصوت";
+"Con le cuffie: a fine registrazione toglie dal microfono tastiera e rumori di fondo" = "مع سماعات الرأس: عند انتهاء التسجيل، يزيل أصوات لوحة المفاتيح والضوضاء المحيطة من الميكروفون";

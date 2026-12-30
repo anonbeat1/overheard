@@ -851,3 +851,5 @@
 "Copia link" = "লিঙ্ক কপি করুন";
 "Link copiato" = "লিঙ্ক কপি হয়েছে";
 "Chi ha il link vede anno, origine, totali, durata massima, conteggi per giorno della settimana e battuta. Nessun nome, data degli eventi o testo. Il link non scade e non si può revocare." = "লিঙ্ক থাকলে বছর, উৎস, মোট হিসাব, দীর্ঘতম সময়, বার অনুযায়ী সংখ্যা ও রসিকতা দেখা যাবে। নাম, ইভেন্টের তারিখ বা লেখা নেই। লিঙ্কের মেয়াদ শেষ হয় না এবং এটি বাতিল করা যায় না।";
+"Isola la voce" = "কণ্ঠস্বর আলাদা করুন";
+"Con le cuffie: a fine registrazione toglie dal microfono tastiera e rumori di fondo" = "হেডফোন ব্যবহার করলে: রেকর্ডিং শেষে মাইক্রোফোন থেকে কীবোর্ড ও পারিপার্শ্বিক শব্দ সরিয়ে দেয়";

@@ -3,6 +3,10 @@
 What's new in each version of Overheard. `release.sh` puts the section of the version it publishes
 in the update window and on the GitHub release, so write it for people who use the app.
 
+## Unreleased
+
+- **Isolate voice** removes keyboard clicks and background noise from your microphone when a recording ends. It runs on your Mac. Turn it on in Settings if you use headphones: with speakers it can make the transcript worse.
+
 ## 0.6
 
 - **Meeting Wrapped** turns your calendar into an interactive year in review. Open it from the menu bar and pick a year. It includes events synced to your Mac from before you installed Overheard.
