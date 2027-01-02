@@ -42,11 +42,11 @@
       <description>Save meeting transcripts to an Obsidian vault automatically. Get Markdown notes with speakers, timestamps and properties, and keep the original audio separate.</description>
     </item>
     <item>
-      <title>Record Zoom audio on a Mac without a bot</title>
+      <title>How to record a Zoom meeting on a Mac</title>
       <link>https://getoverheard.dev/blog/record-zoom-meeting-on-mac/</link>
       <guid>https://getoverheard.dev/blog/record-zoom-meeting-on-mac/</guid>
       <pubDate>Sun, 20 Dec 2026 22:00:00 +0100</pubDate>
-      <description>Capture Zoom audio and your microphone on a Mac, check both voices, and save a local Markdown transcript with speaker labels. Includes a short troubleshooting test.</description>
+      <description>Record a Zoom meeting on your Mac with Zoom’s own button, even on a free account, or capture the audio as a guest and get a transcript. Free steps and fixes.</description>
     </item>
     <item>
       <title>Ask Claude about your meetings</title>

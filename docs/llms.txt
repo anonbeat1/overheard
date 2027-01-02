@@ -37,7 +37,7 @@
 - [How to record a Slack huddle on a Mac](https://getoverheard.dev/blog/record-slack-huddle-on-mac/)
 - [Cohere Transcribe 2 Nano vs 2B on a Mac](https://getoverheard.dev/blog/cohere-transcribe-2-nano-vs-2b-mac/)
 - [Save meeting notes to Obsidian on Mac](https://getoverheard.dev/blog/obsidian-meeting-notes/)
-- [Record Zoom audio on a Mac without a bot](https://getoverheard.dev/blog/record-zoom-meeting-on-mac/)
+- [How to record a Zoom meeting on a Mac](https://getoverheard.dev/blog/record-zoom-meeting-on-mac/)
 - [How to record a Google Meet call on Mac without a bot](https://getoverheard.dev/blog/record-google-meet-on-mac/)
 - [Ask Claude about your meetings: an MCP server for call transcripts](https://getoverheard.dev/blog/ask-claude-about-your-meetings/)
 - [Recording system audio on macOS without a virtual driver](https://getoverheard.dev/blog/system-audio-without-a-virtual-driver/)
